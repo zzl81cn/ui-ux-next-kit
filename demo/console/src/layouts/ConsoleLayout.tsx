@@ -214,7 +214,7 @@ export function ConsoleLayout() {
       layout="mix"
       navTheme={dark ? "realDark" : "light"}
       siderWidth={220}
-      collapsedWidth={48}
+      menu={{ collapsedWidth: 48 }}
       collapsed={collapsed}
       onCollapse={setCollapsed}
       disableMobile

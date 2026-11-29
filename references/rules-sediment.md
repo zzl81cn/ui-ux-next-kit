@@ -7,6 +7,7 @@
 | B 组件 | 桌面列表只用一套 DataTable，筛选只用一套筛选条，操作列只用一套间距 | `no-restricted-imports` 禁桌面再引第二套 UI 库 |
 | 列表 | 筛选控件高 34px；空状态文案说明是没数据还是筛选为空；满高表用剩余高度，不靠内容撑高反推 | 代码评审；有条件再加 verify |
 | 动效 | 进场动画尊重 `prefers-reduced-motion` | 代码评审 |
+| 动效 | 数字补间用 `easeOutCubic` + 约 0.4–0.65s；勿 `easeOutExpo`；`formatMoney` 默认关；`ChildrenPlugin` 只注册一次；同页有说明图标打水漂时数字晚于 1250ms 再开 | 代码评审 / `public-components.md`「数字补间」 |
 | C 布局 | 统一 Layout；内边距用 Token | 代码评审 |
 | D 交互 | 三态 + 防重 + 危险确认 | 评审 + 自查清单 |
 | H 框架 | 禁全局覆盖组件库类名；弹层挂载统一。开工时复制 `templates/cursor-rules/figma-handoff.mdc`：Arco 不硬套，外观走 token，覆盖分批删，交互留 antd 原有行为 | Stylelint 禁 `.ant-*` 全局选择器；`scripts/check-globals.sh` 扫 `.ant-*` 当线索 |

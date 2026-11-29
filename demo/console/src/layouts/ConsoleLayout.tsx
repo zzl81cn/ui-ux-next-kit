@@ -24,8 +24,9 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { PRODUCT_LOGO } from "../brand";
 import { NotificationBell } from "../components/NotificationBell";
+import { getShellLayoutSnapshot, subscribeShellLayout } from "../lib/consolePrefs";
 import { clearSession } from "../lib/session";
-import { brandTitle, headerLogoSrc, useSiteBrand } from "../lib/siteBrand";
+import { brandTitle, collapsedLogoSrc, headerLogoSrc, useSiteBrand } from "../lib/siteBrand";
 import { getMenuTree, subscribeMenus, visibleMenus, type MenuNode } from "../mock/menus";
 import { useThemeMode, type ThemeMode } from "../theme/ThemeRoot";
 import { OPEN_LAYOUT_SETTINGS_EVENT } from "./layoutSettingsEvent";
@@ -89,7 +90,17 @@ function useNarrow() {
   );
 }
 
-function HeaderLogo({ src, fallback, mobile }: { src: string | null; fallback: string | null; mobile: boolean }) {
+function HeaderLogo({
+  src,
+  fallback,
+  mobile,
+  compact,
+}: {
+  src: string | null;
+  fallback: string | null;
+  mobile: boolean;
+  compact?: boolean;
+}) {
   const [step, setStep] = useState<"src" | "fallback" | "mark">("src");
   useEffect(() => setStep("src"), [src, fallback]);
   const shown = step === "src" ? src : step === "fallback" ? fallback : null;
@@ -98,7 +109,14 @@ function HeaderLogo({ src, fallback, mobile }: { src: string | null; fallback: s
     <img
       src={mark}
       alt=""
-      style={{ height: mobile ? 26 : 28, maxWidth: mobile ? 120 : undefined, width: "auto", display: "block" }}
+      className={compact ? "console-header-logo is-compact" : "console-header-logo"}
+      style={{
+        height: compact ? 28 : mobile ? 26 : 28,
+        maxWidth: compact ? 40 : mobile ? 120 : undefined,
+        width: "auto",
+        display: "block",
+        objectFit: "contain",
+      }}
       onError={() => setStep(step === "src" && fallback && fallback !== src ? "fallback" : "mark")}
     />
   );
@@ -116,6 +134,9 @@ export function ConsoleLayout() {
   const { mode, setMode, dark } = useThemeMode();
   const brand = useSiteBrand();
   const mobile = useNarrow();
+  const shellLayout = useSyncExternalStore(subscribeShellLayout, getShellLayoutSnapshot, () => getShellLayoutSnapshot());
+  const breadcrumbInHeader = shellLayout.breadcrumb === "header";
+  const [collapsed, setCollapsed] = useState(false);
   const [layoutOpen, setLayoutOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   useEffect(() => {
@@ -136,6 +157,15 @@ export function ConsoleLayout() {
     document.documentElement.classList.add("console-viewport-lock");
     return () => document.documentElement.classList.remove("console-viewport-lock");
   }, []);
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("console-breadcrumb-header", breadcrumbInHeader);
+    root.style.setProperty("--console-sider-w", collapsed ? "48px" : "220px");
+    return () => {
+      root.classList.remove("console-breadcrumb-header");
+      root.style.removeProperty("--console-sider-w");
+    };
+  }, [breadcrumbInHeader, collapsed]);
   const menus = useSyncExternalStore(subscribeMenus, getMenuTree);
   const pageMotion = usePageSlideDirection(location.pathname, menus);
   const routes = toRoutes(visibleMenus(menus));
@@ -151,23 +181,42 @@ export function ConsoleLayout() {
         ? [{ path: "/workers", name: "执行机" }]
         : [{ path: location.pathname, name: "未登记" }]);
   const title = brandTitle(brand);
+  const logoSrc = collapsed ? collapsedLogoSrc(brand, dark) : headerLogoSrc(brand, dark, mobile);
+  const logoFallback = collapsed ? brand.logo_collapsed_url || brand.logo_url : brand.logo_url;
+  const crumbItems = crumbs.map((item, index) => ({
+    title: index === crumbs.length - 1 ? item.name : <Link to={item.path}>{item.name}</Link>,
+  }));
 
   return (
     <>
     <ProLayout
-      title={title}
-      logo={<HeaderLogo src={headerLogoSrc(brand, dark, mobile)} fallback={brand.logo_url} mobile={mobile} />}
+      title={collapsed ? false : title}
+      logo={
+        <HeaderLogo
+          src={logoSrc}
+          fallback={logoFallback}
+          mobile={mobile}
+          compact={collapsed}
+        />
+      }
       headerTitleRender={(logo, heading) => (
-        <div className="console-brand-lockup">
+        <div className={["console-brand-lockup", collapsed ? "is-collapsed" : ""].filter(Boolean).join(" ")}>
           {logo}
-          {heading}
-          {brand.site_tag ? <span className="console-brand-tag">{brand.site_tag}</span> : null}
+          {collapsed ? null : heading}
+          {!collapsed && brand.site_tag ? <span className="console-brand-tag">{brand.site_tag}</span> : null}
         </div>
       )}
+      headerContentRender={
+        breadcrumbInHeader
+          ? () => <Breadcrumb className="console-breadcrumb console-breadcrumb--header" items={crumbItems} />
+          : undefined
+      }
       layout="mix"
       navTheme={dark ? "realDark" : "light"}
       siderWidth={220}
-      defaultCollapsed={false}
+      collapsedWidth={48}
+      collapsed={collapsed}
+      onCollapse={setCollapsed}
       disableMobile
       breakpoint={false}
       theme="light"
@@ -286,12 +335,7 @@ export function ConsoleLayout() {
       contentStyle={{ display: "flex", flexDirection: "column", minHeight: 0, padding: 0 }}
     >
       <div className={["console-main-content", locked ? "is-lock" : "", settings ? "is-settings" : ""].filter(Boolean).join(" ")}>
-        <Breadcrumb
-          className="console-breadcrumb"
-          items={crumbs.map((item, index) => ({
-            title: index === crumbs.length - 1 ? item.name : <Link to={item.path}>{item.name}</Link>,
-          }))}
-        />
+        {breadcrumbInHeader ? null : <Breadcrumb className="console-breadcrumb" items={crumbItems} />}
         <div className="console-page-stage">
           <div key={pageMotion.key} className={`console-page-motion is-${pageMotion.direction}`}>
             <Outlet />
@@ -356,7 +400,7 @@ export function ConsoleLayout() {
         </button>
       </Drawer>
       <Drawer title="主题与布局" open={layoutOpen} onClose={() => setLayoutOpen(false)} size={360}>
-        <p>布局保持「混合」。侧栏不拆，顶栏保持固定。</p>
+        <p>布局保持「混合」。侧栏可收起（收起时用收缩 Logo）。面包屑位置在系统配置「界面布局」里切换。</p>
         <Radio.Group
           value={mode}
           onChange={(event) => setMode(event.target.value)}

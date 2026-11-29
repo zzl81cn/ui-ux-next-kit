@@ -121,6 +121,60 @@ export function saveMotion(next: MotionSettings) {
   localStorage.setItem(CARD_GAP_KEY, String(next.cardGapMs));
 }
 
+const LAYOUT_KEY = "demo-shell-layout";
+
+/** content：面包屑在内容区第一行（默认）；header：面包屑在顶部公共导航（对齐来酷官网后台） */
+export type BreadcrumbPlacement = "content" | "header";
+
+export type ShellLayoutSettings = { breadcrumb: BreadcrumbPlacement };
+
+export const defaultShellLayout: ShellLayoutSettings = { breadcrumb: "content" };
+
+const layoutListeners = new Set<() => void>();
+
+/** useSyncExternalStore 要求 getSnapshot 引用稳定；每次 new 对象会无限重渲染 */
+let layoutSnapshot: ShellLayoutSettings = readShellLayout();
+
+function readShellLayout(): ShellLayoutSettings {
+  try {
+    const raw = localStorage.getItem(LAYOUT_KEY);
+    if (!raw) return defaultShellLayout;
+    const parsed = JSON.parse(raw) as Partial<ShellLayoutSettings>;
+    const breadcrumb: BreadcrumbPlacement = parsed.breadcrumb === "header" ? "header" : "content";
+    if (breadcrumb === defaultShellLayout.breadcrumb) return defaultShellLayout;
+    return { breadcrumb };
+  } catch {
+    return defaultShellLayout;
+  }
+}
+
+function emitLayout() {
+  layoutListeners.forEach((listener) => listener());
+}
+
+export function subscribeShellLayout(listener: () => void) {
+  layoutListeners.add(listener);
+  return () => {
+    layoutListeners.delete(listener);
+  };
+}
+
+export function loadShellLayout(): ShellLayoutSettings {
+  return layoutSnapshot;
+}
+
+export function saveShellLayout(next: ShellLayoutSettings) {
+  const breadcrumb: BreadcrumbPlacement = next.breadcrumb === "header" ? "header" : "content";
+  layoutSnapshot =
+    breadcrumb === defaultShellLayout.breadcrumb ? defaultShellLayout : { breadcrumb };
+  localStorage.setItem(LAYOUT_KEY, JSON.stringify(layoutSnapshot));
+  emitLayout();
+}
+
+export function getShellLayoutSnapshot() {
+  return layoutSnapshot;
+}
+
 export type PublishStatus = {
   hint: string | null;
   updatedAt: string | null;

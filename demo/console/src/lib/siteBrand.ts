@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { PRODUCT_NAME } from "../brand";
+import logoSvg from "../assets/logo.svg?raw";
+import { PRODUCT_LOGO, PRODUCT_LOGO_COLLAPSED, PRODUCT_NAME } from "../brand";
 
 /** 登录页和顶栏共用的一份品牌。入口是系统配置「品牌标识」。 */
 
@@ -15,17 +16,28 @@ export type Brand = {
   logo_alt: string;
 };
 
-const EMPTY_BRAND: Brand = {
-  logo_url: null,
-  logo_dark_url: null,
-  logo_collapsed_url: null,
-  favicon_url: null,
+function svgDataUrl(svg: string) {
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+/** SVG 深色适配：能转浅色字就转，否则仍用原 SVG（矢量可直接进深色槽）。 */
+function darkSvgDataUrl(svg: string) {
+  return svgDataUrl(lightenDarkSvg(svg) ?? svg);
+}
+
+/** 演示初始态：导航 / 深色 / 收缩 Logo、Favicon 预置为正式配置；深色由导航 SVG 自动适配写入。 */
+const SEED_BRAND: Brand = {
+  logo_url: PRODUCT_LOGO,
+  logo_dark_url: darkSvgDataUrl(logoSvg),
+  logo_collapsed_url: PRODUCT_LOGO_COLLAPSED,
+  favicon_url: "/favicon.svg",
   site_name: "",
   site_tag: "",
-  logo_alt: "",
+  logo_alt: PRODUCT_NAME,
 };
 
-let brand: Brand = { ...EMPTY_BRAND };
+let brand: Brand = { ...SEED_BRAND };
+
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -49,7 +61,18 @@ export function saveBrandText(next: Pick<Brand, "site_name" | "site_tag" | "logo
 }
 
 export function saveBrandSlot(slot: BrandSlot, url: string | null) {
-  const key = slot === "logo" ? "logo_url" : slot === "logo_dark" ? "logo_dark_url" : slot === "logo_collapsed" ? "logo_collapsed_url" : "favicon_url";
+  if (slot === "logo") {
+    const adapted = url ? svgForDark(url) : null;
+    // 上传 SVG 时自动适配写入深色槽；清空导航 Logo 时一并清深色；位图不改动已有深色配置
+    brand = {
+      ...brand,
+      logo_url: url,
+      ...(url == null || adapted ? { logo_dark_url: adapted } : {}),
+    };
+    emit();
+    return;
+  }
+  const key = slot === "logo_dark" ? "logo_dark_url" : slot === "logo_collapsed" ? "logo_collapsed_url" : "favicon_url";
   brand = { ...brand, [key]: url };
   emit();
 }
@@ -62,7 +85,11 @@ export function documentTitle(value: Brand = brand) {
   return value.logo_alt || value.site_name || PRODUCT_NAME;
 }
 
-/** 深色且没单独上传深色 Logo 时，只把 SVG 里的深色字转成浅色。位图转不了。 */
+/**
+ * 从导航 Logo（data URL）生成深色槽用图。
+ * SVG：深色中性字转浅色；没有可转的仍返回原 SVG（矢量可正式写入深色槽）。
+ * 位图：转不了，返回 null。
+ */
 export function svgForDark(dataUrl: string | null): string | null {
   if (!dataUrl?.startsWith("data:image/svg+xml")) return null;
   const comma = dataUrl.indexOf(",");
@@ -77,9 +104,7 @@ export function svgForDark(dataUrl: string | null): string | null {
   }
   const head = text.slice(0, 256).trim().toLowerCase();
   if (!(head.startsWith("<svg") || (head.startsWith("<?xml") && head.includes("<svg")))) return null;
-  const next = lightenDarkSvg(text);
-  if (!next) return null;
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(next)}`;
+  return darkSvgDataUrl(text);
 }
 
 export function headerLogoSrc(value: Brand, dark: boolean, mobile = false): string | null {
@@ -87,6 +112,15 @@ export function headerLogoSrc(value: Brand, dark: boolean, mobile = false): stri
   if (value.logo_dark_url) return value.logo_dark_url;
   if (mobile) return value.logo_url;
   return svgForDark(value.logo_url) || value.logo_url;
+}
+
+/** 侧栏收起时的窄标；没有单独配置时退回导航 Logo。深色优先用深色导航图做临时适配。 */
+export function collapsedLogoSrc(value: Brand, dark: boolean): string | null {
+  if (value.logo_collapsed_url) {
+    if (dark) return svgForDark(value.logo_collapsed_url) || value.logo_collapsed_url;
+    return value.logo_collapsed_url;
+  }
+  return headerLogoSrc(value, dark);
 }
 
 export function useSiteBrand() {

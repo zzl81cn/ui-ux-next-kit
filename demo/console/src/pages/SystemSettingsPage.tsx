@@ -1,5 +1,5 @@
 import { UploadOutlined } from "@ant-design/icons";
-import { Alert, Button, Descriptions, Form, Input, InputNumber, Modal, Popconfirm, Select, Switch, Tabs, Typography, message } from "antd";
+import { Alert, Button, Descriptions, Form, Input, InputNumber, Modal, Popconfirm, Radio, Select, Switch, Tabs, Typography, message } from "antd";
 import dayjs from "dayjs";
 import { useEffect, useState, type DragEvent } from "react";
 import { PRODUCT_NAME } from "../brand";
@@ -10,13 +10,16 @@ import {
   loadPublish,
   loadRefresh,
   loadSecurity,
+  loadShellLayout,
   revokePublish,
   saveCaptchaSettings,
   saveMotion,
   saveRefresh,
   saveSecurity,
+  saveShellLayout,
   type CaptchaSettings,
   type PublishStatus,
+  type ShellLayoutSettings,
 } from "../lib/consolePrefs";
 import { saveBrandSlot, saveBrandText, svgForDark, useSiteBrand, type BrandSlot } from "../lib/siteBrand";
 import { previewCaptcha } from "../mock/data";
@@ -99,11 +102,18 @@ function UploadSlot({
             event.target.value = "";
           }}
         />
-        {preview ? <img src={preview} alt="" /> : <span>{over ? (compact ? "松开上传" : "松开即上传") : "拖拽图片到这里，或点击选择"}</span>}
+        {preview ? (
+          <>
+            <img src={preview} alt="" />
+            {stored ? <span className="brand-upload__status">正式使用中</span> : <span className="brand-upload__status is-auto">自动预览</span>}
+          </>
+        ) : (
+          <span>{over ? (compact ? "松开上传" : "松开即上传") : "拖拽图片到这里，或点击选择"}</span>
+        )}
       </label>
       <div style={{ marginTop: 8 }}>
         <Button icon={<UploadOutlined />} onClick={(event) => (event.currentTarget.parentElement?.parentElement?.querySelector("input") as HTMLInputElement | null)?.click()}>
-          更换
+          {stored ? "更换" : "上传"}
         </Button>
         {stored ? (
           <Button
@@ -157,8 +167,18 @@ function BrandTab() {
       <div className="console-settings-form-body">
         <div className="brand-uploads">
           <UploadSlot slot="logo" label="导航 Logo" note="登录页和侧栏展开时显示，按高度 32px 显示。建议 SVG；用 PNG 请传 2～3 倍图，否则高清屏会发虚。" />
-          <UploadSlot slot="logo_dark" label="深色模式 Logo" dark note="深色主题下替换导航 Logo。不传时自动用导航 Logo：SVG 里的深色字会转成浅色；PNG 等位图转不了，需单独上传浅色字版本。" />
-          <UploadSlot slot="logo_collapsed" label="收缩菜单 Logo" compact note="侧栏收起时显示，建议窄图或图标，约 64×76。" />
+          <UploadSlot
+            slot="logo_dark"
+            label="深色模式 Logo"
+            dark
+            note="深色主题下替换导航 Logo。上传 SVG 导航 Logo 时会自动适配并写入本槽；也可单独上传。PNG 等位图不能自动转，需单独上传浅色字版本。"
+          />
+          <UploadSlot
+            slot="logo_collapsed"
+            label="收缩菜单 Logo"
+            compact
+            note="侧栏收起时显示，建议窄图或图标，约 64×76。演示已预置；顶栏 / 侧栏收起后会换成这一张。"
+          />
           <UploadSlot slot="favicon" label="Favicon" compact note="浏览器标签页图标，支持 ICO / PNG / SVG。" />
         </div>
         <Form.Item name="site_name" label="站点名称" extra="顶栏标题。留空时用「管理控制台」。">
@@ -416,6 +436,51 @@ function MotionTab() {
   );
 }
 
+function LayoutTab() {
+  const [saving, setSaving] = useState(false);
+  return (
+    <Form
+      className="console-settings-form"
+      layout="vertical"
+      initialValues={loadShellLayout()}
+      onFinish={async (values: ShellLayoutSettings) => {
+        setSaving(true);
+        try {
+          await Promise.resolve();
+          saveShellLayout({
+            breadcrumb: values.breadcrumb === "header" ? "header" : "content",
+          });
+          message.success("已保存（仅当前浏览器）");
+        } catch {
+          message.error("保存失败");
+        } finally {
+          setSaving(false);
+        }
+      }}
+    >
+      <div className="console-settings-form-body">
+        <Form.Item
+          name="breadcrumb"
+          label="面包屑位置"
+          extra="「内容区」是默认：面包屑在正文第一行，换页时不动、正文滑入。「顶部导航」对齐来酷官网后台：面包屑进公共顶栏，正文区不再重复。只对当前浏览器生效。"
+        >
+          <Radio.Group
+            options={[
+              { value: "content", label: "内容区（默认）" },
+              { value: "header", label: "顶部导航" },
+            ]}
+          />
+        </Form.Item>
+      </div>
+      <div className="console-settings-action-bar">
+        <Button type="primary" htmlType="submit" loading={saving}>
+          保存
+        </Button>
+      </div>
+    </Form>
+  );
+}
+
 function PublishTab() {
   const [status, setStatus] = useState<PublishStatus>(() => loadPublish());
   const [fresh, setFresh] = useState<string | null>(null);
@@ -535,6 +600,7 @@ export function SystemSettingsPage() {
           { key: "security", label: "登录安全", children: <SecurityTab /> },
           { key: "captcha", label: "登录验证码", children: <CaptchaTab /> },
           { key: "refresh", label: "列表刷新", children: <RefreshTab /> },
+          { key: "layout", label: "界面布局", children: <LayoutTab /> },
           { key: "motion", label: "界面动效", children: <MotionTab /> },
           { key: "publish", label: "执行端发布", children: <PublishTab /> },
         ]}

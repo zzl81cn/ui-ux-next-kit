@@ -10,6 +10,7 @@ import { Button, Empty, Form, Input, Modal, Space, TreeSelect, message } from "a
 import type { DataNode } from "antd/es/tree";
 import { useMemo, useState } from "react";
 import { PageHelpTip } from "../components/PageHelpTip";
+import { TweenNumber } from "../components/TweenNumber";
 import { DeptGraphTree } from "./departments/DeptGraphTree";
 
 type Dept = {
@@ -196,18 +197,18 @@ export function DepartmentsPage() {
           <div className="dept-tree-summary__metrics">
             <div className="dept-tree-summary__metric">
               <span className="dept-tree-summary__label">一级部门</span>
-              <b className="dept-tree-summary__value">{countLevel1(tree)}</b>
+              <TweenNumber className="dept-tree-summary__value" value={countLevel1(tree)} />
               <span className="dept-tree-summary__pill dept-tree-summary__pill--root">个</span>
             </div>
             <div className="dept-tree-summary__metric">
               <span className="dept-tree-summary__label">部门节点</span>
-              <b className="dept-tree-summary__value">{countNodes(tree)}</b>
+              <TweenNumber className="dept-tree-summary__value" value={countNodes(tree)} />
               <span className="dept-tree-summary__pill dept-tree-summary__pill--node">个</span>
             </div>
             {searching ? (
               <div className="dept-tree-summary__metric">
                 <span className="dept-tree-summary__label">当前显示</span>
-                <b className="dept-tree-summary__value">{countNodes(view)}</b>
+                <TweenNumber className="dept-tree-summary__value" value={countNodes(view)} />
                 <span className="dept-tree-summary__pill dept-tree-summary__pill--visible">个</span>
               </div>
             ) : null}
@@ -215,7 +216,9 @@ export function DepartmentsPage() {
         </div>
       </section>
       <div className="dept-tree-toolbar">
-        <PageHelpTip title="拖拽说明">{DRAG_HELP}</PageHelpTip>
+        <PageHelpTip enter="fade" title="拖拽说明">
+          {DRAG_HELP}
+        </PageHelpTip>
         <Space className="dept-tree-toolbar__controls">
           <Input.Search
             allowClear

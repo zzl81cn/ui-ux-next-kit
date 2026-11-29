@@ -8,6 +8,8 @@ import { ResizableTh } from "../components/ResizableTh";
 import { listExecutions, queueIdOf, type DayRange, type Execution, type ExecutionSortField, type ExecutionStatus } from "../mock/data";
 import { useTableScrollY } from "../hooks/useTableScrollY";
 import { useTableDensity } from "../lib/tableDensity";
+import { useNarrow } from "../layouts/useNarrow";
+import { JobsMobile } from "./jobs/JobsMobile";
 
 const RESULT_OPTIONS = [
   { value: "running", label: "运行中" },
@@ -82,8 +84,11 @@ function showTotal(total: number, range: [number, number]) {
 }
 
 export function JobsPage() {
+  const mobile = useNarrow();
   const [params, setParams] = useSearchParams();
   const record = params.get("record") ?? "api";
+
+  if (mobile) return <JobsMobile />;
 
   return (
     <div className="console-page">

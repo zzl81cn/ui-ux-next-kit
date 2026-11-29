@@ -349,34 +349,37 @@ export function StatsPage() {
               </a>
             </div>
           </div>
-          {ready ? (
-            <>
-              <div className="stats-demo-switch task-monitor-aux">
-                <span>演示状态</span>
-                <Select
-                  size="small"
-                  value={task}
-                  onChange={(value) => {
-                    setTask(value);
-                    setStep(0);
-                  }}
-                  options={TASK_STATE_OPTIONS}
-                  style={{ minWidth: 200 }}
-                  aria-label="当前任务示例状态"
-                />
-                {task === "running" || task === "wlerror" ? (
-                  <Button size="small" type="link" onClick={() => setStep((value) => value + 1)}>
-                    推进一步
-                  </Button>
-                ) : null}
-              </div>
-              <div ref={bodyRef} className={rowsEnter ? "stats-task-wrap is-rows-enter" : "stats-task-wrap"}>
-                <CurrentTaskBody state={task} step={step} />
-              </div>
-            </>
-          ) : (
-            <TaskSkeleton />
-          )}
+          <div className="stats-current__body">
+            {ready ? (
+              <>
+                {/* 演示专用：正式环境不放；正文上边距挂在 .stats-current__body，不依赖本条撑开 */}
+                <div className="stats-demo-switch task-monitor-aux">
+                  <span>演示状态</span>
+                  <Select
+                    size="small"
+                    value={task}
+                    onChange={(value) => {
+                      setTask(value);
+                      setStep(0);
+                    }}
+                    options={TASK_STATE_OPTIONS}
+                    style={{ minWidth: 200 }}
+                    aria-label="当前任务示例状态"
+                  />
+                  {task === "running" || task === "wlerror" ? (
+                    <Button size="small" type="link" onClick={() => setStep((value) => value + 1)}>
+                      推进一步
+                    </Button>
+                  ) : null}
+                </div>
+                <div ref={bodyRef} className={rowsEnter ? "stats-task-wrap is-rows-enter" : "stats-task-wrap"}>
+                  <CurrentTaskBody state={task} step={step} />
+                </div>
+              </>
+            ) : (
+              <TaskSkeleton />
+            )}
+          </div>
         </article>
         <TimelineCard loading={!grown} empty={params.get("timeline") === "empty"} />
         <div className="stats-col stats-col--left">

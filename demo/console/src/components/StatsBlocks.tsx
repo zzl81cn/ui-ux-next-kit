@@ -1,59 +1,116 @@
 import { Button, Empty, Tabs, Tag, Typography } from "antd";
 import dayjs from "dayjs";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { queueItemStyle } from "../lib/motion";
 import { batchPath, QUEUE_PATH, queuePath, RECORDS_PATH } from "../lib/statsLinks";
 import { TASK_BATCH, TASK_COUNTS, WHITELIST, type BatchRow, type BatchStatus, type QueueRow, type TaskCounts, type TaskState } from "../mock/stats";
 import { TaskProgress } from "./TaskProgress";
 
-/** 进度条下面的计数标签：有白名单数据 / 没有白名单数据，两种写法，不把所有标签摆在一起。总数只体现在「白名单 N 户」里。 */
-function CountTags({ counts, whitelist }: { counts: TaskCounts; whitelist: boolean }) {
-  if (whitelist) {
-    const wl = WHITELIST;
-    return (
-      <>
-        <div className="stats-task__line stats-task__tags">
-          <Tag className="task-monitor-aux">白名单 {counts.total} 户</Tag>
-          <Tag color="blue">待跑 {wl.todo}</Tag>
-          <Tag color="success">有数据 {wl.hasData}</Tag>
-          {wl.noData > 0 ? <Tag>无数据 {wl.noData}</Tag> : null}
-          {wl.noAuth > 0 ? <Tag>无权限 {wl.noAuth}</Tag> : null}
-          <Typography.Text type="secondary" className="task-monitor-aux">
-            已落字 {wl.written}/{counts.total}
-          </Typography.Text>
-        </div>
-        {counts.failed > 0 || counts.queued > 0 ? (
-          <div className="stats-task__note task-monitor-aux">
-            调度行另计：完成 {counts.done}
-            {counts.failed > 0 ? ` · 历史失败行 ${counts.failed}（含旧抽表失败，不等于待跑）` : ""}
-            {counts.queued > 0 ? ` · 队列未结 ${counts.queued}` : ""}。无权限 / 待跑以白名单「税费种认定」列为准。
-          </div>
-        ) : null}
-      </>
-    );
-  }
+type MetricTone = "default" | "info" | "success" | "danger" | "muted";
+
+type MetricItem = {
+  key: string;
+  label: string;
+  value: ReactNode;
+  tone?: MetricTone;
+  aux?: boolean;
+};
+
+/** 进度条下的计数：安静的键值条，不用一排彩色 Tag。有白名单 / 无白名单两套字段，总数只写在「白名单」里。 */
+function CountMetrics({ counts, whitelist }: { counts: TaskCounts; whitelist: boolean }) {
+  const items: MetricItem[] = whitelist
+    ? [
+        { key: "wl", label: "白名单", value: `${counts.total} 户`, aux: true },
+        { key: "todo", label: "待跑", value: WHITELIST.todo, tone: "info" },
+        { key: "has", label: "有数据", value: WHITELIST.hasData, tone: "success" },
+        ...(WHITELIST.noData > 0 ? [{ key: "nodata", label: "无数据", value: WHITELIST.noData, tone: "muted" as const }] : []),
+        ...(WHITELIST.noAuth > 0 ? [{ key: "noauth", label: "无权限", value: WHITELIST.noAuth, tone: "muted" as const }] : []),
+        { key: "written", label: "已落字", value: `${WHITELIST.written}/${counts.total}`, aux: true },
+      ]
+    : [
+        { key: "wl", label: "白名单", value: `${counts.total} 户`, aux: true },
+        { key: "done", label: "完成", value: counts.done, tone: "success" },
+        ...(counts.failed > 0 ? [{ key: "fail", label: "失败待重跑", value: counts.failed, tone: "danger" as const }] : []),
+        ...(counts.skipped > 0 ? [{ key: "skip", label: "调度跳过", value: counts.skipped, tone: "muted" as const, aux: true }] : []),
+        ...(counts.queued > 0 ? [{ key: "queued", label: "队列未结", value: counts.queued, tone: "info" as const }] : []),
+      ];
+
   return (
-    <div className="stats-task__line stats-task__tags">
-      <Tag className="task-monitor-aux">白名单 {counts.total} 户</Tag>
-      <Tag color="success">完成 {counts.done}</Tag>
-      {counts.failed > 0 ? <Tag color="error">失败待重跑 {counts.failed}</Tag> : null}
-      {counts.skipped > 0 ? <Tag className="task-monitor-aux">调度跳过 {counts.skipped}</Tag> : null}
-      {counts.queued > 0 ? <Tag color="blue">队列未结 {counts.queued}</Tag> : null}
+    <>
+      <ul className="stats-task__metrics" aria-label="进度计数">
+        {items.map((item) => (
+          <li
+            key={item.key}
+            className={["stats-task__metric", item.tone ? `is-${item.tone}` : "", item.aux ? "task-monitor-aux" : ""]
+              .filter(Boolean)
+              .join(" ")}
+          >
+            <span className="stats-task__metric-label">{item.label}</span>
+            <span className="stats-task__metric-value">{item.value}</span>
+          </li>
+        ))}
+      </ul>
+      {whitelist && (counts.failed > 0 || counts.queued > 0) ? (
+        <div className="stats-task__note task-monitor-aux">
+          调度行另计：完成 {counts.done}
+          {counts.failed > 0 ? ` · 历史失败行 ${counts.failed}（含旧抽表失败，不等于待跑）` : ""}
+          {counts.queued > 0 ? ` · 队列未结 ${counts.queued}` : ""}。无权限 / 待跑以白名单「税费种认定」列为准。
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+function MetaSep() {
+  return <span className="stats-task__sep" aria-hidden>·</span>;
+}
+
+function joinMeta(nodes: ReactNode[]) {
+  const visible = nodes.filter((node) => node != null && node !== false);
+  return visible.map((node, index) => (
+    <Fragment key={index}>
+      {index > 0 ? <MetaSep /> : null}
+      {node}
+    </Fragment>
+  ));
+}
+
+/** 身份行：应用名 + 状态；下面安静元信息（· 分隔），避免一排彩色 Tag。 */
+function TaskIdentity({
+  status,
+  statusColor,
+  showRound,
+  core,
+  aux,
+}: {
+  status: string;
+  statusColor: string;
+  showRound?: boolean;
+  core: ReactNode[];
+  aux?: ReactNode[];
+}) {
+  const batch = TASK_BATCH;
+  return (
+    <div className="stats-task__identity">
+      <div className="stats-task__primary">
+        <Link className="stats-task__name" to={batchPath(batch.id)}>
+          {batch.app}
+        </Link>
+        <Tag color={statusColor}>{status}</Tag>
+        {showRound && batch.round >= 2 ? <span className="stats-task__chip is-round">第 {batch.round} 轮</span> : null}
+      </div>
+      <div className="stats-task__meta">{joinMeta(core)}</div>
+      {aux?.length ? <div className="stats-task__meta is-aux task-monitor-aux">{joinMeta(aux)}</div> : null}
     </div>
   );
 }
 
-/** 当前任务正文。按状态分四种（空闲 / 有派单在跑 / 已派单进度未回写 / 有未完成批次但执行器空闲），纵向排，间距小。 */
+/** 当前任务正文。按状态分四种（空闲 / 有派单在跑 / 已派单进度未回写 / 有未完成批次但执行器空闲），纵向排。 */
 export function CurrentTaskBody({ state, step = 0 }: { state: TaskState; step?: number }) {
   const batch = TASK_BATCH;
-  const nameLink = (
-    <Link className="stats-task__name" to={batchPath(batch.id)}>
-      {batch.app}
-    </Link>
-  );
   const batchLink = (
-    <Link className="task-monitor-aux" to={batchPath(batch.id)}>
+    <Link to={batchPath(batch.id)}>
       批次 #{batch.id}
     </Link>
   );
@@ -63,7 +120,7 @@ export function CurrentTaskBody({ state, step = 0 }: { state: TaskState; step?: 
         {state === "error" ? <Typography.Text type="danger">派单失败：执行机-01 心跳超时，没有领走这一批。</Typography.Text> : null}
         <Typography.Text type="secondary">现在没有在跑的任务。</Typography.Text>
         {state === "stopped" ? (
-          <div className="stats-task__line">
+          <div className="stats-task__resume">
             <Tag color="orange">自动续跑已停</Tag>
             <Typography.Text type="secondary">连续续跑 3 轮仍有户未完成，已到上限。</Typography.Text>
           </div>
@@ -79,35 +136,31 @@ export function CurrentTaskBody({ state, step = 0 }: { state: TaskState; step?: 
     const counts: TaskCounts = { ...base, done: base.done + moved, queued: base.queued - moved };
     return (
       <div className="stats-task">
-        <div className="stats-task__line">
-          {nameLink}
-          <Tag color="processing">进行中</Tag>
-          <Tag color="blue">MIS_ID {batch.misId}</Tag>
-          {batch.round >= 2 ? <Tag color="purple">第 {batch.round} 轮</Tag> : null}
-          <Tag color="blue">{batch.area}</Tag>
-          <Typography.Text type="secondary" className="task-monitor-aux">
-            机器人 {batch.robot}
-          </Typography.Text>
-          {batch.pack ? (
-            <Tag color="success" className="task-monitor-aux">
-              运行包 {batch.pack}
-            </Tag>
-          ) : (
-            <Tag className="task-monitor-aux">仓库脚本</Tag>
-          )}
-          {batchLink}
-        </div>
+        <TaskIdentity
+          status="进行中"
+          statusColor="processing"
+          showRound
+          core={[
+            <span key="mis">MIS_ID {batch.misId}</span>,
+            <span key="area">{batch.area}</span>,
+          ]}
+          aux={[
+            <span key="robot">机器人 {batch.robot}</span>,
+            <span key="pack">{batch.pack ? `运行包 ${batch.pack}` : "仓库脚本"}</span>,
+            batchLink,
+          ]}
+        />
         <TaskProgress counts={counts} flowing />
         {state === "wlerror" ? (
           <Typography.Text type="danger" className="stats-task__note">
             白名单列读失败：税费种认定列不存在或没有读权限。
           </Typography.Text>
         ) : (
-          <CountTags counts={counts} whitelist />
+          <CountMetrics counts={counts} whitelist />
         )}
         <div className="stats-task__doing">
-          <Tag color="blue">正在</Tag>
-          {batch.doing}
+          <span className="stats-task__doing-label">正在</span>
+          <span className="stats-task__doing-text">{batch.doing}</span>
         </div>
       </div>
     );
@@ -126,20 +179,22 @@ export function CurrentTaskBody({ state, step = 0 }: { state: TaskState; step?: 
   const failed = state === "abnormal";
   return (
     <div className="stats-task">
-      <div className="stats-task__line">
-        {nameLink}
-        <Tag color={failed ? "error" : "default"}>{failed ? "异常" : "未完成"}</Tag>
-        <Tag color="blue">MIS_ID {batch.misId}</Tag>
-        <Tag color="blue">{batch.area}</Tag>
-        {batchLink}
-      </div>
+      <TaskIdentity
+        status={failed ? "异常" : "未完成"}
+        statusColor={failed ? "error" : "default"}
+        core={[
+          <span key="mis">MIS_ID {batch.misId}</span>,
+          <span key="area">{batch.area}</span>,
+          <span key="batch" className="task-monitor-aux">{batchLink}</span>,
+        ]}
+      />
       <TaskProgress counts={TASK_COUNTS[failed ? "abnormal" : "unfinished"]} paused={!failed} />
-      <CountTags counts={TASK_COUNTS[failed ? "abnormal" : "unfinished"]} whitelist={false} />
-      <Typography.Text type="secondary">
+      <CountMetrics counts={TASK_COUNTS[failed ? "abnormal" : "unfinished"]} whitelist={false} />
+      <Typography.Text type="secondary" className="stats-task__hint">
         执行器空闲{failed ? "（本批已停）" : ""}。未完成户可在高级任务计划对该任务点「开始」续跑。
       </Typography.Text>
       {!failed ? (
-        <div className="stats-task__line">
+        <div className="stats-task__resume">
           <Tag color="gold">自动续跑</Tag>
           <Typography.Text type="secondary">
             上一轮有户在冷却 / 日切，计划 {dayjs().add(1, "day").format("MM-DD")} 00:10 自动开始

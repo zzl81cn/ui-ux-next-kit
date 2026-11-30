@@ -103,6 +103,20 @@ cd demo/console && pnpm install && pnpm dev
 
 尺寸、验收与文案以 `references/public-components.md` 的「手机壳」「API执行记录」「控制台壳」为准。
 
+## 仓库与演示边界（勿越线）
+
+本仓库以 **Skill / 契约为主，`demo/console` 为辅**。在线演示走 **GitHub Pages 静态托管**，没有常驻服务端，也**不上数据库、不上独立 API 进程**。改 demo、加图表预置、加「保存」能力时，不要越过下面这条线。
+
+| 层级 | 允许 | 禁止（本仓库 demo） |
+| --- | --- | --- |
+| 主交付 | npm 上的 Skill、契约、规则、脚本 | 把 demo 做成必须依赖后端才能安装/使用的包 |
+| 部署 | `vite build` 静态资源 → Pages / 任意静态托管 | 为 demo 引入需长期运行的服务、Docker 里的库、云函数当「正式持久化」 |
+| 默认数据 | 仓库内 seed、生成器（列表 / 图表按量造数） | 运行时去打生产库或远程业务 API |
+| 用户改过的 | `localStorage` / IndexedDB（品牌 Logo、演示偏好等）；刷新本机还在，换浏览器没有 | 服务端会话、多端同步、上传落盘到对象存储当演示标配 |
+| 页面数据访问 | 只调 `listXxx` / `saveXxx` 一类本地门面，便于以后换实现 | 页面里直接假设有 REST/GraphQL 后端 |
+
+说明：`references/exemplar-rpa-architecture.md` 里的「同仓 API + 数据库」是给**业务新项目**借鉴的可选形态，**不是**本仓库 demo 的演进目标。Skill 演示要加厚，优先加厚 seed / 生成器与本机持久化，而不是把 Pages 演示做成全栈后台。
+
 ## 发布和应用
 
 当前发布版本是 `0.0.11`，页面是 https://www.npmjs.com/package/ui-ux-next-kit 。`latest` 指向这一版。注册表上的 `0.0.0-stage` 是 npm 的占位版本，不要安装，也不要删除。
@@ -198,7 +212,7 @@ ui-ux-next-kit/                   # 仓库目录（Skill 名：ui-ux-next-kit）
 │   ├── audit-dimensions.md       # A–I 维度判定与红线
 │   └── rules-sediment.md         # 规则沉淀说明
 ├── demo/
-│   └── console/                  # 按规范跑起来的前端演示（本地 mock，不带公司名）
+│   └── console/                  # 按规范跑起来的前端演示（Pages 静态；seed + 本机存储，不上库）
 ├── scripts/                      # 静态检索引擎
 │   ├── check-tokens.sh           # 硬编码色、内联 style 等
 │   ├── check-globals.sh          # 全局类名污染、z-index 等

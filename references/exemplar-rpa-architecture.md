@@ -2,6 +2,8 @@
 
 新项目可以借鉴这套仓库形态。它不是 UI 审计的必选项。只做纯前端、或后端已经在另一个仓库时，不必照搬。
 
+**不要用这套形态改造本仓库的 `demo/console`。** ui-ux-next-kit 以 Skill 为主，演示挂在 GitHub Pages 上，只允许静态资源 + seed/生成器 + `localStorage`/`IndexedDB`。见仓库 README「仓库与演示边界（勿越线）」。
+
 源文件：范本 `docs/ARCHITECTURE.md`。下面只保留「一个仓库里前后端仍然分开」这一层。执行面（Temporal、Playwright、Worker）属于那套业务，普通后台不抄。
 
 ## 同仓，但不混在一个进程里

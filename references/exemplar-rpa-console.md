@@ -29,6 +29,8 @@ Figma 若交付 Arco，不要按那套组件硬套。视觉规格用手绘的色
 | 桌面控件 | 表格、表单、日期、空状态、确认、消息用 antd / ProComponents |
 | 手机 | 仅在视口切到手机壳时用 `antd-mobile` 5。桌面页面不要引用它 |
 
+**本仓库的 `demo/console` 例外：** Skill 为主、演示为辅，GitHub Pages **静态部署**。数据用 seed / 生成器 + 浏览器本机存储；**不上库、不上常驻 API**。业务新项目若要全栈，见 `exemplar-rpa-architecture.md`，不要把那套抄回本 demo。边界全文见仓库 README「仓库与演示边界（勿越线）」。
+
 桌面映射：
 
 | 场景 | 使用 |

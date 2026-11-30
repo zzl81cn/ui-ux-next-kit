@@ -1,6 +1,6 @@
 # 公共组件
 
-新项目和审计都用这里的契约还原，不看实现源码自己补数字。来源是范本 `docs/UI_SPEC_EXTRACTION.md` 与 `docs/DESIGN.md` §3.0–§3.16，同步到 2026-11-28。数字、色值、文案和时长以本文件为准。对不上验收清单就改实现，不要改这里的数字。产品名在本套件里用「管理控制台」，Logo 和 favicon 用套件自带的默认图。
+新项目和审计都用这里的契约还原，不看实现源码自己补数字。来源是范本 `docs/UI_SPEC_EXTRACTION.md` 与 `docs/DESIGN.md` §3.0–§3.16，同步到 2026-11-29。数字、色值、文案和时长以本文件为准。对不上验收清单就改实现，不要改这里的数字。产品名在本套件里用「管理控制台」，Logo 和 favicon 用套件自带的默认图。
 
 UI、UX 规范未尽事宜，严格按照 antd 的规范实现。本文件写了的尺寸、文案、顺序和状态仍以本文件为准。
 
@@ -295,18 +295,31 @@ UI、UX 规范未尽事宜，严格按照 antd 的规范实现。本文件写了
 ### 骨架
 
 ```tsx
-<ListPageShell>
-  <Space className="console-list-stack" orientation="vertical" size="middle" style={{ width: "100%" }}>
-    {/* 可选：Tabs / Alert */}
-    <div className="console-executions-pane">
-      <DashFilterPanel onReset={…} onSearch={…}>…</DashFilterPanel>
-      <DataTable fullHeight search={false} scroll={{ x: "max-content" }} … />
-    </div>
-  </Space>
-</ListPageShell>
+{/* 可选：Tabs / Alert */}
+<div className="console-executions-pane">
+  <DashFilterPanel onReset={…} onSearch={…}>…</DashFilterPanel>
+  <ProTable
+    className="console-pro-table"
+    search={false}
+    cardBordered
+    scroll={{ x: "max-content", y: scrollY }}
+    …
+  />
+</div>
 ```
 
-筛选在表外，表的 `search` 关掉。两者同一纵列，间距 16px。只有表体滚动，整页不滚。
+范本里若有 `DataTable` 适配层，用它包住 `ProTable` 也可以；**没有适配层时直接 `ProTable` + `cardBordered` 即可**。`cardBordered` 会自带一层 `ant-pro-card` 表卡，**不要再在外面套一层 `ProCard` / `Card` 去「补卡」**。筛选在表外，表的 `search` 关掉。两者同一纵列，间距 16px。只有表体滚动，整页不滚。
+
+### 壳必须挂上（漏了表卡会塌）
+
+满高表靠内容区 flex 把高度传下去。范本壳是：路由进 `LOCKED` → 内容区加 `is-lock`（`display:flex`、不整页滚）→ `.console-executions-pane` → `.console-pro-table` → 内部 `ant-pro-card`。
+
+**硬规则（非专业前端也要照做）：**
+
+1. 凡用「筛选 + 满高表」的路由，必须写进壳的 `LOCKED`（或等价地给 `.console-main-content` 加上 `is-lock`）。只抄页面 JSX、不登记路由，**不合格**。
+2. 打开该路由后量一下表卡：`.console-pro-table > .ant-pro-card` 的高度应接近「视口高 − 顶栏 − 面包屑 − 筛选卡」，大约几百像素。**若只有几像素、表行漂在灰底上、底下空出一大截**，就是漏挂 `is-lock`，先改壳再改表。
+3. 初次进入、点查询、点表头刷新时，表要有 `loading`；后台静默轮询可以不闪 loading。
+4. 对照范本：`demo/console` 的「执行记录 / 用户管理」等页都在 `LOCKED` 里。新加列表页照抄它们的壳登记，不要只抄筛选和列。
 
 ### 高度
 
@@ -323,11 +336,14 @@ UI、UX 规范未尽事宜，严格按照 antd 的规范实现。本文件写了
 
 ### 验收
 
+- [ ] 该路由已进 `LOCKED`（或内容区已有 `is-lock`）；`.console-main-content` 是 `display:flex`
+- [ ] `.console-pro-table > .ant-pro-card` 高度接近剩余视口，不是几像素；表行包在表卡里，不漂在灰底上
+- [ ] 没有在 `ProTable` 外再套一层多余的 `ProCard` / `Card` 去「补嵌套」
 - [ ] 筛选在表外，表内没有第二套查询区
 - [ ] 整页不滚动。筛选展开后只是表体变矮
 - [ ] 分页距表体 8px，下面约有 24px 预留，不贴浏览器底，也不空出一大截
 - [ ] 数据只有一两行（或筛选后几乎为空）时，表体仍撑满、分页仍贴在同一位置，不会跟着最后一行上浮
-- [ ] 加载中表体已经占住高度，分页出现时不把表顶跳
+- [ ] 加载中表体已经占住高度，分页出现时不把表顶跳；初次进入 / 查询 / 手动刷新有表 loading
 
 ## API执行记录
 
@@ -1423,6 +1439,8 @@ UI、UX 规范未尽事宜，严格按照 antd 的规范实现。本文件写了
 
 视口锁住：页面本身不滚。普通页滚内容区；满高表只滚表体；系统设置只滚表单，保存条贴底。
 
+**满高列表与 `LOCKED`：** 凡「筛选 + 满高表」页（见「筛选列表」），路由必须进壳的 `LOCKED`，内容区才会带 `is-lock`。漏登记时表卡高度会塌成几像素，看起来像没包卡——先补 `LOCKED`，不要再套一层 `ProCard`。范本见 `demo/console/src/layouts/ConsoleLayout.tsx` 的 `LOCKED` 集合。
+
 ### 动效与状态
 
 | 项 | 值 |
@@ -1457,6 +1475,7 @@ UI、UX 规范未尽事宜，严格按照 antd 的规范实现。本文件写了
 - [ ] 默认面包屑在内容区第一行，最后一段不可点。页头标题条不出现。系统配置可切到「顶部导航」，顶栏出现同一份面包屑、内容区不再重复
 - [ ] 面包屑在内容区时，换页面包屑不动、正文滑入；在顶部导航时，顶栏面包屑随路由更新。减少动效时正文不滑
 - [ ] 侧栏可收起；收起后用收缩菜单 Logo，展开用导航 Logo
+- [ ] 每个「筛选 + 满高表」路由都在 `LOCKED` 里；打开后表卡高度正常（见「筛选列表」），不是几像素塌陷
 - [ ] 直出整套后台时，侧栏按下面的兜底表能点开系统设置的每一项和日志下的每一项。分组地址进该组第一页。没有的地址停在壳里，并写「这个地址没有对应页面」
 
 ### 直出路由兜底

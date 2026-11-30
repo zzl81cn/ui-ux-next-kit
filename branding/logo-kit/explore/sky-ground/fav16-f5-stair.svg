@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">F5 stair blocks</title>
+  
+  <rect width="32" height="32" rx="6" fill="#0F766E"/>
+  <defs><clipPath id="t"><rect width="32" height="32" rx="6"/></clipPath></defs>
+  <g clip-path="url(#t)" fill="#FFFFFF">
+    <!-- left block -->
+    <path d="M2 2 h15 a2 2 0 0 1 2 2 v5 h-8 v8 h8 v5 a2 2 0 0 1 -2 2 H2 a2 2 0 0 1 -2 -2 V4 a2 2 0 0 1 2 -2 z"/>
+    <!-- right block -->
+    <path d="M17 7 h13 a2 2 0 0 1 2 2 v17 a2 2 0 0 1 -2 2 H17 a2 2 0 0 1 -2 -2 v-5 h8 v-8 h-8 V9 a2 2 0 0 1 2 -2 z"/>
+  </g>
+
+</svg>

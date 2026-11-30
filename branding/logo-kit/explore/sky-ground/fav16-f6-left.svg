@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">F6 left dominant</title>
+  
+  <rect width="32" height="32" rx="6" fill="#0F766E"/>
+  <defs><clipPath id="t"><rect width="32" height="32" rx="6"/></clipPath></defs>
+  <g clip-path="url(#t)" fill="#FFFFFF">
+    <path d="M2 2 H20 A3 3 0 0 1 23 5 V10 H14 A2 2 0 0 0 12 12 V18 A2 2 0 0 0 14 20 H23 V25 A3 3 0 0 1 20 28 H2 A3 3 0 0 1 -1 25 V5 A3 3 0 0 1 2 2 Z"/>
+    <!-- small right stub -->
+    <path d="M20 8 H30 A2 2 0 0 1 32 10 V26 A2 2 0 0 1 30 28 H22 V22 H27 V14 H20 Z"/>
+  </g>
+
+</svg>

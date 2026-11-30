@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">ui-ux-next-kit Favicon</title>
+  <defs>
+    <clipPath id="tile"><rect width="32" height="32" rx="6"/></clipPath>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="#0F766E"/>
+  <g clip-path="url(#tile)" fill="#FFFFFF">
+    <!-- left: top flush, slightly larger; jaw channel ~4 units -->
+    <path d="M2 2 H18 a2 2 0 0 1 2 2 v4 H12 v10 h8 v4 a2 2 0 0 1 -2 2 H2 a2 2 0 0 1 -2 -2 V4 a2 2 0 0 1 2 -2 z"/>
+    <!-- right: bottom flush -->
+    <path d="M16 6 H30 a2 2 0 0 1 2 2 v20 a2 2 0 0 1 -2 2 H16 a2 2 0 0 1 -2 -2 v-4 h8 V14 h-8 V8 a2 2 0 0 1 2 -2 z"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">F1 bold wide seam</title>
+  
+  <rect width="32" height="32" rx="6" fill="#0F766E"/>
+  <g fill="#FFFFFF">
+    <!-- left: flush top+left-ish, wider -->
+    <path d="M2 2 H16 A3 3 0 0 1 19 5 V9 H12 A2 2 0 0 0 10 11 V17 A2 2 0 0 0 12 19 H19 V23 A3 3 0 0 1 16 26 H2 A3 3 0 0 1 -1 23 V5 A3 3 0 0 1 2 2 Z"/>
+    <!-- right: flush bottom+right, narrower -->
+    <path d="M18 6 H30 A3 3 0 0 1 33 9 V27 A3 3 0 0 1 30 30 H18 A3 3 0 0 1 15 27 V23 H22 A2 2 0 0 0 24 21 V15 A2 2 0 0 0 22 13 H15 V9 A3 3 0 0 1 18 6 Z"/>
+  </g>
+
+</svg>

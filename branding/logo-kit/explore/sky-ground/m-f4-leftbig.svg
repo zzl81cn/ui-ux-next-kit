@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">M3 F4思路 · 左块更大</title>
+  <defs>
+    <clipPath id="outer"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0F766E"/>
+  <g clip-path="url(#outer)">
+    <rect x="12" y="12" width="232" height="232" rx="36" fill="#FFFFFF"/>
+    <path fill="#0F766E" d="M120 12 H184 V84 H152 V108 H208 V148 H152 V172 H184 V244 H120 V172 H88 V148 H136 V108 H88 V84 H120 Z"/>
+  </g>
+</svg>

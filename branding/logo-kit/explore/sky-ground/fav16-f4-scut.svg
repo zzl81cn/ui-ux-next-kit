@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">F4 single tile + bold S cut</title>
+  
+  <rect width="32" height="32" rx="6" fill="#0F766E"/>
+  <defs><clipPath id="t"><rect width="32" height="32" rx="6"/></clipPath></defs>
+  <g clip-path="url(#t)">
+    <rect x="3" y="3" width="26" height="26" rx="5" fill="#FFFFFF"/>
+    <!-- bold S / latch cut as teal path -->
+    <path fill="#0F766E" d="M14 3 H22 V11 H18 V13 H24 V19 H18 V21 H22 V29 H14 V21 H10 V19 H16 V13 H10 V11 H14 Z"/>
+  </g>
+
+</svg>

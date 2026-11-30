@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">M4 F4思路 · 顶天踩地切割</title>
+  <defs>
+    <clipPath id="outer"><rect width="256" height="256" rx="44"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="44" fill="#0F766E"/>
+  <g clip-path="url(#outer)">
+    <rect x="10" y="10" width="236" height="236" rx="32" fill="#FFFFFF"/>
+    <path fill="#0F766E" d="M108 0 H184 V80 H140 V100 H200 V156 H140 V176 H184 V256 H108 V176 H72 V156 H124 V100 H72 V80 H108 Z"/>
+  </g>
+</svg>

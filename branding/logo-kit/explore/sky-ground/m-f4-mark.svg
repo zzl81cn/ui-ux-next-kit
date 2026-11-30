@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">M7 F4思路 · 双色整板挖缝（无标）</title>
+  <defs>
+    <mask id="hole">
+      <rect width="256" height="256" rx="40" fill="white"/>
+      <path fill="black" d="M120 12 H184 V84 H152 V108 H208 V148 H152 V172 H184 V244 H120 V172 H88 V148 H136 V108 H88 V84 H120 Z"/>
+    </mask>
+  </defs>
+  <g mask="url(#hole)">
+    <rect width="256" height="256" rx="40" fill="#14B8A6"/>
+    <rect x="120" y="0" width="136" height="256" fill="#0F766E"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">ui-ux-next-kit Favicon</title>
+  <defs>
+    <clipPath id="tile"><rect width="32" height="32" rx="6"/></clipPath>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="#0F766E"/>
+  <g clip-path="url(#tile)" fill="#FFFFFF">
+    <path d="M1 1 h17 a2 2 0 0 1 2 2 v5 H11 v10 h9 v5 a2 2 0 0 1 -2 2 H1 a2 2 0 0 1 -2 -2 V3 a2 2 0 0 1 2 -2 z"/>
+    <path d="M16 6 h15 a2 2 0 0 1 2 2 v21 a2 2 0 0 1 -2 2 H16 a2 2 0 0 1 -2 -2 v-5 h9 V13 h-9 V8 a2 2 0 0 1 2 -2 z"/>
+  </g>
+</svg>

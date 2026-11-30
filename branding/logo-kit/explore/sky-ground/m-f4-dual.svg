@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">M5 F4思路 · 双色块+透明缝</title>
+  <defs>
+    <clipPath id="plate"><rect x="0" y="0" width="256" height="256" rx="40"/></clipPath>
+    <clipPath id="cut-inv"><path clip-rule="evenodd" d="M0 0 H256 V256 H0 Z M120 12 H184 V84 H152 V108 H208 V148 H152 V172 H184 V244 H120 V172 H88 V148 H136 V108 H88 V84 H120 Z"/></clipPath>
+  </defs>
+  <!-- left mass (bright) under full plate, right mass (deep) on right side; cut punched transparent -->
+  <g clip-path="url(#plate)">
+    <g clip-path="url(#cut-inv)">
+      <rect width="256" height="256" fill="#14B8A6"/>
+      <!-- right half deeper: approximate with rect from mid -->
+      <rect x="128" y="0" width="128" height="256" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

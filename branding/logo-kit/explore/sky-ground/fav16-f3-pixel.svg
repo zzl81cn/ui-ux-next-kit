@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-labelledby="title">
+  <title id="title">F3 pixel-16 geometry</title>
+  
+  <rect width="16" height="16" rx="3" fill="#0F766E"/>
+  <g fill="#FFFFFF">
+    <!-- left C: outer 1,1 to 9,12 -->
+    <path d="M1 1 H8.5 A1.5 1.5 0 0 1 10 2.5 V4 H7 A1 1 0 0 0 6 5 V8 A1 1 0 0 0 7 9 H10 V10.5 A1.5 1.5 0 0 1 8.5 12 H1 A1.5 1.5 0 0 1 -0.5 10.5 V2.5 A1.5 1.5 0 0 1 1 1 Z"/>
+    <!-- right C: outer 7,4 to 15,15 -->
+    <path d="M8.5 4 H15 A1.5 1.5 0 0 1 16.5 5.5 V13.5 A1.5 1.5 0 0 1 15 15 H8.5 A1.5 1.5 0 0 1 7 13.5 V12 H10 A1 1 0 0 0 11 11 V8 A1 1 0 0 0 10 7 H7 V5.5 A1.5 1.5 0 0 1 8.5 4 Z"/>
+  </g>
+
+</svg>

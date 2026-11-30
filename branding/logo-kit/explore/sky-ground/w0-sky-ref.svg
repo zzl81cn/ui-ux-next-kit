@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">B0 顶天踩地现探索稿</title>
+  <defs>
+    <path id="hook-bright" d="M44.00 0.00 H116.00 A28.00 28.00 0 0 1 144.00 28.00 V88.00 H108.00 A12.00 12.00 0 0 0 96.00 100.00 V132.00 A12.00 12.00 0 0 0 108.00 144.00 H144.00 V168.00 A28.00 28.00 0 0 1 116.00 196.00 H44.00 A28.00 28.00 0 0 1 16.00 168.00 V28.00 A28.00 28.00 0 0 1 44.00 0.00 Z"/>
+    <path id="hook-deep" d="M140.00 60.00 H212.00 A28.00 28.00 0 0 1 240.00 88.00 V228.00 A28.00 28.00 0 0 1 212.00 256.00 H140.00 A28.00 28.00 0 0 1 112.00 228.00 V168.00 H148.00 A12.00 12.00 0 0 0 160.00 156.00 V124.00 A12.00 12.00 0 0 0 148.00 112.00 H112.00 V88.00 A28.00 28.00 0 0 1 140.00 60.00 Z"/>
+    <clipPath id="clip-bottom-cross"><rect x="92.00" y="140.00" width="72.00" height="76.00"/></clipPath>
+    <clipPath id="clip-bright-only"><path d="M44.00 0.00 H116.00 A28.00 28.00 0 0 1 144.00 28.00 V88.00 H108.00 A12.00 12.00 0 0 0 96.00 100.00 V132.00 A12.00 12.00 0 0 0 108.00 144.00 H144.00 V168.00 A28.00 28.00 0 0 1 116.00 196.00 H44.00 A28.00 28.00 0 0 1 16.00 168.00 V28.00 A28.00 28.00 0 0 1 44.00 0.00 Z"/></clipPath>
+    <clipPath id="clip-deep-only"><path d="M140.00 60.00 H212.00 A28.00 28.00 0 0 1 240.00 88.00 V228.00 A28.00 28.00 0 0 1 212.00 256.00 H140.00 A28.00 28.00 0 0 1 112.00 228.00 V168.00 H148.00 A12.00 12.00 0 0 0 160.00 156.00 V124.00 A12.00 12.00 0 0 0 148.00 112.00 H112.00 V88.00 A28.00 28.00 0 0 1 140.00 60.00 Z"/></clipPath>
+    <filter id="blur-cast" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+  <g id="symbol">
+    <use href="#hook-bright" fill="#14B8A6"/>
+    <g clip-path="url(#clip-bright-only)" opacity="0.35">
+      <use href="#hook-deep" fill="#000000" filter="url(#blur-cast)" transform="translate(1.5 2)"/>
+    </g>
+    <use href="#hook-deep" fill="#0F766E"/>
+    <g clip-path="url(#clip-deep-only)" opacity="0.4">
+      <use href="#hook-bright" fill="#000000" filter="url(#blur-cast)" transform="translate(1.5 2)" clip-path="url(#clip-bottom-cross)"/>
+    </g>
+    <use href="#hook-bright" fill="#14B8A6" clip-path="url(#clip-bottom-cross)"/>
+  </g>
+</svg>

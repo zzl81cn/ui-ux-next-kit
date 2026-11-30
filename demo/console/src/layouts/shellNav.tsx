@@ -1,13 +1,18 @@
 import {
   ApartmentOutlined,
   AuditOutlined,
+  BarChartOutlined,
   DashboardOutlined,
   DesktopOutlined,
+  FieldTimeOutlined,
   FileSearchOutlined,
+  FundOutlined,
   HistoryOutlined,
   IdcardOutlined,
+  LineChartOutlined,
   MenuOutlined,
   MoonOutlined,
+  PieChartOutlined,
   SafetyOutlined,
   SettingOutlined,
   SkinOutlined,
@@ -21,6 +26,11 @@ import type { ThemeMode } from "../theme/ThemeRoot";
 export const SHELL_ICONS: Record<string, ReactNode> = {
   dashboard: <DashboardOutlined />,
   history: <HistoryOutlined />,
+  "bar-chart": <BarChartOutlined />,
+  "line-chart": <LineChartOutlined />,
+  fund: <FundOutlined />,
+  "pie-chart": <PieChartOutlined />,
+  "field-time": <FieldTimeOutlined />,
   setting: <SettingOutlined />,
   skin: <SkinOutlined />,
   menu: <MenuOutlined />,
@@ -38,13 +48,45 @@ export const THEME_OPTIONS: { value: ThemeMode; label: string; icon: ReactNode }
   { value: "system", label: "跟随系统", icon: <DesktopOutlined /> },
 ];
 
-export function toRoutes(nodes: MenuNode[]): { path: string; name: string; icon?: ReactNode; routes?: { path: string; name: string; icon?: ReactNode }[] }[] {
+export type ShellRoute = {
+  path: string;
+  name: string;
+  icon?: ReactNode;
+  routes?: ShellRoute[];
+};
+
+/**
+ * 交给 ProLayout 的 path 必须是真实菜单 path。
+ * 不要把 MenuNode.redirect 写进 route（ProLayout / umi 会把带 redirect 的项滤出菜单或搞乱点击）。
+ * 点击跳转用 menuNavigatePath，按 path 回查菜单树的 redirect。
+ */
+export function toRoutes(nodes: MenuNode[]): ShellRoute[] {
   return nodes.map((item) => ({
-    path: item.redirect || item.path,
+    path: item.path,
     name: item.name,
     icon: SHELL_ICONS[item.icon],
     routes: item.children?.length ? toRoutes(item.children) : undefined,
   }));
+}
+
+function findMenuNode(nodes: MenuNode[], path: string): MenuNode | null {
+  for (const item of nodes) {
+    if (item.path === path) return item;
+    if (item.children?.length) {
+      const hit = findMenuNode(item.children, path);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
+/** 侧栏点击：按 path 回查菜单；有 redirect 跟 redirect，否则跟 path */
+export function menuNavigatePath(pathname: string | undefined, menus: MenuNode[], fallback = "/stats") {
+  if (!pathname) return fallback;
+  const node = findMenuNode(menus, pathname);
+  const redirect = node?.redirect?.trim();
+  if (redirect) return redirect;
+  return node?.path || pathname || fallback;
 }
 
 export function crumbsFor(pathname: string, nodes: MenuNode[], trail: { path: string; name: string }[] = []): { path: string; name: string }[] | null {

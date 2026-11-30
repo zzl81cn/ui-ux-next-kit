@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">r1 Latch Reveal</title>
+  <!-- Deep C-latch visible; bright soft covers only the spine (UR on top). -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="symbol">
+    <path fill="#0F766E" d="M48 68
+      H156 A34 34 0 0 1 190 102
+      V178 A34 34 0 0 1 156 212
+      H48 A34 34 0 0 1 14 178
+      V162 H86 A20 20 0 0 0 106 142
+      V114 A20 20 0 0 0 86 94
+      H14 V102 A34 34 0 0 1 48 68 Z"/>
+    <rect x="112" y="24" width="130" height="130" rx="40" fill="#14B8A6"/>
+  </g>
+</svg>

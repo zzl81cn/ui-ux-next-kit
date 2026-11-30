@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-a">
+  <title id="title-a">ui-ux-next-kit — Spec Layers</title>
+  <!-- Unequal soft panels, cascade left, group optically centred. -->
+  <g id="symbol" fill="#000000">
+    <rect x="64" y="32" width="140" height="52" rx="24"/>
+    <rect x="44" y="102" width="156" height="56" rx="26"/>
+    <rect x="28" y="176" width="168" height="60" rx="28"/>
+  </g>
+</svg>

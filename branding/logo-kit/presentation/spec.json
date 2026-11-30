@@ -1,0 +1,42 @@
+{
+  "brand": "ui-ux-next-kit",
+  "tagline": "Cursor Agent Skill · 控制台 UI/UX 契约",
+  "brief": "ui-ux-next-kit 品牌标。定稿 Kit Latch Twist：双软钩互锁拧缝（上深压亮 / 下亮压深），咬合处投接触影到下层。小尺寸与单色用平涂。",
+  "adjectives": [
+    "精密",
+    "模块",
+    "可安装",
+    "清晰",
+    "下一代"
+  ],
+  "criteria": "16px 可辨；单色可用；深色顶栏用彩色而非纯白；对齐登录 40 / 顶栏 28 / 手机 26。",
+  "industry": "saas",
+  "brand_color": "#0F766E",
+  "greyscale": false,
+  "final": true,
+  "designer": "ui-ux-next-kit identity",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Kit Latch Twist",
+      "symbol": "../masters/next-kit-symbol.svg",
+      "lockup": "../masters/next-kit-horizontal.svg",
+      "stacked": "../masters/next-kit-stacked.svg",
+      "symbol_on_tile": "../masters/next-kit-symbol-white.svg",
+      "lockup_on_dark": "../masters/next-kit-horizontal-white.svg",
+      "tile_color": "#0F766E",
+      "idea": "双软钩拧缝 + 咬合接触影（投到下层），技能卡进项目。",
+      "rationale": [
+        "拧缝换层比平铺叠压更有设计感与错位感",
+        "保留原方标 DNA，不靠指针叙事",
+        "深色顶栏保留青绿彩色，不用纯白反色"
+      ]
+    }
+  ],
+  "recommendation": "Kit Latch Twist + 咬合阴影 C 已定稿。导航/深色槽用带影彩色；收缩与 favicon 用平涂。",
+  "next_steps": [
+    "demo 已用 assets/logo.svg + logo-slim.svg + public/favicon.svg",
+    "其他项目上传 console-slots/ 四槽",
+    "印刷前 lockup 字标转曲"
+  ]
+}

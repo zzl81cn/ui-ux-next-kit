@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">r2 Twin Bite</title>
+  <!-- Bright tongue seats into deep socket; UR on top. -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="symbol">
+    <path fill="#0F766E" d="M36 76
+      H148 V112
+      H116 A24 24 0 0 0 92 136
+      V156 A24 24 0 0 0 116 180
+      H148 V216
+      H72 A36 36 0 0 1 36 180
+      V112 A36 36 0 0 1 72 76 Z"/>
+    <path fill="#14B8A6" d="M100 28
+      H196 A36 36 0 0 1 232 64
+      V168 A36 36 0 0 1 196 204
+      H140 V172
+      H176 A16 16 0 0 0 192 156
+      V124 A16 16 0 0 0 176 108
+      H100 V64 A36 36 0 0 1 136 28 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">w2 weave + arm nudge</title>
+  <!--
+    Same twist paint order, but bottom deep arm extends further left
+    so the cross is unmistakable (拧 / 错位).
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <!-- Bright: bottom tongue pushed a bit right into deep -->
+    <path id="hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H152 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <!-- Deep: bottom-left outer wall pulled left to cross over bright -->
+    <path id="hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 104 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="clip-bottom-cross">
+      <rect x="88" y="136" width="72" height="80"/>
+    </clipPath>
+    <!-- Top cross: keep bright on top by re-stamping bright top tongue -->
+    <clipPath id="clip-top-cross">
+      <rect x="100" y="48" width="56" height="56"/>
+    </clipPath>
+  </defs>
+  <g id="symbol">
+    <use href="#hook-deep" fill="#0F766E"/>
+    <use href="#hook-bright" fill="#14B8A6"/>
+    <use href="#hook-deep" fill="#0F766E" clip-path="url(#clip-bottom-cross)"/>
+    <use href="#hook-bright" fill="#14B8A6" clip-path="url(#clip-top-cross)"/>
+  </g>
+</svg>

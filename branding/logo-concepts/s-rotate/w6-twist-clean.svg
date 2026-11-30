@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">w6 twist clean — single-path tongues</title>
+  <!-- Cleaner single-contour hooks with woven crossings; S-gap preserved. -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <!-- Bright: left plate + top cross bar -->
+    <path id="bright" d="
+      M42 38
+      H118 A30 30 0 0 1 148 68
+      V86
+      H174 A16 16 0 0 1 190 102
+      V114 A16 16 0 0 1 174 130
+      H114 A16 16 0 0 0 98 146
+      V158 A16 16 0 0 0 114 174
+      H148
+      V186 A30 30 0 0 1 118 216
+      H42 A30 30 0 0 1 12 186
+      V68 A30 30 0 0 1 42 38 Z"/>
+    <!-- Deep: right plate + bottom cross bar -->
+    <path id="deep" d="
+      M138 52
+      H214 A30 30 0 0 1 244 82
+      V186 A30 30 0 0 1 214 216
+      H138 A30 30 0 0 1 108 186
+      V170
+      H78 A16 16 0 0 1 62 154
+      V142 A16 16 0 0 1 78 126
+      H142 A16 16 0 0 0 158 110
+      V98 A16 16 0 0 0 142 82
+      H108
+      V82 A30 30 0 0 1 138 52 Z"/>
+    <clipPath id="bot-cross">
+      <rect x="56" y="118" width="72" height="60"/>
+    </clipPath>
+  </defs>
+  <g id="symbol">
+    <use href="#deep" fill="#0F766E"/>
+    <use href="#bright" fill="#14B8A6"/>
+    <use href="#deep" fill="#0F766E" clip-path="url(#bot-cross)"/>
+  </g>
+</svg>

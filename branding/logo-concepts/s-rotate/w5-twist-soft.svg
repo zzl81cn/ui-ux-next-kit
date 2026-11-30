@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">w5 twist soft — based on original A arms</title>
+  <!--
+    Keep original A silhouettes closer; only extend crossing tongues
+    so the S-gap remains, but 红线处 deep clearly rides over bright.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <!-- Original bright + longer top tongue into deep -->
+    <path id="bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z
+      M144 64 H172 A14 14 0 0 1 186 78 V98 A14 14 0 0 1 172 112 H144 V64 Z"/>
+    <!-- Original deep + longer bottom tongue into bright -->
+    <path id="deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z
+      M112 168 H80 A14 14 0 0 1 66 154 V138 A14 14 0 0 1 80 124 H112 V168 Z"/>
+    <clipPath id="bot-cross">
+      <rect x="60" y="120" width="70" height="56"/>
+    </clipPath>
+  </defs>
+  <g id="symbol">
+    <use href="#deep" fill="#0F766E"/>
+    <use href="#bright" fill="#14B8A6"/>
+    <use href="#deep" fill="#0F766E" clip-path="url(#bot-cross)"/>
+  </g>
+</svg>

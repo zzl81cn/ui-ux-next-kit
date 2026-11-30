@@ -20,6 +20,11 @@ Layout 是否唯一；页面内边距、卡片间距、表单栅格；响应式�
 - `.console-pro-table > .ant-pro-card` 高度是否接近剩余视口（几百像素级）；几像素、表行漂在灰底、底下大块空白 → **High**
 - 不要把「再套一层 ProCard」当成修复；先修壳的 `is-lock`
 
+顶部导航面包屑专项（`breadcrumb === header` 或顶栏里挂了 Breadcrumb）：
+
+- 悬停可点段：灰底（`colorBgTextHover`）是否**贴着文字**；若灰底在文字上方单独成块 → **Medium**（常见误用 `line-height: 56px` / 顶栏高度撑高面包屑）
+- 源码检索：面包屑相关选择器是否把 `line-height` 写成 `56px`、`var(--console-header-h)` 或顶栏高度；有则对照 `public-components.md`「控制台壳」改为 flex 垂直居中 + 行高 22px。合格样例：`demo/console/src/styles.css` 的 `.console-breadcrumb--header`
+
 ## D. 交互状态完整性
 
 异步页 loading / empty / error；提交防重；表单校验；危险操作二次确认；成功/失败反馈。

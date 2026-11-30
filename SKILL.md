@@ -81,6 +81,7 @@ bash <skill-root>/scripts/run-all.sh
 - 筛选项是否覆盖列表里已出现的值
 - 宽表第一屏是否包含决策所需列；仅靠颜色的状态有无图例
 - **满高列表轮询**（可定期只跑）：每个「筛选 + 满高表」页按 `references/audit-dimensions.md`「满高列表轮询」四条量 DOM；表卡高度塌成几像素 → High，先查壳 `LOCKED` / `is-lock`，不要建议再套 ProCard。契约见 `references/public-components.md`「筛选列表」
+- **顶栏面包屑悬停**：若面包屑在顶部导航，悬停可点段；灰底飘在文字上方 → Medium，按 `public-components.md`「控制台壳」改为 flex 居中 + 行高 22px（禁止 `line-height: 56px`）。对照 `demo/console/src/styles.css` 的 `.console-breadcrumb--header`
 
 用户要 Lighthouse 时另出一份只读报告，不改产品代码。一次必须带上性能、可访问性、最佳实践、SEO；当次还返回别的类别，一并写入。每类写总分和未通过项的名称、影响、地址。登录挡住时写明停在登录，不编分数。报告落在目标项目根目录：`YYYYMMDD-[项目名]控制台Lighthouse报告.md`。WCAG 清单是后期核对，不拿它当当前改动单。
 

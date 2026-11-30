@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">r6 Inset Click</title>
+  <!-- Deep chassis with evenodd window; bright tile clicks into the frame offset. -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="symbol">
+    <path fill="#0F766E" fill-rule="evenodd" d="
+      M32 56 H176 A40 40 0 0 1 216 96 V208 A40 40 0 0 1 176 248 H72 A40 40 0 0 1 32 208 V96 A40 40 0 0 1 72 56 H32 Z
+      M72 100 H152 A24 24 0 0 1 176 124 V184 A24 24 0 0 1 152 208 H96 A24 24 0 0 1 72 184 V124 A24 24 0 0 1 96 100 H72 Z"/>
+    <rect x="100" y="28" width="124" height="124" rx="36" fill="#14B8A6"/>
+  </g>
+</svg>

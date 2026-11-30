@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">r5 Seam Offset</title>
+  <!-- Deep slab + bright slab with deliberate Z cut / stepped seam — abstract join. -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="symbol">
+    <!-- Deep: stepped right edge -->
+    <path fill="#0F766E" d="M40 72
+      H128 V120
+      H96 V168
+      H128 V212
+      H72 A32 32 0 0 1 40 180
+      V104 A32 32 0 0 1 72 72 Z"/>
+    <!-- Bright: complementary stepped left edge, overlapping on top -->
+    <path fill="#14B8A6" d="M112 28
+      H196 A36 36 0 0 1 232 64
+      V156 A36 36 0 0 1 196 192
+      H128 V144
+      H160 V96
+      H128 V64 A36 36 0 0 1 164 28
+      H112 Z"/>
+  </g>
+</svg>

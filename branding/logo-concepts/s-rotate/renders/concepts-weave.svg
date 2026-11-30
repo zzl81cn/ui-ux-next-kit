@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1498" viewBox="0 0 1600 1498"><rect width="1600" height="1498" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Kit Latch · 拧缝织入</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">红线处改压上：上下交叉换层</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">w0 flat A — no weave</title>
+  <!-- Baseline A: deep always on top (single paint order). -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="c0-symbol">
+    <path fill="#14B8A6" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path fill="#0F766E" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">w0 flat A — no weave</title>
+  <!-- Baseline A: deep always on top (single paint order). -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s064-symbol">
+    <path fill="#14B8A6" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path fill="#0F766E" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+  </g>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">w0 flat A — no weave</title>
+  <!-- Baseline A: deep always on top (single paint order). -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s032-symbol">
+    <path fill="#14B8A6" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path fill="#0F766E" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+  </g>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">w0 flat A — no weave</title>
+  <!-- Baseline A: deep always on top (single paint order). -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s016-symbol">
+    <path fill="#14B8A6" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path fill="#0F766E" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+  </g>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · A 平铺</text><text x="90.0" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">现稿：深钩通体压在上层</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">w1 weave — top bright over, bottom deep over</title>
+  <!--
+    Twist: top junction bright 压上 deep; bottom junction (红线) deep 压上 bright.
+    Recipe: deep → bright → deep clipped to bottom cross.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="c1-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="c1-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <!-- Bottom cross band: covers the红线 junction -->
+    <clipPath id="c1-clip-bottom-cross">
+      <rect x="96" y="140" width="64" height="72"/>
+    </clipPath>
+  </defs>
+  <g id="c1-symbol">
+    <use href="#c1-hook-deep" fill="#0F766E"/>
+    <use href="#c1-hook-bright" fill="#14B8A6"/>
+    <!-- deep 压上 at bottom only -->
+    <use href="#c1-hook-deep" fill="#0F766E" clip-path="url(#c1-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">w1 weave — top bright over, bottom deep over</title>
+  <!--
+    Twist: top junction bright 压上 deep; bottom junction (红线) deep 压上 bright.
+    Recipe: deep → bright → deep clipped to bottom cross.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s164-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s164-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <!-- Bottom cross band: covers the红线 junction -->
+    <clipPath id="s164-clip-bottom-cross">
+      <rect x="96" y="140" width="64" height="72"/>
+    </clipPath>
+  </defs>
+  <g id="s164-symbol">
+    <use href="#s164-hook-deep" fill="#0F766E"/>
+    <use href="#s164-hook-bright" fill="#14B8A6"/>
+    <!-- deep 压上 at bottom only -->
+    <use href="#s164-hook-deep" fill="#0F766E" clip-path="url(#s164-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">w1 weave — top bright over, bottom deep over</title>
+  <!--
+    Twist: top junction bright 压上 deep; bottom junction (红线) deep 压上 bright.
+    Recipe: deep → bright → deep clipped to bottom cross.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s132-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s132-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <!-- Bottom cross band: covers the红线 junction -->
+    <clipPath id="s132-clip-bottom-cross">
+      <rect x="96" y="140" width="64" height="72"/>
+    </clipPath>
+  </defs>
+  <g id="s132-symbol">
+    <use href="#s132-hook-deep" fill="#0F766E"/>
+    <use href="#s132-hook-bright" fill="#14B8A6"/>
+    <!-- deep 压上 at bottom only -->
+    <use href="#s132-hook-deep" fill="#0F766E" clip-path="url(#s132-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">w1 weave — top bright over, bottom deep over</title>
+  <!--
+    Twist: top junction bright 压上 deep; bottom junction (红线) deep 压上 bright.
+    Recipe: deep → bright → deep clipped to bottom cross.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s116-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s116-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <!-- Bottom cross band: covers the红线 junction -->
+    <clipPath id="s116-clip-bottom-cross">
+      <rect x="96" y="140" width="64" height="72"/>
+    </clipPath>
+  </defs>
+  <g id="s116-symbol">
+    <use href="#s116-hook-deep" fill="#0F766E"/>
+    <use href="#s116-hook-bright" fill="#14B8A6"/>
+    <!-- deep 压上 at bottom only -->
+    <use href="#s116-hook-deep" fill="#0F766E" clip-path="url(#s116-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · 拧缝</text><text x="592.6666666666667" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">上亮压深、下深压亮（红线处）</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title">w2 weave + arm nudge</title>
+  <!--
+    Same twist paint order, but bottom deep arm extends further left
+    so the cross is unmistakable (拧 / 错位).
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <!-- Bright: bottom tongue pushed a bit right into deep -->
+    <path id="c2-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H152 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <!-- Deep: bottom-left outer wall pulled left to cross over bright -->
+    <path id="c2-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 104 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="c2-clip-bottom-cross">
+      <rect x="88" y="136" width="72" height="80"/>
+    </clipPath>
+    <!-- Top cross: keep bright on top by re-stamping bright top tongue -->
+    <clipPath id="c2-clip-top-cross">
+      <rect x="100" y="48" width="56" height="56"/>
+    </clipPath>
+  </defs>
+  <g id="c2-symbol">
+    <use href="#c2-hook-deep" fill="#0F766E"/>
+    <use href="#c2-hook-bright" fill="#14B8A6"/>
+    <use href="#c2-hook-deep" fill="#0F766E" clip-path="url(#c2-clip-bottom-cross)"/>
+    <use href="#c2-hook-bright" fill="#14B8A6" clip-path="url(#c2-clip-top-cross)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title">w2 weave + arm nudge</title>
+  <!--
+    Same twist paint order, but bottom deep arm extends further left
+    so the cross is unmistakable (拧 / 错位).
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <!-- Bright: bottom tongue pushed a bit right into deep -->
+    <path id="s264-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H152 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <!-- Deep: bottom-left outer wall pulled left to cross over bright -->
+    <path id="s264-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 104 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s264-clip-bottom-cross">
+      <rect x="88" y="136" width="72" height="80"/>
+    </clipPath>
+    <!-- Top cross: keep bright on top by re-stamping bright top tongue -->
+    <clipPath id="s264-clip-top-cross">
+      <rect x="100" y="48" width="56" height="56"/>
+    </clipPath>
+  </defs>
+  <g id="s264-symbol">
+    <use href="#s264-hook-deep" fill="#0F766E"/>
+    <use href="#s264-hook-bright" fill="#14B8A6"/>
+    <use href="#s264-hook-deep" fill="#0F766E" clip-path="url(#s264-clip-bottom-cross)"/>
+    <use href="#s264-hook-bright" fill="#14B8A6" clip-path="url(#s264-clip-top-cross)"/>
+  </g>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title">w2 weave + arm nudge</title>
+  <!--
+    Same twist paint order, but bottom deep arm extends further left
+    so the cross is unmistakable (拧 / 错位).
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <!-- Bright: bottom tongue pushed a bit right into deep -->
+    <path id="s232-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H152 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <!-- Deep: bottom-left outer wall pulled left to cross over bright -->
+    <path id="s232-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 104 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s232-clip-bottom-cross">
+      <rect x="88" y="136" width="72" height="80"/>
+    </clipPath>
+    <!-- Top cross: keep bright on top by re-stamping bright top tongue -->
+    <clipPath id="s232-clip-top-cross">
+      <rect x="100" y="48" width="56" height="56"/>
+    </clipPath>
+  </defs>
+  <g id="s232-symbol">
+    <use href="#s232-hook-deep" fill="#0F766E"/>
+    <use href="#s232-hook-bright" fill="#14B8A6"/>
+    <use href="#s232-hook-deep" fill="#0F766E" clip-path="url(#s232-clip-bottom-cross)"/>
+    <use href="#s232-hook-bright" fill="#14B8A6" clip-path="url(#s232-clip-top-cross)"/>
+  </g>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title">w2 weave + arm nudge</title>
+  <!--
+    Same twist paint order, but bottom deep arm extends further left
+    so the cross is unmistakable (拧 / 错位).
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <!-- Bright: bottom tongue pushed a bit right into deep -->
+    <path id="s216-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H152 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <!-- Deep: bottom-left outer wall pulled left to cross over bright -->
+    <path id="s216-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 104 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s216-clip-bottom-cross">
+      <rect x="88" y="136" width="72" height="80"/>
+    </clipPath>
+    <!-- Top cross: keep bright on top by re-stamping bright top tongue -->
+    <clipPath id="s216-clip-top-cross">
+      <rect x="100" y="48" width="56" height="56"/>
+    </clipPath>
+  </defs>
+  <g id="s216-symbol">
+    <use href="#s216-hook-deep" fill="#0F766E"/>
+    <use href="#s216-hook-bright" fill="#14B8A6"/>
+    <use href="#s216-hook-deep" fill="#0F766E" clip-path="url(#s216-clip-bottom-cross)"/>
+    <use href="#s216-hook-bright" fill="#14B8A6" clip-path="url(#s216-clip-top-cross)"/>
+  </g>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · 拧缝+伸臂</text><text x="1095.3333333333335" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="1095.3333333333335" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">下臂加长，交叉更明显</text><rect x="60" y="808" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="848" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c3-title">w3 strong twist offset</title>
+  <!--
+    Stronger 错位: bright shifts up-left 4px, deep down-right 4px,
+    plus weave at crossings — reads as twisted latch.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="c3-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H152 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="c3-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 100 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="c3-clip-bottom-cross">
+      <rect x="84" y="132" width="80" height="84"/>
+    </clipPath>
+    <clipPath id="c3-clip-top-cross">
+      <rect x="96" y="44" width="60" height="60"/>
+    </clipPath>
+  </defs>
+  <g id="c3-symbol">
+    <g transform="translate(4 4)">
+      <use href="#c3-hook-deep" fill="#0F766E"/>
+    </g>
+    <g transform="translate(-4 -4)">
+      <use href="#c3-hook-bright" fill="#14B8A6"/>
+    </g>
+    <g transform="translate(4 4)">
+      <use href="#c3-hook-deep" fill="#0F766E" clip-path="url(#c3-clip-bottom-cross)"/>
+    </g>
+    <g transform="translate(-4 -4)">
+      <use href="#c3-hook-bright" fill="#14B8A6" clip-path="url(#c3-clip-top-cross)"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="1174" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s364-title">w3 strong twist offset</title>
+  <!--
+    Stronger 错位: bright shifts up-left 4px, deep down-right 4px,
+    plus weave at crossings — reads as twisted latch.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s364-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H152 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s364-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 100 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s364-clip-bottom-cross">
+      <rect x="84" y="132" width="80" height="84"/>
+    </clipPath>
+    <clipPath id="s364-clip-top-cross">
+      <rect x="96" y="44" width="60" height="60"/>
+    </clipPath>
+  </defs>
+  <g id="s364-symbol">
+    <g transform="translate(4 4)">
+      <use href="#s364-hook-deep" fill="#0F766E"/>
+    </g>
+    <g transform="translate(-4 -4)">
+      <use href="#s364-hook-bright" fill="#14B8A6"/>
+    </g>
+    <g transform="translate(4 4)">
+      <use href="#s364-hook-deep" fill="#0F766E" clip-path="url(#s364-clip-bottom-cross)"/>
+    </g>
+    <g transform="translate(-4 -4)">
+      <use href="#s364-hook-bright" fill="#14B8A6" clip-path="url(#s364-clip-top-cross)"/>
+    </g>
+  </g>
+</svg>
+</g><text x="122" y="1258" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="1206" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s332-title">w3 strong twist offset</title>
+  <!--
+    Stronger 错位: bright shifts up-left 4px, deep down-right 4px,
+    plus weave at crossings — reads as twisted latch.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s332-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H152 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s332-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 100 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s332-clip-bottom-cross">
+      <rect x="84" y="132" width="80" height="84"/>
+    </clipPath>
+    <clipPath id="s332-clip-top-cross">
+      <rect x="96" y="44" width="60" height="60"/>
+    </clipPath>
+  </defs>
+  <g id="s332-symbol">
+    <g transform="translate(4 4)">
+      <use href="#s332-hook-deep" fill="#0F766E"/>
+    </g>
+    <g transform="translate(-4 -4)">
+      <use href="#s332-hook-bright" fill="#14B8A6"/>
+    </g>
+    <g transform="translate(4 4)">
+      <use href="#s332-hook-deep" fill="#0F766E" clip-path="url(#s332-clip-bottom-cross)"/>
+    </g>
+    <g transform="translate(-4 -4)">
+      <use href="#s332-hook-bright" fill="#14B8A6" clip-path="url(#s332-clip-top-cross)"/>
+    </g>
+  </g>
+</svg>
+</g><text x="196" y="1258" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="1222" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s316-title">w3 strong twist offset</title>
+  <!--
+    Stronger 错位: bright shifts up-left 4px, deep down-right 4px,
+    plus weave at crossings — reads as twisted latch.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s316-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H152 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s316-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 100 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s316-clip-bottom-cross">
+      <rect x="84" y="132" width="80" height="84"/>
+    </clipPath>
+    <clipPath id="s316-clip-top-cross">
+      <rect x="96" y="44" width="60" height="60"/>
+    </clipPath>
+  </defs>
+  <g id="s316-symbol">
+    <g transform="translate(4 4)">
+      <use href="#s316-hook-deep" fill="#0F766E"/>
+    </g>
+    <g transform="translate(-4 -4)">
+      <use href="#s316-hook-bright" fill="#14B8A6"/>
+    </g>
+    <g transform="translate(4 4)">
+      <use href="#s316-hook-deep" fill="#0F766E" clip-path="url(#s316-clip-bottom-cross)"/>
+    </g>
+    <g transform="translate(-4 -4)">
+      <use href="#s316-hook-bright" fill="#14B8A6" clip-path="url(#s316-clip-top-cross)"/>
+    </g>
+  </g>
+</svg>
+</g><text x="246" y="1258" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="1294" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">D · 拧缝+错位</text><text x="90.0" y="1328" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">再加对角错位，拧感最强</text></svg>

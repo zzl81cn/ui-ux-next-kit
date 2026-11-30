@@ -1,0 +1,433 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1498" viewBox="0 0 1600 1498"><rect width="1600" height="1498" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Kit Latch · 咬合阴影</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">只在交叉处投接触影</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">w1 weave flip — top deep over, bottom bright over</title>
+  <!--
+    concepts-weave B 压层对调:
+    原 B: 上亮压深 / 下深压亮
+    现:   上深压亮 / 下亮压深
+    Recipe: bright → deep → bright clipped to bottom cross.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="c0-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="c0-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="c0-clip-bottom-cross">
+      <rect x="96" y="140" width="64" height="72"/>
+    </clipPath>
+  </defs>
+  <g id="c0-symbol">
+    <use href="#c0-hook-bright" fill="#14B8A6"/>
+    <use href="#c0-hook-deep" fill="#0F766E"/>
+    <!-- bright 压上 at bottom only（对调后的红线侧） -->
+    <use href="#c0-hook-bright" fill="#14B8A6" clip-path="url(#c0-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">w1 weave flip — top deep over, bottom bright over</title>
+  <!--
+    concepts-weave B 压层对调:
+    原 B: 上亮压深 / 下深压亮
+    现:   上深压亮 / 下亮压深
+    Recipe: bright → deep → bright clipped to bottom cross.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s064-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s064-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s064-clip-bottom-cross">
+      <rect x="96" y="140" width="64" height="72"/>
+    </clipPath>
+  </defs>
+  <g id="s064-symbol">
+    <use href="#s064-hook-bright" fill="#14B8A6"/>
+    <use href="#s064-hook-deep" fill="#0F766E"/>
+    <!-- bright 压上 at bottom only（对调后的红线侧） -->
+    <use href="#s064-hook-bright" fill="#14B8A6" clip-path="url(#s064-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">w1 weave flip — top deep over, bottom bright over</title>
+  <!--
+    concepts-weave B 压层对调:
+    原 B: 上亮压深 / 下深压亮
+    现:   上深压亮 / 下亮压深
+    Recipe: bright → deep → bright clipped to bottom cross.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s032-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s032-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s032-clip-bottom-cross">
+      <rect x="96" y="140" width="64" height="72"/>
+    </clipPath>
+  </defs>
+  <g id="s032-symbol">
+    <use href="#s032-hook-bright" fill="#14B8A6"/>
+    <use href="#s032-hook-deep" fill="#0F766E"/>
+    <!-- bright 压上 at bottom only（对调后的红线侧） -->
+    <use href="#s032-hook-bright" fill="#14B8A6" clip-path="url(#s032-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">w1 weave flip — top deep over, bottom bright over</title>
+  <!--
+    concepts-weave B 压层对调:
+    原 B: 上亮压深 / 下深压亮
+    现:   上深压亮 / 下亮压深
+    Recipe: bright → deep → bright clipped to bottom cross.
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s016-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s016-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s016-clip-bottom-cross">
+      <rect x="96" y="140" width="64" height="72"/>
+    </clipPath>
+  </defs>
+  <g id="s016-symbol">
+    <use href="#s016-hook-bright" fill="#14B8A6"/>
+    <use href="#s016-hook-deep" fill="#0F766E"/>
+    <!-- bright 压上 at bottom only（对调后的红线侧） -->
+    <use href="#s016-hook-bright" fill="#14B8A6" clip-path="url(#s016-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · 无阴影</text><text x="90.0" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">现定稿平涂</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">sh1 contact light</title>
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="c1-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="c1-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="c1-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="c1-clip-top-cross"><rect x="108" y="72" width="52" height="48"/></clipPath>
+    <filter id="c1-soft" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
+      <feOffset dx="1.5" dy="2" in="b" result="o"/>
+      <feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g id="c1-symbol">
+    <use href="#c1-hook-bright" fill="#14B8A6"/>
+    <!-- deep with soft contact onto bright (top bite) -->
+    <use href="#c1-hook-deep" fill="#0F766E" filter="url(#c1-soft)" clip-path="url(#c1-clip-top-cross)"/>
+    <use href="#c1-hook-deep" fill="#0F766E"/>
+    <!-- bright bottom tongue with soft contact onto deep -->
+    <use href="#c1-hook-bright" fill="#14B8A6" filter="url(#c1-soft)" clip-path="url(#c1-clip-bottom-cross)"/>
+    <use href="#c1-hook-bright" fill="#14B8A6" clip-path="url(#c1-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">sh1 contact light</title>
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s164-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s164-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s164-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="s164-clip-top-cross"><rect x="108" y="72" width="52" height="48"/></clipPath>
+    <filter id="s164-soft" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
+      <feOffset dx="1.5" dy="2" in="b" result="o"/>
+      <feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g id="s164-symbol">
+    <use href="#s164-hook-bright" fill="#14B8A6"/>
+    <!-- deep with soft contact onto bright (top bite) -->
+    <use href="#s164-hook-deep" fill="#0F766E" filter="url(#s164-soft)" clip-path="url(#s164-clip-top-cross)"/>
+    <use href="#s164-hook-deep" fill="#0F766E"/>
+    <!-- bright bottom tongue with soft contact onto deep -->
+    <use href="#s164-hook-bright" fill="#14B8A6" filter="url(#s164-soft)" clip-path="url(#s164-clip-bottom-cross)"/>
+    <use href="#s164-hook-bright" fill="#14B8A6" clip-path="url(#s164-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">sh1 contact light</title>
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s132-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s132-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s132-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="s132-clip-top-cross"><rect x="108" y="72" width="52" height="48"/></clipPath>
+    <filter id="s132-soft" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
+      <feOffset dx="1.5" dy="2" in="b" result="o"/>
+      <feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g id="s132-symbol">
+    <use href="#s132-hook-bright" fill="#14B8A6"/>
+    <!-- deep with soft contact onto bright (top bite) -->
+    <use href="#s132-hook-deep" fill="#0F766E" filter="url(#s132-soft)" clip-path="url(#s132-clip-top-cross)"/>
+    <use href="#s132-hook-deep" fill="#0F766E"/>
+    <!-- bright bottom tongue with soft contact onto deep -->
+    <use href="#s132-hook-bright" fill="#14B8A6" filter="url(#s132-soft)" clip-path="url(#s132-clip-bottom-cross)"/>
+    <use href="#s132-hook-bright" fill="#14B8A6" clip-path="url(#s132-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">sh1 contact light</title>
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s116-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s116-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s116-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="s116-clip-top-cross"><rect x="108" y="72" width="52" height="48"/></clipPath>
+    <filter id="s116-soft" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
+      <feOffset dx="1.5" dy="2" in="b" result="o"/>
+      <feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g id="s116-symbol">
+    <use href="#s116-hook-bright" fill="#14B8A6"/>
+    <!-- deep with soft contact onto bright (top bite) -->
+    <use href="#s116-hook-deep" fill="#0F766E" filter="url(#s116-soft)" clip-path="url(#s116-clip-top-cross)"/>
+    <use href="#s116-hook-deep" fill="#0F766E"/>
+    <!-- bright bottom tongue with soft contact onto deep -->
+    <use href="#s116-hook-bright" fill="#14B8A6" filter="url(#s116-soft)" clip-path="url(#s116-clip-bottom-cross)"/>
+    <use href="#s116-hook-bright" fill="#14B8A6" clip-path="url(#s116-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · 轻接触影</text><text x="592.6666666666667" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">整段带滤镜，影偏弱</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title">sh5 cast shadow on under-layer only</title>
+  <!--
+    Contact shadows cast onto the piece underneath:
+    - Top: deep over bright → shadow on bright
+    - Bottom: bright over deep → shadow on deep
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="c2-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="c2-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="c2-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="c2-clip-bright-only"><path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/></clipPath>
+    <clipPath id="c2-clip-deep-only"><path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></clipPath>
+    <filter id="c2-blur-cast" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+  <g id="c2-symbol">
+    <!-- 1 under: bright -->
+    <use href="#c2-hook-bright" fill="#14B8A6"/>
+    <!-- 2 shadow of deep onto bright (top bite) -->
+    <g clip-path="url(#c2-clip-bright-only)" opacity="0.35">
+      <use href="#c2-hook-deep" fill="#000000" filter="url(#c2-blur-cast)" transform="translate(1.5 2)"/>
+    </g>
+    <!-- 3 deep on top at top junction -->
+    <use href="#c2-hook-deep" fill="#0F766E"/>
+    <!-- 4 shadow of bright tongue onto deep (bottom bite) -->
+    <g clip-path="url(#c2-clip-deep-only)" opacity="0.4">
+      <use href="#c2-hook-bright" fill="#000000" filter="url(#c2-blur-cast)" transform="translate(1.5 2)" clip-path="url(#c2-clip-bottom-cross)"/>
+    </g>
+    <!-- 5 bright tongue on top at bottom -->
+    <use href="#c2-hook-bright" fill="#14B8A6" clip-path="url(#c2-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title">sh5 cast shadow on under-layer only</title>
+  <!--
+    Contact shadows cast onto the piece underneath:
+    - Top: deep over bright → shadow on bright
+    - Bottom: bright over deep → shadow on deep
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s264-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s264-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s264-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="s264-clip-bright-only"><path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/></clipPath>
+    <clipPath id="s264-clip-deep-only"><path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></clipPath>
+    <filter id="s264-blur-cast" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+  <g id="s264-symbol">
+    <!-- 1 under: bright -->
+    <use href="#s264-hook-bright" fill="#14B8A6"/>
+    <!-- 2 shadow of deep onto bright (top bite) -->
+    <g clip-path="url(#s264-clip-bright-only)" opacity="0.35">
+      <use href="#s264-hook-deep" fill="#000000" filter="url(#s264-blur-cast)" transform="translate(1.5 2)"/>
+    </g>
+    <!-- 3 deep on top at top junction -->
+    <use href="#s264-hook-deep" fill="#0F766E"/>
+    <!-- 4 shadow of bright tongue onto deep (bottom bite) -->
+    <g clip-path="url(#s264-clip-deep-only)" opacity="0.4">
+      <use href="#s264-hook-bright" fill="#000000" filter="url(#s264-blur-cast)" transform="translate(1.5 2)" clip-path="url(#s264-clip-bottom-cross)"/>
+    </g>
+    <!-- 5 bright tongue on top at bottom -->
+    <use href="#s264-hook-bright" fill="#14B8A6" clip-path="url(#s264-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title">sh5 cast shadow on under-layer only</title>
+  <!--
+    Contact shadows cast onto the piece underneath:
+    - Top: deep over bright → shadow on bright
+    - Bottom: bright over deep → shadow on deep
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s232-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s232-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s232-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="s232-clip-bright-only"><path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/></clipPath>
+    <clipPath id="s232-clip-deep-only"><path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></clipPath>
+    <filter id="s232-blur-cast" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+  <g id="s232-symbol">
+    <!-- 1 under: bright -->
+    <use href="#s232-hook-bright" fill="#14B8A6"/>
+    <!-- 2 shadow of deep onto bright (top bite) -->
+    <g clip-path="url(#s232-clip-bright-only)" opacity="0.35">
+      <use href="#s232-hook-deep" fill="#000000" filter="url(#s232-blur-cast)" transform="translate(1.5 2)"/>
+    </g>
+    <!-- 3 deep on top at top junction -->
+    <use href="#s232-hook-deep" fill="#0F766E"/>
+    <!-- 4 shadow of bright tongue onto deep (bottom bite) -->
+    <g clip-path="url(#s232-clip-deep-only)" opacity="0.4">
+      <use href="#s232-hook-bright" fill="#000000" filter="url(#s232-blur-cast)" transform="translate(1.5 2)" clip-path="url(#s232-clip-bottom-cross)"/>
+    </g>
+    <!-- 5 bright tongue on top at bottom -->
+    <use href="#s232-hook-bright" fill="#14B8A6" clip-path="url(#s232-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title">sh5 cast shadow on under-layer only</title>
+  <!--
+    Contact shadows cast onto the piece underneath:
+    - Top: deep over bright → shadow on bright
+    - Bottom: bright over deep → shadow on deep
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s216-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s216-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s216-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="s216-clip-bright-only"><path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/></clipPath>
+    <clipPath id="s216-clip-deep-only"><path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></clipPath>
+    <filter id="s216-blur-cast" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+  <g id="s216-symbol">
+    <!-- 1 under: bright -->
+    <use href="#s216-hook-bright" fill="#14B8A6"/>
+    <!-- 2 shadow of deep onto bright (top bite) -->
+    <g clip-path="url(#s216-clip-bright-only)" opacity="0.35">
+      <use href="#s216-hook-deep" fill="#000000" filter="url(#s216-blur-cast)" transform="translate(1.5 2)"/>
+    </g>
+    <!-- 3 deep on top at top junction -->
+    <use href="#s216-hook-deep" fill="#0F766E"/>
+    <!-- 4 shadow of bright tongue onto deep (bottom bite) -->
+    <g clip-path="url(#s216-clip-deep-only)" opacity="0.4">
+      <use href="#s216-hook-bright" fill="#000000" filter="url(#s216-blur-cast)" transform="translate(1.5 2)" clip-path="url(#s216-clip-bottom-cross)"/>
+    </g>
+    <!-- 5 bright tongue on top at bottom -->
+    <use href="#s216-hook-bright" fill="#14B8A6" clip-path="url(#s216-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · 投到下层</text><text x="1095.3333333333335" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="1095.3333333333335" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">阴影只落在被压的那一层</text><rect x="60" y="808" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="848" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c3-title">sh6 cast stronger</title>
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="c3-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="c3-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="c3-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="c3-clip-bright-only"><path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/></clipPath>
+    <clipPath id="c3-clip-deep-only"><path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></clipPath>
+    <filter id="c3-blur-cast" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+  </defs>
+  <g id="c3-symbol">
+    <use href="#c3-hook-bright" fill="#14B8A6"/>
+    <g clip-path="url(#c3-clip-bright-only)" opacity="0.48">
+      <use href="#c3-hook-deep" fill="#000000" filter="url(#c3-blur-cast)" transform="translate(2 2.5)"/>
+    </g>
+    <use href="#c3-hook-deep" fill="#0F766E"/>
+    <g clip-path="url(#c3-clip-deep-only)" opacity="0.52">
+      <use href="#c3-hook-bright" fill="#000000" filter="url(#c3-blur-cast)" transform="translate(2 2.5)" clip-path="url(#c3-clip-bottom-cross)"/>
+    </g>
+    <use href="#c3-hook-bright" fill="#14B8A6" clip-path="url(#c3-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="1174" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s364-title">sh6 cast stronger</title>
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s364-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s364-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s364-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="s364-clip-bright-only"><path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/></clipPath>
+    <clipPath id="s364-clip-deep-only"><path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></clipPath>
+    <filter id="s364-blur-cast" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+  </defs>
+  <g id="s364-symbol">
+    <use href="#s364-hook-bright" fill="#14B8A6"/>
+    <g clip-path="url(#s364-clip-bright-only)" opacity="0.48">
+      <use href="#s364-hook-deep" fill="#000000" filter="url(#s364-blur-cast)" transform="translate(2 2.5)"/>
+    </g>
+    <use href="#s364-hook-deep" fill="#0F766E"/>
+    <g clip-path="url(#s364-clip-deep-only)" opacity="0.52">
+      <use href="#s364-hook-bright" fill="#000000" filter="url(#s364-blur-cast)" transform="translate(2 2.5)" clip-path="url(#s364-clip-bottom-cross)"/>
+    </g>
+    <use href="#s364-hook-bright" fill="#14B8A6" clip-path="url(#s364-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="122" y="1258" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="1206" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s332-title">sh6 cast stronger</title>
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s332-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s332-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s332-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="s332-clip-bright-only"><path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/></clipPath>
+    <clipPath id="s332-clip-deep-only"><path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></clipPath>
+    <filter id="s332-blur-cast" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+  </defs>
+  <g id="s332-symbol">
+    <use href="#s332-hook-bright" fill="#14B8A6"/>
+    <g clip-path="url(#s332-clip-bright-only)" opacity="0.48">
+      <use href="#s332-hook-deep" fill="#000000" filter="url(#s332-blur-cast)" transform="translate(2 2.5)"/>
+    </g>
+    <use href="#s332-hook-deep" fill="#0F766E"/>
+    <g clip-path="url(#s332-clip-deep-only)" opacity="0.52">
+      <use href="#s332-hook-bright" fill="#000000" filter="url(#s332-blur-cast)" transform="translate(2 2.5)" clip-path="url(#s332-clip-bottom-cross)"/>
+    </g>
+    <use href="#s332-hook-bright" fill="#14B8A6" clip-path="url(#s332-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="196" y="1258" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="1222" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s316-title">sh6 cast stronger</title>
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="s316-hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="s316-hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="s316-clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="s316-clip-bright-only"><path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/></clipPath>
+    <clipPath id="s316-clip-deep-only"><path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></clipPath>
+    <filter id="s316-blur-cast" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+  </defs>
+  <g id="s316-symbol">
+    <use href="#s316-hook-bright" fill="#14B8A6"/>
+    <g clip-path="url(#s316-clip-bright-only)" opacity="0.48">
+      <use href="#s316-hook-deep" fill="#000000" filter="url(#s316-blur-cast)" transform="translate(2 2.5)"/>
+    </g>
+    <use href="#s316-hook-deep" fill="#0F766E"/>
+    <g clip-path="url(#s316-clip-deep-only)" opacity="0.52">
+      <use href="#s316-hook-bright" fill="#000000" filter="url(#s316-blur-cast)" transform="translate(2 2.5)" clip-path="url(#s316-clip-bottom-cross)"/>
+    </g>
+    <use href="#s316-hook-bright" fill="#14B8A6" clip-path="url(#s316-clip-bottom-cross)"/>
+  </g>
+</svg>
+</g><text x="246" y="1258" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="1294" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">D · 投到下层·稍重</text><text x="90.0" y="1328" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">同法稍加重，拧感更明显</text></svg>

@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="984" viewBox="0 0 1600 984"><defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="1600" height="984" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-a" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title-a">ui-ux-next-kit — Spec Layers</title>
+  <!-- Unequal soft panels, cascade left, group optically centred. -->
+  <g id="c0-symbol" fill="#000000">
+    <rect x="64" y="32" width="140" height="52" rx="24"/>
+    <rect x="44" y="102" width="156" height="56" rx="26"/>
+    <rect x="28" y="176" width="168" height="60" rx="28"/>
+  </g>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-al" viewBox="0 0 820 256" x="90" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l0-title-al">ui-ux-next-kit — Spec Layers lockup</title>
+  <g id="l0-symbol" fill="#000000">
+    <rect x="64" y="32" width="140" height="52" rx="24"/>
+    <rect x="44" y="102" width="156" height="56" rx="26"/>
+    <rect x="28" y="176" width="168" height="60" rx="28"/>
+  </g>
+  <text id="l0-wordmark" x="240" y="150" fill="#000000" font-family="SF Pro Display, Inter, Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.5">next-kit</text>
+  <text x="242" y="100" fill="#000000" font-family="SF Pro Text, Inter, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3" opacity="0.55">UI · UX</text>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-a" viewBox="0 0 256 256" x="90" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title-a">ui-ux-next-kit — Spec Layers</title>
+  <!-- Unequal soft panels, cascade left, group optically centred. -->
+  <g id="s064-symbol" fill="#000000">
+    <rect x="64" y="32" width="140" height="52" rx="24"/>
+    <rect x="44" y="102" width="156" height="56" rx="26"/>
+    <rect x="28" y="176" width="168" height="60" rx="28"/>
+  </g>
+</svg>
+</g><text x="122" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-a" viewBox="0 0 256 256" x="180" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title-a">ui-ux-next-kit — Spec Layers</title>
+  <!-- Unequal soft panels, cascade left, group optically centred. -->
+  <g id="s032-symbol" fill="#000000">
+    <rect x="64" y="32" width="140" height="52" rx="24"/>
+    <rect x="44" y="102" width="156" height="56" rx="26"/>
+    <rect x="28" y="176" width="168" height="60" rx="28"/>
+  </g>
+</svg>
+</g><text x="196" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-a" viewBox="0 0 256 256" x="238" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title-a">ui-ux-next-kit — Spec Layers</title>
+  <!-- Unequal soft panels, cascade left, group optically centred. -->
+  <g id="s016-symbol" fill="#000000">
+    <rect x="64" y="32" width="140" height="52" rx="24"/>
+    <rect x="44" y="102" width="156" height="56" rx="26"/>
+    <rect x="28" y="176" width="168" height="60" rx="28"/>
+  </g>
+</svg>
+</g><text x="246" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Spec Layers</text><text x="90.0" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">错落契约层 = 规范叠层</text><rect x="562.667" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-b" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title-b">ui-ux-next-kit — Next Cut</title>
+  <!-- Soft plate; chevron hole at ±30° from horizontal. -->
+  <g id="c1-symbol" fill="#000000" fill-rule="evenodd">
+    <path d="M80 36
+             H176
+             A44 44 0 0 1 220 80
+             V176
+             A44 44 0 0 1 176 220
+             H80
+             A44 44 0 0 1 36 176
+             V80
+             A44 44 0 0 1 80 36
+             Z
+             M104 89
+             L172 128
+             L104 167
+             L86 148
+             L138 128
+             L86 108
+             Z"/>
+  </g>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-bl" viewBox="0 0 820 256" x="592.667" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l1-title-bl">ui-ux-next-kit — Next Cut lockup</title>
+  <g id="l1-symbol" fill="#000000" fill-rule="evenodd">
+    <path d="M80 36 H176 A44 44 0 0 1 220 80 V176 A44 44 0 0 1 176 220 H80 A44 44 0 0 1 36 176 V80 A44 44 0 0 1 80 36 Z M104 89 L172 128 L104 167 L86 148 L138 128 L86 108 Z"/>
+  </g>
+  <text id="l1-wordmark" x="260" y="150" fill="#000000" font-family="SF Pro Display, Inter, Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.5">next-kit</text>
+  <text x="262" y="100" fill="#000000" font-family="SF Pro Text, Inter, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3" opacity="0.55">UI · UX</text>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-b" viewBox="0 0 256 256" x="592.667" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title-b">ui-ux-next-kit — Next Cut</title>
+  <!-- Soft plate; chevron hole at ±30° from horizontal. -->
+  <g id="s164-symbol" fill="#000000" fill-rule="evenodd">
+    <path d="M80 36
+             H176
+             A44 44 0 0 1 220 80
+             V176
+             A44 44 0 0 1 176 220
+             H80
+             A44 44 0 0 1 36 176
+             V80
+             A44 44 0 0 1 80 36
+             Z
+             M104 89
+             L172 128
+             L104 167
+             L86 148
+             L138 128
+             L86 108
+             Z"/>
+  </g>
+</svg>
+</g><text x="624.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-b" viewBox="0 0 256 256" x="682.667" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title-b">ui-ux-next-kit — Next Cut</title>
+  <!-- Soft plate; chevron hole at ±30° from horizontal. -->
+  <g id="s132-symbol" fill="#000000" fill-rule="evenodd">
+    <path d="M80 36
+             H176
+             A44 44 0 0 1 220 80
+             V176
+             A44 44 0 0 1 176 220
+             H80
+             A44 44 0 0 1 36 176
+             V80
+             A44 44 0 0 1 80 36
+             Z
+             M104 89
+             L172 128
+             L104 167
+             L86 148
+             L138 128
+             L86 108
+             Z"/>
+  </g>
+</svg>
+</g><text x="698.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-b" viewBox="0 0 256 256" x="740.667" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title-b">ui-ux-next-kit — Next Cut</title>
+  <!-- Soft plate; chevron hole at ±30° from horizontal. -->
+  <g id="s116-symbol" fill="#000000" fill-rule="evenodd">
+    <path d="M80 36
+             H176
+             A44 44 0 0 1 220 80
+             V176
+             A44 44 0 0 1 176 220
+             H80
+             A44 44 0 0 1 36 176
+             V80
+             A44 44 0 0 1 80 36
+             Z
+             M104 89
+             L172 128
+             L104 167
+             L86 148
+             L138 128
+             L86 108
+             Z"/>
+  </g>
+</svg>
+</g><text x="748.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Next Cut</text><text x="592.6666666666667" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">软板 + 前进缺口 = next</text><rect x="1065.33" y="150" width="474.667" height="774" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-c" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title-c">ui-ux-next-kit — Kit Latch</title>
+  <!-- Two soft interlocking hooks, optically lifted. -->
+  <g id="c2-symbol" fill="#000000">
+    <path d="M44 36
+             H116
+             A28 28 0 0 1 144 64
+             V88
+             H108
+             A12 12 0 0 0 96 100
+             V132
+             A12 12 0 0 0 108 144
+             H144
+             V168
+             A28 28 0 0 1 116 196
+             H44
+             A28 28 0 0 1 16 168
+             V64
+             A28 28 0 0 1 44 36
+             Z"/>
+    <path d="M140 60
+             H212
+             A28 28 0 0 1 240 88
+             V192
+             A28 28 0 0 1 212 220
+             H140
+             A28 28 0 0 1 112 192
+             V168
+             H148
+             A12 12 0 0 0 160 156
+             V124
+             A12 12 0 0 0 148 112
+             H112
+             V88
+             A28 28 0 0 1 140 60
+             Z"/>
+  </g>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-cl" viewBox="0 0 820 256" x="1095.33" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+  <title id="l2-title-cl">ui-ux-next-kit — Kit Latch lockup</title>
+  <g id="l2-symbol" fill="#000000" transform="translate(8 8) scale(0.92)">
+    <path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+  </g>
+  <text id="l2-wordmark" x="260" y="150" fill="#000000" font-family="SF Pro Display, Inter, Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.5">next-kit</text>
+  <text x="262" y="100" fill="#000000" font-family="SF Pro Text, Inter, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3" opacity="0.55">UI · UX</text>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-c" viewBox="0 0 256 256" x="1095.33" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title-c">ui-ux-next-kit — Kit Latch</title>
+  <!-- Two soft interlocking hooks, optically lifted. -->
+  <g id="s264-symbol" fill="#000000">
+    <path d="M44 36
+             H116
+             A28 28 0 0 1 144 64
+             V88
+             H108
+             A12 12 0 0 0 96 100
+             V132
+             A12 12 0 0 0 108 144
+             H144
+             V168
+             A28 28 0 0 1 116 196
+             H44
+             A28 28 0 0 1 16 168
+             V64
+             A28 28 0 0 1 44 36
+             Z"/>
+    <path d="M140 60
+             H212
+             A28 28 0 0 1 240 88
+             V192
+             A28 28 0 0 1 212 220
+             H140
+             A28 28 0 0 1 112 192
+             V168
+             H148
+             A12 12 0 0 0 160 156
+             V124
+             A12 12 0 0 0 148 112
+             H112
+             V88
+             A28 28 0 0 1 140 60
+             Z"/>
+  </g>
+</svg>
+</g><text x="1127.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-c" viewBox="0 0 256 256" x="1185.33" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title-c">ui-ux-next-kit — Kit Latch</title>
+  <!-- Two soft interlocking hooks, optically lifted. -->
+  <g id="s232-symbol" fill="#000000">
+    <path d="M44 36
+             H116
+             A28 28 0 0 1 144 64
+             V88
+             H108
+             A12 12 0 0 0 96 100
+             V132
+             A12 12 0 0 0 108 144
+             H144
+             V168
+             A28 28 0 0 1 116 196
+             H44
+             A28 28 0 0 1 16 168
+             V64
+             A28 28 0 0 1 44 36
+             Z"/>
+    <path d="M140 60
+             H212
+             A28 28 0 0 1 240 88
+             V192
+             A28 28 0 0 1 212 220
+             H140
+             A28 28 0 0 1 112 192
+             V168
+             H148
+             A12 12 0 0 0 160 156
+             V124
+             A12 12 0 0 0 148 112
+             H112
+             V88
+             A28 28 0 0 1 140 60
+             Z"/>
+  </g>
+</svg>
+</g><text x="1201.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title-c" viewBox="0 0 256 256" x="1243.33" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title-c">ui-ux-next-kit — Kit Latch</title>
+  <!-- Two soft interlocking hooks, optically lifted. -->
+  <g id="s216-symbol" fill="#000000">
+    <path d="M44 36
+             H116
+             A28 28 0 0 1 144 64
+             V88
+             H108
+             A12 12 0 0 0 96 100
+             V132
+             A12 12 0 0 0 108 144
+             H144
+             V168
+             A28 28 0 0 1 116 196
+             H44
+             A28 28 0 0 1 16 168
+             V64
+             A28 28 0 0 1 44 36
+             Z"/>
+    <path d="M140 60
+             H212
+             A28 28 0 0 1 240 88
+             V192
+             A28 28 0 0 1 212 220
+             H140
+             A28 28 0 0 1 112 192
+             V168
+             H148
+             A12 12 0 0 0 160 156
+             V124
+             A12 12 0 0 0 148 112
+             H112
+             V88
+             A28 28 0 0 1 140 60
+             Z"/>
+  </g>
+</svg>
+</g><text x="1251.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Kit Latch</text><text x="1095.3333333333335" y="808" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="1095.3333333333335" y="842" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">双钩互锁 = 技能卡进项目</text></svg>

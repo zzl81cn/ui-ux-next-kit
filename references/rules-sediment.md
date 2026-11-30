@@ -9,6 +9,7 @@
 | 动效 | 进场动画尊重 `prefers-reduced-motion` | 代码评审 |
 | 动效 | 数字补间用 `easeOutCubic` + 约 0.4–0.65s；勿 `easeOutExpo`；`formatMoney` 默认关；`ChildrenPlugin` 只注册一次；同页有说明图标打水漂时数字晚于 1250ms 再开 | 代码评审 / `public-components.md`「数字补间」 |
 | C 布局 | 统一 Layout；内边距用 Token | 代码评审 |
+| 顶栏面包屑 | 顶部导航面包屑行高 22px，用 flex 在顶栏居中；**禁止** `line-height: 56px`（或顶栏高度）撑高，否则悬停灰底贴顶、文字落中 | 评审 / 审计 C；对照 `public-components.md`「控制台壳」与 `demo/console` `.console-breadcrumb--header` |
 | D 交互 | 三态 + 防重 + 危险确认 | 评审 + 自查清单 |
 | H 框架 | 禁全局覆盖组件库类名；弹层挂载统一。开工时复制 `templates/cursor-rules/figma-handoff.mdc`：Arco 不硬套，外观走 token，覆盖分批删，交互留 antd 原有行为 | Stylelint 禁 `.ant-*` 全局选择器；`scripts/check-globals.sh` 扫 `.ant-*` 当线索 |
 | 发版 | 默认 Jenkins 构建镜像，目标机用生产 compose 拉起。见 `exemplar-deploy.md` | 流水线参数：推送默认开，上线默认关 |

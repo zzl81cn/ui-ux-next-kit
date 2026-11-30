@@ -1,4 +1,8 @@
-/** 系统配置里不跟品牌走的几份设置。登录安全和验证码按「服务器」记在这次打开里；列表刷新和界面动效只写当前浏览器。 */
+/**
+ * 系统配置里不跟品牌走的几份设置。
+ * 登录安全、验证码、界面布局：站点级「服务端」配置（演示里记在本次打开的内存里；真项目落库，一般仅超管可改）。
+ * 列表刷新、界面动效：用户本机偏好，只写当前浏览器。
+ */
 
 export type SecuritySettings = {
   max_failures: number;
@@ -121,31 +125,24 @@ export function saveMotion(next: MotionSettings) {
   localStorage.setItem(CARD_GAP_KEY, String(next.cardGapMs));
 }
 
-const LAYOUT_KEY = "demo-shell-layout";
-
-/** content：面包屑在内容区第一行（默认）；header：面包屑在顶部公共导航（对齐来酷官网后台） */
+/** content：面包屑在内容区第一行；header：面包屑在顶部公共导航（站点默认，对齐来酷官网后台） */
 export type BreadcrumbPlacement = "content" | "header";
 
 export type ShellLayoutSettings = { breadcrumb: BreadcrumbPlacement };
 
-export const defaultShellLayout: ShellLayoutSettings = { breadcrumb: "content" };
+/** 站点缺省：顶部导航。属系统配置，不进用户个人设置。 */
+export const defaultShellLayout: ShellLayoutSettings = { breadcrumb: "header" };
 
 const layoutListeners = new Set<() => void>();
 
 /** useSyncExternalStore 要求 getSnapshot 引用稳定；每次 new 对象会无限重渲染 */
-let layoutSnapshot: ShellLayoutSettings = readShellLayout();
+let layoutSnapshot: ShellLayoutSettings = defaultShellLayout;
 
-function readShellLayout(): ShellLayoutSettings {
-  try {
-    const raw = localStorage.getItem(LAYOUT_KEY);
-    if (!raw) return defaultShellLayout;
-    const parsed = JSON.parse(raw) as Partial<ShellLayoutSettings>;
-    const breadcrumb: BreadcrumbPlacement = parsed.breadcrumb === "header" ? "header" : "content";
-    if (breadcrumb === defaultShellLayout.breadcrumb) return defaultShellLayout;
-    return { breadcrumb };
-  } catch {
-    return defaultShellLayout;
-  }
+/** 旧版曾把布局写进本机 key；现已改为站点级服务端配置，读时清掉以免盖过新缺省。 */
+try {
+  localStorage.removeItem("demo-shell-layout");
+} catch {
+  /* 隐私模式等写不进时忽略 */
 }
 
 function emitLayout() {
@@ -167,7 +164,6 @@ export function saveShellLayout(next: ShellLayoutSettings) {
   const breadcrumb: BreadcrumbPlacement = next.breadcrumb === "header" ? "header" : "content";
   layoutSnapshot =
     breadcrumb === defaultShellLayout.breadcrumb ? defaultShellLayout : { breadcrumb };
-  localStorage.setItem(LAYOUT_KEY, JSON.stringify(layoutSnapshot));
   emitLayout();
 }
 

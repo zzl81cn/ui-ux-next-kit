@@ -21,6 +21,11 @@ export type MenuNode = {
 export const MENU_PAGES = [
   { path: "/stats", label: "数据统计" },
   { path: "/jobs", label: "执行记录" },
+  { path: "/charts/keyboard", label: "键盘图" },
+  { path: "/charts/line", label: "折线图" },
+  { path: "/charts/mix", label: "混合图" },
+  { path: "/charts/duration", label: "各任务用时占比" },
+  { path: "/charts/timeline", label: "执行时间轴" },
   { path: "/system/settings", label: "系统配置" },
   { path: "/system/menus", label: "菜单管理" },
   { path: "/settings/users", label: "用户管理" },
@@ -50,6 +55,23 @@ function seed(): MenuNode[] {
   return [
     node({ id: "stats", key: "stats", name: "数据统计", type: "menu", path: "/stats", icon: "dashboard", sort: 10 }),
     node({ id: "jobs", key: "jobs", name: "执行记录", type: "menu", path: "/jobs", icon: "history", sort: 20 }),
+    node({
+      id: "charts",
+      key: "charts",
+      name: "图表",
+      type: "dir",
+      path: "/charts",
+      icon: "bar-chart",
+      sort: 25,
+      redirect: "/charts/keyboard",
+      children: [
+        node({ id: "charts-keyboard", key: "charts.keyboard", name: "键盘图", type: "menu", path: "/charts/keyboard", icon: "bar-chart", sort: 10 }),
+        node({ id: "charts-line", key: "charts.line", name: "折线图", type: "menu", path: "/charts/line", icon: "line-chart", sort: 20 }),
+        node({ id: "charts-mix", key: "charts.mix", name: "混合图", type: "menu", path: "/charts/mix", icon: "fund", sort: 30 }),
+        node({ id: "charts-duration", key: "charts.duration", name: "各任务用时占比", type: "menu", path: "/charts/duration", icon: "pie-chart", sort: 40 }),
+        node({ id: "charts-timeline", key: "charts.timeline", name: "执行时间轴", type: "menu", path: "/charts/timeline", icon: "field-time", sort: 50 }),
+      ],
+    }),
     node({
       id: "system",
       key: "system",

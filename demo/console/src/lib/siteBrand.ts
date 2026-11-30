@@ -1,6 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import logoSvg from "../assets/logo.svg?raw";
-import { PRODUCT_LOGO, PRODUCT_LOGO_COLLAPSED, PRODUCT_NAME } from "../brand";
+import { PRODUCT_FAVICON, PRODUCT_LOGO, PRODUCT_LOGO_COLLAPSED, PRODUCT_LOGO_DARK, PRODUCT_NAME } from "../brand";
 
 /** 登录页和顶栏共用的一份品牌。入口是系统配置「品牌标识」。 */
 
@@ -25,16 +24,24 @@ function darkSvgDataUrl(svg: string) {
   return svgDataUrl(lightenDarkSvg(svg) ?? svg);
 }
 
-/** 演示初始态：导航 / 深色 / 收缩 Logo、Favicon 预置为正式配置；深色由导航 SVG 自动适配写入。 */
+/** 演示初始态：四槽来自 branding/logo-kit/console-slots（彩色带影 / 收缩平涂 / favicon）。 */
 const SEED_BRAND: Brand = {
   logo_url: PRODUCT_LOGO,
-  logo_dark_url: darkSvgDataUrl(logoSvg),
+  logo_dark_url: PRODUCT_LOGO_DARK,
   logo_collapsed_url: PRODUCT_LOGO_COLLAPSED,
-  favicon_url: "/favicon.svg",
+  favicon_url: PRODUCT_FAVICON,
   site_name: "",
   site_tag: "",
   logo_alt: PRODUCT_NAME,
 };
+
+/** 「恢复默认」写回套件四槽，而不是清空。 */
+export function seedBrandSlot(slot: BrandSlot): string {
+  if (slot === "logo") return PRODUCT_LOGO;
+  if (slot === "logo_dark") return PRODUCT_LOGO_DARK;
+  if (slot === "logo_collapsed") return PRODUCT_LOGO_COLLAPSED;
+  return PRODUCT_FAVICON;
+}
 
 let brand: Brand = { ...SEED_BRAND };
 

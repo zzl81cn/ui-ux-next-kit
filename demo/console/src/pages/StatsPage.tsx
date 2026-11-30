@@ -276,7 +276,7 @@ export function StatsPage() {
         {refreshing ? <Spin className="stats-refresh" size="small" /> : null}
         <div>
           <p className="stats-date">{label}</p>
-          <h1>{greeting(now)}，跑批概况</h1>
+          <h1>{greeting(now)}，业务系统概况</h1>
           <p>不含影子、重试和跳过。</p>
         </div>
         <div className="stats-window">

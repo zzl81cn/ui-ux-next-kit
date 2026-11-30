@@ -66,13 +66,13 @@ export type BatchRow = { id: number; app: string; at: string | null; mis: number
 
 export function sampleBatches(): BatchRow[] {
   const at = (minutes: number) => dayjs().subtract(minutes, "minute").format("YYYY-MM-DDTHH:mm");
-  const apps = ["发票同步", "库存推送", "邮件拉取", "对账回写", "发票同步", "库存推送", "对账回写", "邮件拉取"];
+  const apps = ["发票同步", "库存推送", "邮件拉取", "对账回写", "报销审批", "客户回款核销", "报表导出", "日志归档"];
   const status: BatchStatus[] = ["running", "unfinished", "done", "abnormal", "done", "stopped", "done", "done"];
-  const total = 15;
+  const total = 36;
   return Array.from({ length: total }, (_, index) => ({
     id: 1042 - index,
     app: apps[index % apps.length],
-    at: index === 5 ? null : at(20 + index * 190),
+    at: index === 5 ? null : at(20 + index * 95),
     mis: index === 6 ? null : 3021 - index * 3,
     status: status[index % status.length] === "running" && index > 0 ? ("done" as BatchStatus) : status[index % status.length],
   }));

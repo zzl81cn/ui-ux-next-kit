@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <rect width="256" height="256" fill="#FFFFFF"/>
+  <title id="t">Flipped mono + pointer punch</title>
+  <g id="symbol" fill="#0B0B0C" fill-rule="evenodd">
+    <g transform="translate(256 0) scale(-1 1)">
+      <path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+      <path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    </g>
+    <path transform="translate(44 30) scale(1.5)" d="M0 0 L0 127 L28 99 L53 149 L75 138 L52.5 93 L93 93 Z"/>
+  </g>
+</svg>

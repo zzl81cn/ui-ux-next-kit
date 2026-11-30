@@ -2,6 +2,11 @@ import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ConsoleLayout } from "./layouts/ConsoleLayout";
 import { RequireSession } from "./layouts/RequireSession";
 import { AccountSettingsPage } from "./pages/AccountSettingsPage";
+import { ChartsDurationPage } from "./pages/ChartsDurationPage";
+import { ChartsKeyboardPage } from "./pages/ChartsKeyboardPage";
+import { ChartsLinePage } from "./pages/ChartsLinePage";
+import { ChartsMixPage } from "./pages/ChartsMixPage";
+import { ChartsTimelinePage } from "./pages/ChartsTimelinePage";
 import { DepartmentsPage } from "./pages/DepartmentsPage";
 import { JobsPage } from "./pages/JobsPage";
 import { LoginPage } from "./pages/LoginPage";
@@ -27,6 +32,12 @@ export function App() {
               <Route path="/" element={<Navigate to="/stats" replace />} />
               <Route path="/stats" element={<StatsPage />} />
               <Route path="/jobs" element={<JobsPage />} />
+              <Route path="/charts" element={<Navigate to="/charts/keyboard" replace />} />
+              <Route path="/charts/keyboard" element={<ChartsKeyboardPage />} />
+              <Route path="/charts/line" element={<ChartsLinePage />} />
+              <Route path="/charts/mix" element={<ChartsMixPage />} />
+              <Route path="/charts/duration" element={<ChartsDurationPage />} />
+              <Route path="/charts/timeline" element={<ChartsTimelinePage />} />
               <Route path="/workers" element={<WorkersPage />} />
               <Route path="/system" element={<Navigate to="/system/settings" replace />} />
               <Route path="/system/settings" element={<SystemSettingsPage />} />

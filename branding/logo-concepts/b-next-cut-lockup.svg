@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 256" width="820" height="256" role="img" aria-labelledby="title-bl">
+  <title id="title-bl">ui-ux-next-kit — Next Cut lockup</title>
+  <g id="symbol" fill="#000000" fill-rule="evenodd">
+    <path d="M80 36 H176 A44 44 0 0 1 220 80 V176 A44 44 0 0 1 176 220 H80 A44 44 0 0 1 36 176 V80 A44 44 0 0 1 80 36 Z M104 89 L172 128 L104 167 L86 148 L138 128 L86 108 Z"/>
+  </g>
+  <text id="wordmark" x="260" y="150" fill="#000000" font-family="SF Pro Display, Inter, Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.5">next-kit</text>
+  <text x="262" y="100" fill="#000000" font-family="SF Pro Text, Inter, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3" opacity="0.55">UI · UX</text>
+</svg>

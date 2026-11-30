@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">r3 Fold Clip</title>
+  <!-- Bright C-band clips over deep plate — one latch gesture, no extra window. -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="symbol">
+    <rect x="40" y="88" width="132" height="132" rx="42" fill="#0F766E"/>
+    <path fill="#14B8A6" d="M92 28
+      H188 A40 40 0 0 1 228 68
+      V172 A40 40 0 0 1 188 212
+      H148 V168
+      H176 A16 16 0 0 0 192 152
+      V88 A16 16 0 0 0 176 72
+      H132 A16 16 0 0 0 116 88
+      V116 H92 V68 A40 40 0 0 1 132 28
+      H92 Z"/>
+  </g>
+</svg>

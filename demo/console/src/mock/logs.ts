@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import { generateLogRows } from "./generate";
 
 export const LOG_TABS = ["全部类型", "登录", "用户", "菜单", "凭证", "系统配置", "工作队列", "任务", "机器人", "派单", "自愈", "导出"] as const;
 
@@ -23,7 +24,8 @@ function at(daysAgo: number, hour: number) {
   return dayjs().subtract(daysAgo, "day").hour(hour).minute(8).second(0).format("YYYY-MM-DD HH:mm:ss");
 }
 
-export const LOG_ROWS: LogRow[] = [
+/** 手写锚点：覆盖各 Tab 与成败态；其余由生成器补量。 */
+const ANCHORS: LogRow[] = [
   {
     id: "log-1008",
     category: "登录",
@@ -233,3 +235,5 @@ export const LOG_ROWS: LogRow[] = [
     extra: {},
   },
 ];
+
+export const LOG_ROWS: LogRow[] = [...ANCHORS, ...(generateLogRows(120, at) as LogRow[])];

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 256" width="820" height="256" role="img" aria-labelledby="title">
+  <title id="title">ui-ux-next-kit 横版组合标</title>
+  <defs>
+    <path id="hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+    <clipPath id="clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
+    <clipPath id="clip-bright-only"><path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/></clipPath>
+    <clipPath id="clip-deep-only"><path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></clipPath>
+    <filter id="blur-cast" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+  <g id="symbol">
+    <use href="#hook-bright" fill="#14B8A6"/>
+    <g clip-path="url(#clip-bright-only)" opacity="0.35">
+      <use href="#hook-deep" fill="#000000" filter="url(#blur-cast)" transform="translate(1.5 2)"/>
+    </g>
+    <use href="#hook-deep" fill="#0F766E"/>
+    <g clip-path="url(#clip-deep-only)" opacity="0.4">
+      <use href="#hook-bright" fill="#000000" filter="url(#blur-cast)" transform="translate(1.5 2)" clip-path="url(#clip-bottom-cross)"/>
+    </g>
+    <use href="#hook-bright" fill="#14B8A6" clip-path="url(#clip-bottom-cross)"/>
+  </g>
+  <text x="280" y="100" fill="#0B0B0C" font-family="SF Pro Text, Inter, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3" opacity="0.55">UI · UX</text>
+  <text id="wordmark" x="278" y="150" fill="#0B0B0C" font-family="SF Pro Display, Inter, Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.5">next-kit</text>
+</svg>

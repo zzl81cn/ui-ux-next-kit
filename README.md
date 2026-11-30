@@ -2,6 +2,8 @@
 
 Cursor Agent Skill。同事打开本文件。Cursor 读 `SKILL.md`。写界面时的尺寸、文案、顺序和时长以 `references/public-components.md` 为准。
 
+品牌标定稿 **Kit Latch Twist**（双软钩拧缝：上深压亮 / 下亮压深；彩色主标咬合处投接触影）：见 [`branding/logo-kit/`](branding/logo-kit/)，`demo/console` 默认 Logo / Favicon 已换用。
+
 ## 效果预览
 
 `demo/console` 是按本规范做的演示（浅色主题，1440×900）。
@@ -67,7 +69,7 @@ cd demo/console && pnpm install && pnpm dev
 ### 桌面壳
 
 - **混合布局**：侧栏 220px、顶栏磨砂固定；侧栏可收起，收起用收缩 Logo（不改断点与收起宽度去迁就面包屑）。
-- **面包屑**：默认在内容区；系统配置「界面布局」可切到顶部导航。只改挂载位置，不绑架侧栏几何。
+- **面包屑**：默认在顶部导航；系统配置「界面布局」可切到内容区。站点级服务端配置（一般仅超管可改），不是个人本机偏好。只改挂载位置，不绑架侧栏几何。顶栏里用 flex 垂直居中、行高 22px，**不要**用 56px `line-height` 撑高（否则悬停灰底会飘在文字上方）。
 - **品牌**：导航 / 深色 / 收缩 Logo、Favicon 预置为「正式使用中」；深色 SVG 可自动适配。
 
 ### 手机壳（antd-mobile）
@@ -95,6 +97,14 @@ cd demo/console && pnpm install && pnpm dev
 
 - **当前任务**：身份区与计数条分层排版（少堆彩色 Tag）；卡头与正文间距不依赖「演示状态」条。
 - **演示状态**条仅演示有；正式环境去掉也不影响排版。
+
+### 图表（演示）
+
+- 侧栏一级 **图表**（演示数据与文案自有，不复用公开示例原文）：
+  - **键盘图**（`#/charts/keyboard`）：双轴柱 + 色带；入场 / 交互对齐「每日操作量」。
+  - **折线图**（`#/charts/line`）：近两小时派单量三线平滑面积；主题色、tooltip 跟手、重播 / 减少动效。
+  - **混合图**（`#/charts/mix`）：全年计划 / 手动堆叠柱 + 合计折线，带底部 dataZoom。
+  - **各任务用时占比**（`#/charts/duration`）、**执行时间轴**（`#/charts/timeline`）：与数据统计页同一组件。
 
 ### 尚未对齐契约
 
@@ -212,7 +222,7 @@ ui-ux-next-kit/                   # 仓库目录（Skill 名：ui-ux-next-kit）
 │   ├── audit-dimensions.md       # A–I 维度判定与红线
 │   └── rules-sediment.md         # 规则沉淀说明
 ├── demo/
-│   └── console/                  # 按规范跑起来的前端演示（Pages 静态；seed + 本机存储，不上库）
+│   └── console/                  # 按规范跑起来的前端演示（Pages 静态；seed/生成器 + 本机存储，不上库）
 ├── scripts/                      # 静态检索引擎
 │   ├── check-tokens.sh           # 硬编码色、内联 style 等
 │   ├── check-globals.sh          # 全局类名污染、z-index 等

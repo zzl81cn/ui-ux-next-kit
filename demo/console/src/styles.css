@@ -1094,6 +1094,84 @@ html[data-console-theme="dark"] .console-login-feishu:hover {
   gap: 16px;
 }
 
+/* 图表演示页：与数据统计卡片同一套壳，满高柱图画布 */
+.charts-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.charts-page__card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+}
+
+.charts-page__head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.charts-page__sub {
+  margin-top: 4px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.charts-page__demo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.charts-page__demo label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.charts-page__panel {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.keyboard-chart,
+.line-marker-chart,
+.mix-chart {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+}
+
+.charts-page__panel--ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 8px;
+}
+
+.charts-page > .stats-timeline-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+}
+
 /* 列表卡吃掉筛选下面的高度，分页贴在卡底，整页不再留一大截空白 */
 .console-executions-pane > .console-pro-table {
   flex: 1 1 0;
@@ -2964,19 +3042,28 @@ html[data-console-theme="dark"] .dept-tree-summary__pill--node {
   line-height: 22px;
 }
 
-/* 顶部导航面包屑：跟在品牌区右侧，不改 Logo / 侧栏宽度，避免牵动收起与响应式 */
+/* 顶部导航面包屑：跟在品牌区右侧，不改 Logo / 侧栏宽度，避免牵动收起与响应式。
+   不要用 56px line-height 撑高：antd 链接悬停底是 fontHeight（约 22px），
+   行高拉满后色块会贴顶、文字落在下面，看起来像「上面多一块灰」。 */
 .console-breadcrumb--header {
   flex: 1;
   min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
   margin: 0;
   margin-bottom: 0;
   margin-inline-start: 16px;
-  line-height: var(--console-header-h, 56px);
+  line-height: 22px;
+}
+
+.console-breadcrumb--header ol {
+  align-items: center;
 }
 
 .console-breadcrumb--header .ant-breadcrumb-link,
 .console-breadcrumb--header .ant-breadcrumb-separator {
-  line-height: var(--console-header-h, 56px);
+  line-height: 22px;
 }
 
 .console-breadcrumb .ant-breadcrumb-separator {

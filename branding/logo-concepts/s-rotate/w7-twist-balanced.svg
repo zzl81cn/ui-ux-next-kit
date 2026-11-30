@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">w7 twist balanced</title>
+  <!--
+    Balanced 拧缝 on A DNA:
+    - Top cross: bright bar over deep
+    - Bottom cross (红线): deep bar over bright
+    - Center keeps S-gap
+  -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <defs>
+    <path id="bright" d="
+      M44 36
+      H116 A28 28 0 0 1 144 64
+      V78
+      H176 A14 14 0 0 1 190 92
+      V108 A14 14 0 0 1 176 122
+      H112 A14 14 0 0 0 98 136
+      V148 A14 14 0 0 0 112 162
+      H144
+      V176 A28 28 0 0 1 116 204
+      H44 A28 28 0 0 1 16 176
+      V64 A28 28 0 0 1 44 36 Z"/>
+    <path id="deep" d="
+      M140 52
+      H212 A28 28 0 0 1 240 80
+      V184 A28 28 0 0 1 212 212
+      H140 A28 28 0 0 1 112 184
+      V170
+      H80 A14 14 0 0 1 66 156
+      V140 A14 14 0 0 1 80 126
+      H144 A14 14 0 0 0 158 112
+      V96 A14 14 0 0 0 144 82
+      H112
+      V80 A28 28 0 0 1 140 52 Z"/>
+    <clipPath id="bot-cross">
+      <rect x="60" y="118" width="68" height="56"/>
+    </clipPath>
+  </defs>
+  <g id="symbol">
+    <use href="#deep" fill="#0F766E"/>
+    <use href="#bright" fill="#14B8A6"/>
+    <use href="#deep" fill="#0F766E" clip-path="url(#bot-cross)"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+  <title>q2-lime-pointer</title>
+  <rect width="256" height="256" fill="#0B0B0C"/>
+  <g id="latch"><g transform="translate(256 0) scale(-1 1)"><path fill="#0F766E" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></g><rect x="78" y="36" width="140" height="140" rx="40" fill="#14B8A6"/></g>
+  <g id="pointer" transform="translate(48 40) scale(1.4)" fill="#C8F55A"><path d="M0 0 L0 127 L28 99 L53 149 L75 138 L52.5 93 L93 93 Z"/></g>
+</svg>

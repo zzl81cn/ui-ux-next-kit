@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-b">
+  <title id="title-b">ui-ux-next-kit — Next Cut</title>
+  <!-- Soft plate; chevron hole at ±30° from horizontal. -->
+  <rect width="256" height="256" fill="#FFFFFF"/><g id="symbol" fill="#000000" fill-rule="evenodd">
+    <path d="M80 36
+             H176
+             A44 44 0 0 1 220 80
+             V176
+             A44 44 0 0 1 176 220
+             H80
+             A44 44 0 0 1 36 176
+             V80
+             A44 44 0 0 1 80 36
+             Z
+             M104 89
+             L172 128
+             L104 167
+             L86 148
+             L138 128
+             L86 108
+             Z"/>
+  </g>
+</svg>

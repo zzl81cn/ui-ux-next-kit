@@ -22,11 +22,16 @@ import { useThemeMode } from "../theme/ThemeRoot";
 import { MobileShell } from "./MobileShell";
 import { OPEN_LAYOUT_SETTINGS_EVENT } from "./layoutSettingsEvent";
 import { usePageSlideDirection } from "./pageMotion";
-import { resolveCrumbs, THEME_OPTIONS, toRoutes } from "./shellNav";
+import { menuNavigatePath, resolveCrumbs, THEME_OPTIONS, toRoutes } from "./shellNav";
 import { useNarrow } from "./useNarrow";
 
 const LOCKED = new Set([
   "/jobs",
+  "/charts/keyboard",
+  "/charts/line",
+  "/charts/mix",
+  "/charts/duration",
+  "/charts/timeline",
   "/system/menus",
   "/system/settings",
   "/settings/users",
@@ -137,7 +142,8 @@ function DesktopShell() {
         location={{ pathname: location.pathname }}
         route={{ path: "/", routes }}
         menuItemRender={(item, dom) => {
-          const path = item.path === "/jobs" ? "/jobs?record=api" : item.path || "/stats";
+          const raw = menuNavigatePath(item.path, menus);
+          const path = raw === "/jobs" ? "/jobs?record=api" : raw;
           if (/^https?:/i.test(path)) {
             return (
               <a href={path} target="_blank" rel="noreferrer">
@@ -147,7 +153,8 @@ function DesktopShell() {
           }
           return <Link to={path}>{dom}</Link>;
         }}
-        subMenuItemRender={(item, dom) => <Link to={item.path || "/stats"}>{dom}</Link>}
+        // 目录标题不要包 Link：否则收起侧栏时点「图表」会直接跳 redirect，弹层出不来，折线图点不到
+        subMenuItemRender={(_, dom) => dom}
         token={{
           bgLayout: dark ? "#000" : "#f5f5f5",
           header: {

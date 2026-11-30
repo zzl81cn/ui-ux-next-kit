@@ -21,7 +21,7 @@ import {
   type PublishStatus,
   type ShellLayoutSettings,
 } from "../lib/consolePrefs";
-import { saveBrandSlot, saveBrandText, svgForDark, useSiteBrand, type BrandSlot } from "../lib/siteBrand";
+import { saveBrandSlot, saveBrandText, seedBrandSlot, svgForDark, useSiteBrand, type BrandSlot } from "../lib/siteBrand";
 import { previewCaptcha } from "../mock/data";
 
 const ACCEPT = ".svg,.png,.jpg,.jpeg,.webp,.gif,.ico";
@@ -115,12 +115,13 @@ function UploadSlot({
         <Button icon={<UploadOutlined />} onClick={(event) => (event.currentTarget.parentElement?.parentElement?.querySelector("input") as HTMLInputElement | null)?.click()}>
           {stored ? "更换" : "上传"}
         </Button>
-        {stored ? (
+        {stored && stored !== seedBrandSlot(slot) ? (
           <Button
             style={{ marginLeft: 8 }}
             onClick={() => {
               try {
-                saveBrandSlot(slot, null);
+                saveBrandSlot(slot, seedBrandSlot(slot));
+                message.success("已恢复默认");
               } catch {
                 message.error("恢复失败");
               }
@@ -171,7 +172,7 @@ function BrandTab() {
             slot="logo_dark"
             label="深色模式 Logo"
             dark
-            note="深色主题下替换导航 Logo。上传 SVG 导航 Logo 时会自动适配并写入本槽；也可单独上传。PNG 等位图不能自动转，需单独上传浅色字版本。"
+            note="深色主题下替换导航 Logo。本套件默认用彩色稿（与导航同色），不要传纯白反色。上传含深色中性字的 SVG 导航 Logo 时会自动改浅写入本槽；彩色 SVG 可单独再传本槽。PNG 等位图不能自动转。"
           />
           <UploadSlot
             slot="logo_collapsed"
@@ -450,7 +451,7 @@ function LayoutTab() {
           saveShellLayout({
             breadcrumb: values.breadcrumb === "header" ? "header" : "content",
           });
-          message.success("已保存（仅当前浏览器）");
+          message.success("已保存");
         } catch {
           message.error("保存失败");
         } finally {
@@ -462,12 +463,12 @@ function LayoutTab() {
         <Form.Item
           name="breadcrumb"
           label="面包屑位置"
-          extra="「内容区」是默认：面包屑在正文第一行，换页时不动、正文滑入。「顶部导航」对齐来酷官网后台：面包屑进公共顶栏，正文区不再重复。只对当前浏览器生效。"
+          extra="站点级配置，写入服务端，对全站生效；一般仅超级管理员可改，不属于个人设置。「顶部导航」是缺省：面包屑进公共顶栏，正文区不再重复。「内容区」：面包屑在正文第一行，换页时不动、正文滑入。"
         >
           <Radio.Group
             options={[
-              { value: "content", label: "内容区（默认）" },
-              { value: "header", label: "顶部导航" },
+              { value: "header", label: "顶部导航（默认）" },
+              { value: "content", label: "内容区" },
             ]}
           />
         </Form.Item>

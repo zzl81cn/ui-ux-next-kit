@@ -1599,12 +1599,14 @@ html[data-console-theme="dark"] .stats-days .ant-radio-button-wrapper:not(.ant-r
 }
 
 .activity-board {
+  box-sizing: border-box;
   container-type: inline-size;
   container-name: activity-board;
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
+  max-width: 100%;
   gap: 14px;
   padding: 14px;
   border-radius: 16px;
@@ -1699,13 +1701,14 @@ html[data-console-theme="dark"] .activity-board {
 }
 
 .activity-cal {
+  box-sizing: border-box;
   container-type: inline-size;
   container-name: activity-cal;
   display: flex;
   flex-direction: column;
   gap: 8px;
   justify-self: end;
-  box-sizing: border-box;
+  /* border-box：总宽含 padding/border，内网格仍是 7×24 + 6×8 */
   width: calc(7 * 24px + 6 * 8px + 22px);
   max-width: 100%;
   min-width: 0;

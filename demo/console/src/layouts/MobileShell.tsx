@@ -136,9 +136,14 @@ export function MobileShell() {
   };
 
   const back = () => {
-    const parent = crumbs[crumbs.length - 2];
-    if (parent) navigate(parent.path);
-    else navigate(-1);
+    // 面包屑上一级常是只有 redirect 的目录（如 /system → /system/settings），
+    // 跳过去会立刻被踢回当前页，看起来像「返回无响应」。按浏览历史退回上一页。
+    const idx = (window.history.state as { idx?: number } | null)?.idx;
+    if (typeof idx === "number" && idx > 0) {
+      navigate(-1);
+      return;
+    }
+    navigate("/stats");
   };
 
   return (

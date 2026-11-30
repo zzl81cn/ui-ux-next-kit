@@ -1,25 +1,12 @@
-<svg fill="#0f766e" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title"><title>ui-ux-next-kit</title>
-  <title id="title">ui-ux-next-kit 标志</title>
-  <!-- Kit Latch Twist + 咬合接触影（投到下层 C） -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ui-ux-next-kit 标志（青绿）</title>
   <defs>
-    <path id="hook-bright" d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
-    <path id="hook-deep" d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
-    <clipPath id="clip-bottom-cross"><rect x="96" y="140" width="64" height="72"/></clipPath>
-    <clipPath id="clip-bright-only"><path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/></clipPath>
-    <clipPath id="clip-deep-only"><path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/></clipPath>
-    <filter id="blur-cast" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="2.6"/>
-    </filter>
+    <mask id="m">
+      <rect width="256" height="256" rx="48" fill="#FFFFFF"/>
+      <rect x="12" y="12" width="232" height="232" rx="36" fill="#000000"/>
+      <path fill="#FFFFFF" d="M120 12 H184 V84 H152 V108 H208 V148 H152 V172 H184 V244 H120 V172 H88 V148 H136 V108 H88 V84 H120 Z"/>
+    </mask>
   </defs>
-  <g id="symbol">
-    <use href="#hook-bright" fill="#0f766e"/>
-    <g clip-path="url(#clip-bright-only)" opacity="0.35">
-      <use href="#hook-deep" fill="#0f766e" filter="url(#blur-cast)" transform="translate(1.5 2)"/>
-    </g>
-    <use href="#hook-deep" fill="#0f766e"/>
-    <g clip-path="url(#clip-deep-only)" opacity="0.4">
-      <use href="#hook-bright" fill="#0f766e" filter="url(#blur-cast)" transform="translate(1.5 2)" clip-path="url(#clip-bottom-cross)"/>
-    </g>
-    <use href="#hook-bright" fill="#0f766e" clip-path="url(#clip-bottom-cross)"/>
-  </g>
+  <!-- ink = outer frame + S cut bars (inner plate knocked out except cut) -->
+  <rect width="256" height="256" rx="48" fill="#0F766E" mask="url(#m)"/>
 </svg>

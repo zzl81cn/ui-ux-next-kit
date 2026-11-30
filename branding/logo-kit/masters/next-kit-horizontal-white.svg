@@ -1,8 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 256" width="820" height="256" role="img" aria-labelledby="title">
-  <title id="title">ui-ux-next-kit 横版（白）</title>
-  <g id="symbol" fill="#FFFFFF">
-    <path d="M44 36 H116 A28 28 0 0 1 144 64 V88 H108 A12 12 0 0 0 96 100 V132 A12 12 0 0 0 108 144 H144 V168 A28 28 0 0 1 116 196 H44 A28 28 0 0 1 16 168 V64 A28 28 0 0 1 44 36 Z"/>
-    <path d="M140 60 H212 A28 28 0 0 1 240 88 V192 A28 28 0 0 1 212 220 H140 A28 28 0 0 1 112 192 V168 H148 A12 12 0 0 0 160 156 V124 A12 12 0 0 0 148 112 H112 V88 A28 28 0 0 1 140 60 Z"/>
+  <title id="title">ui-ux-next-kit 横版组合标（白）</title>
+  <defs>
+    <mask id="m">
+      <rect x="12" y="12" width="232" height="232" rx="36" fill="#FFFFFF"/>
+      <path fill="#000000" d="M120 12 H184 V84 H152 V108 H208 V148 H152 V172 H184 V244 H120 V172 H88 V148 H136 V108 H88 V84 H120 Z"/>
+    </mask>
+  </defs>
+  <g id="symbol">
+    <rect x="12" y="12" width="232" height="232" rx="36" fill="#FFFFFF" mask="url(#m)"/>
   </g>
   <text x="280" y="100" fill="#FFFFFF" font-family="SF Pro Text, Inter, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3" opacity="0.55">UI · UX</text>
   <text id="wordmark" x="278" y="150" fill="#FFFFFF" font-family="SF Pro Display, Inter, Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.5">next-kit</text>

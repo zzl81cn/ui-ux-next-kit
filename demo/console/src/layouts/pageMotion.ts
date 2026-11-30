@@ -6,6 +6,7 @@ export type PageSlideDirection = "forward" | "back" | "fade";
 /** 同页开抽屉仍算这一页，不重挂、不重播。 */
 export function pageMotionKey(pathname: string): string {
   if (/^\/jobs(\/\d+)?$/.test(pathname)) return "/jobs";
+  if (/^\/data\/schemes(\/[^/]+)?$/.test(pathname)) return pathname.startsWith("/data/schemes/") ? pathname : "/data/schemes";
   return pathname;
 }
 

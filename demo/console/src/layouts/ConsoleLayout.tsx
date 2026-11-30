@@ -27,6 +27,9 @@ import { useNarrow } from "./useNarrow";
 
 const LOCKED = new Set([
   "/jobs",
+  "/data/categories",
+  "/data/products",
+  "/data/schemes",
   "/charts/keyboard",
   "/charts/line",
   "/charts/mix",

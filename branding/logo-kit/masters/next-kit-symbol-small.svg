@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
   <title id="title">ui-ux-next-kit 标志（小尺寸）</title>
-  <g id="symbol" fill="#0B0B0C">
-    <path d="M40 32 H118 A30 30 0 0 1 148 62 V90 H106 A14 14 0 0 0 92 104 V136 A14 14 0 0 0 106 150 H148 V178 A30 30 0 0 1 118 208 H40 A30 30 0 0 1 10 178 V62 A30 30 0 0 1 40 32 Z"/>
-    <path d="M136 52 H216 A30 30 0 0 1 246 82 V198 A30 30 0 0 1 216 228 H136 A30 30 0 0 1 106 198 V170 H150 A14 14 0 0 0 164 156 V120 A14 14 0 0 0 150 106 H106 V82 A30 30 0 0 1 136 52 Z"/>
-  </g>
+  <defs>
+    <mask id="m">
+      <rect width="256" height="256" rx="48" fill="#FFFFFF"/>
+      <rect x="12" y="12" width="232" height="232" rx="36" fill="#000000"/>
+      <path fill="#FFFFFF" d="M120 12 H184 V84 H152 V108 H208 V148 H152 V172 H184 V244 H120 V172 H88 V148 H136 V108 H88 V84 H120 Z"/>
+    </mask>
+  </defs>
+  <!-- ink = outer frame + S cut bars (inner plate knocked out except cut) -->
+  <rect width="256" height="256" rx="48" fill="#0B0B0C" mask="url(#m)"/>
 </svg>

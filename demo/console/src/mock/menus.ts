@@ -21,6 +21,9 @@ export type MenuNode = {
 export const MENU_PAGES = [
   { path: "/stats", label: "数据统计" },
   { path: "/jobs", label: "执行记录" },
+  { path: "/data/categories", label: "产品分类" },
+  { path: "/data/products", label: "产品管理" },
+  { path: "/data/schemes", label: "方案管理" },
   { path: "/charts/keyboard", label: "键盘图" },
   { path: "/charts/line", label: "折线图" },
   { path: "/charts/mix", label: "混合图" },
@@ -54,7 +57,22 @@ function node(
 function seed(): MenuNode[] {
   return [
     node({ id: "stats", key: "stats", name: "数据统计", type: "menu", path: "/stats", icon: "dashboard", sort: 10 }),
-    node({ id: "jobs", key: "jobs", name: "执行记录", type: "menu", path: "/jobs", icon: "history", sort: 20 }),
+    node({
+      id: "data",
+      key: "data",
+      name: "数据管理",
+      type: "dir",
+      path: "/data",
+      icon: "database",
+      sort: 20,
+      redirect: "/jobs",
+      children: [
+        node({ id: "jobs", key: "jobs", name: "执行记录", type: "menu", path: "/jobs", icon: "history", sort: 10 }),
+        node({ id: "categories", key: "categories", name: "产品分类", type: "menu", path: "/data/categories", icon: "appstore", sort: 20 }),
+        node({ id: "products", key: "products", name: "产品管理", type: "menu", path: "/data/products", icon: "shopping", sort: 25 }),
+        node({ id: "schemes", key: "schemes", name: "方案管理", type: "menu", path: "/data/schemes", icon: "project", sort: 30 }),
+      ],
+    }),
     node({
       id: "charts",
       key: "charts",

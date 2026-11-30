@@ -2,7 +2,23 @@
 
 Cursor Agent Skill。同事打开本文件。Cursor 读 `SKILL.md`。写界面时的尺寸、文案、顺序和时长以 `references/public-components.md` 为准。
 
-品牌标定稿 **Kit Latch Twist**（双软钩拧缝：上深压亮 / 下亮压深；彩色主标咬合处投接触影）：见 [`branding/logo-kit/`](branding/logo-kit/)，`demo/console` 默认 Logo / Favicon 已换用。
+品牌定稿 **M3**（青绿整板 + 白块 + 粗 S 咬合）与 Favicon **F4**：主资源在 [`branding/logo-kit/masters/`](branding/logo-kit/masters/)，套件四槽与用法见 [`branding/logo-kit/`](branding/logo-kit/)。`demo/console` 默认 Logo / Favicon 已换用。
+
+## 品牌标识
+
+主标与组合标来自 `masters/`（可直接点开 SVG）。
+
+<p align="center">
+  <img src="branding/logo-kit/masters/next-kit-symbol.svg" alt="next-kit 标志" height="96" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="branding/logo-kit/masters/next-kit-horizontal.svg" alt="next-kit 横版组合标" height="72" />
+</p>
+
+| 纵版 | 平涂 | 黑 | 白（宜深底） |
+| --- | --- | --- | --- |
+| ![纵版](branding/logo-kit/masters/next-kit-stacked.svg) | ![平涂](branding/logo-kit/masters/next-kit-symbol-flat.svg) | ![黑](branding/logo-kit/masters/next-kit-symbol-black.svg) | ![白](branding/logo-kit/masters/next-kit-symbol-white.svg) |
+
+控制台上传用四槽：`console-slots/logo.svg`、`logo_dark.svg`、`logo_collapsed.svg`、`favicon.svg`。
 
 ## 效果预览
 

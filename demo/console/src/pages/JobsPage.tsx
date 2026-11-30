@@ -47,9 +47,6 @@ const toDays = (range: DateRange): DayRange => ({ from: range?.[0].format("YYYY-
 type Sort = { field: ExecutionSortField; order: "ascend" | "descend" };
 const DEFAULT_SORT: Sort = { field: "created_at", order: "descend" };
 
-const FILTER_HINT =
-  "按应用名称、执行结果、执行机器人、触发时间、执行时间、结束时间、MIS 任务号筛选派单记录。应用名称、执行机器人和 MIS 任务号可模糊。三个时间只选日期，开始日按 00:00:00、结束日按 23:59:59（北京时间）；不选则不限";
-
 // 跳过、重试能不能点由这一行的状态定：演示里待领取、运行中能跳过，失败、已停止能重试
 const canSkip = (row: Execution) => row.status === "pending" || row.status === "running";
 const canRetry = (row: Execution) => row.status === "failed" || row.status === "stopped";
@@ -283,7 +280,6 @@ function ApiExecutions() {
         />
       ) : null}
       <DashFilterPanel
-        hint={FILTER_HINT}
         onSearch={() => setApplied(draft)}
         onReset={() => {
           setDraft(EMPTY_DRAFT);

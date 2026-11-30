@@ -2991,6 +2991,94 @@ html[data-console-theme="dark"] .dept-tree-summary__pill--node {
   font-size: 12px;
   color: var(--ant-color-text-tertiary);
 }
+.scheme-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 32px;
+  color: var(--ant-color-text-tertiary);
+  cursor: grab;
+}
+
+.scheme-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scheme-name.is-current {
+  font-weight: 600;
+}
+
+.scheme-row.is-muted td {
+  color: var(--ant-color-text-secondary);
+}
+
+.scheme-row.is-dragging {
+  opacity: 0.45;
+}
+
+.scheme-detail__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.scheme-detail__title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.scheme-tab__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.category-tree-node__slug {
+  margin-left: 8px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.category-tree-node__off {
+  flex: none;
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ant-color-text-tertiary) 14%, transparent);
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 22px;
+}
+
+.category-tree-node.is-offline .dept-tree-node__name {
+  color: var(--ant-color-text-secondary);
+}
+
+.product-name.is-offline {
+  color: var(--ant-color-text-secondary);
+}
+
+.product-row.is-offline td {
+  color: var(--ant-color-text-secondary);
+}
+
+.dept-tree-node__actions .ant-switch {
+  margin-right: 4px;
+}
+
 .dept-tree-node__badge {
   flex: none;
   padding: 0 6px;
@@ -4887,6 +4975,25 @@ html[data-console-theme="dark"] .task-bar {
 /* 右固定列单元格兜底不折行（只防折行；宽度仍按「按钮宽度之和 + 宽松内边距 32px + 余量」算） */
 .console-pro-table .ant-table-cell-fix-right {
   white-space: nowrap;
+}
+
+/* 满高表奇偶隔色：第 2、4、6… 行 colorFillAlter；悬停整行（含固定列）colorPrimaryBg，无过渡。
+   用 of .ant-table-row 避开 measure 行；固定列叠不透明容器底，避免横滚透字。 */
+.console-pro-table .ant-table-tbody > tr.ant-table-row:nth-child(even of .ant-table-row) > .ant-table-cell {
+  background: var(--ant-color-fill-alter, rgba(0, 0, 0, 0.02));
+}
+
+.console-pro-table .ant-table-tbody > tr.ant-table-row:nth-child(even of .ant-table-row) > .ant-table-cell-fix {
+  background: color-mix(in srgb, var(--ant-color-fill-alter, rgba(0, 0, 0, 0.02)) 100%, var(--ant-color-bg-container, #fff));
+}
+
+.console-pro-table .ant-table-tbody > tr.ant-table-row:hover > .ant-table-cell {
+  background: var(--ant-color-primary-bg, #e6f4ff) !important;
+  transition: none;
+}
+
+.console-pro-table .ant-table-tbody > tr.ant-table-row:hover > .ant-table-cell-fix {
+  background: color-mix(in srgb, var(--ant-color-primary-bg, #e6f4ff) 100%, var(--ant-color-bg-container, #fff)) !important;
 }
 
 /* ---------- 手机壳（<768px，antd-mobile）---------- */

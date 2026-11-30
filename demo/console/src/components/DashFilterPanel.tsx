@@ -57,6 +57,7 @@ export function DashFilterPanel({
   actions,
   defaultExpanded = false,
 }: {
+  /** 可选短提示；默认不传。不要挂大段口径说明，见 public-components「筛选组件 · 底部说明」。 */
   hint?: string;
   children: ReactNode;
   onSearch?: () => void;

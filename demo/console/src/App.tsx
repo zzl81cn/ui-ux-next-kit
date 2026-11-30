@@ -2,7 +2,11 @@ import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ConsoleLayout } from "./layouts/ConsoleLayout";
 import { RequireSession } from "./layouts/RequireSession";
 import { AccountSettingsPage } from "./pages/AccountSettingsPage";
+import { CategoriesPage } from "./pages/CategoriesPage";
 import { ChartsDurationPage } from "./pages/ChartsDurationPage";
+import { ProductsPage } from "./pages/ProductsPage";
+import { SchemeDetailPage } from "./pages/SchemeDetailPage";
+import { SchemesPage } from "./pages/SchemesPage";
 import { ChartsKeyboardPage } from "./pages/ChartsKeyboardPage";
 import { ChartsLinePage } from "./pages/ChartsLinePage";
 import { ChartsMixPage } from "./pages/ChartsMixPage";
@@ -31,7 +35,12 @@ export function App() {
             <Route element={<ConsoleLayout />}>
               <Route path="/" element={<Navigate to="/stats" replace />} />
               <Route path="/stats" element={<StatsPage />} />
+              <Route path="/data" element={<Navigate to="/jobs?record=api" replace />} />
               <Route path="/jobs" element={<JobsPage />} />
+              <Route path="/data/categories" element={<CategoriesPage />} />
+              <Route path="/data/products" element={<ProductsPage />} />
+              <Route path="/data/schemes" element={<SchemesPage />} />
+              <Route path="/data/schemes/:id" element={<SchemeDetailPage />} />
               <Route path="/charts" element={<Navigate to="/charts/keyboard" replace />} />
               <Route path="/charts/keyboard" element={<ChartsKeyboardPage />} />
               <Route path="/charts/line" element={<ChartsLinePage />} />

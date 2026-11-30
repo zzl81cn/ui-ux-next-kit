@@ -1,9 +1,11 @@
 import { PageHelpTip } from "../components/PageHelpTip";
 import {
   ApartmentOutlined,
+  AppstoreOutlined,
   AuditOutlined,
   BarChartOutlined,
   DashboardOutlined,
+  DatabaseOutlined,
   FieldTimeOutlined,
   FileSearchOutlined,
   FundOutlined,
@@ -13,9 +15,11 @@ import {
   MenuOutlined,
   PieChartOutlined,
   PlusOutlined,
+  ProjectOutlined,
   ReloadOutlined,
   SafetyOutlined,
   SettingOutlined,
+  ShoppingOutlined,
   SkinOutlined,
   TeamOutlined,
 } from "@ant-design/icons";
@@ -45,6 +49,10 @@ import {
 
 const ICONS: Record<string, ReactNode> = {
   dashboard: <DashboardOutlined />,
+  database: <DatabaseOutlined />,
+  appstore: <AppstoreOutlined />,
+  shopping: <ShoppingOutlined />,
+  project: <ProjectOutlined />,
   history: <HistoryOutlined />,
   "bar-chart": <BarChartOutlined />,
   "line-chart": <LineChartOutlined />,

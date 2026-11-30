@@ -5,7 +5,7 @@
 | A Token | 颜色/间距/圆角只用 Token | Stylelint `color-no-hex`、`declaration-no-important` |
 | 推荐栈 | 实施时复制 `frontend-stack.mdc` 和 `figma-handoff.mdc` 到目标 `.cursor/rules/`。前者锁版本和 antd 6 API，并写明 UI、UX 规范未尽事宜严格按照 antd 的规范实现。后者预防把 Arco 硬套成代码 | 范本 `pnpm verify:console-antd`；新项目拷扫描脚本后改目录 |
 | B 组件 | 桌面列表只用一套 DataTable，筛选只用一套筛选条，操作列只用一套间距 | `no-restricted-imports` 禁桌面再引第二套 UI 库 |
-| 列表 | 筛选控件高 34px；空状态文案说明是没数据还是筛选为空；满高表用剩余高度，不靠内容撑高反推；**新列表路由必须进壳 `LOCKED`（`is-lock`）**，表卡高度塌了先查壳，不要再套 ProCard | 代码评审；路由对照 `LOCKED`；有条件再加 verify |
+| 列表 | 筛选控件高 34px；**筛选卡默认不挂底部长 `hint`**（字段标签即可）；空状态文案说明是没数据还是筛选为空；满高表用剩余高度，不靠内容撑高反推；**新列表路由必须进壳 `LOCKED`（`is-lock`）**，表卡高度塌了先查壳，不要再套 ProCard | 代码评审；路由对照 `LOCKED`；有条件再加 verify |
 | 动效 | 进场动画尊重 `prefers-reduced-motion` | 代码评审 |
 | 动效 | 数字补间用 `easeOutCubic` + 约 0.4–0.65s；勿 `easeOutExpo`；`formatMoney` 默认关；`ChildrenPlugin` 只注册一次；同页有说明图标打水漂时数字晚于 1250ms 再开 | 代码评审 / `public-components.md`「数字补间」 |
 | C 布局 | 统一 Layout；内边距用 Token | 代码评审 |

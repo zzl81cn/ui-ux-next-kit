@@ -94,4 +94,4 @@ Figma 交付若是 Arco，按同目录 `figma-handoff.mdc` 预防：不按 Arco 
 
 - 范本规则：`.cursor/rules/console-antd-v6.mdc`
 - 范本扫描：`scripts/verify-console-antd-v6.mts`
-- 列表与筛选的成功做法：本套件 `references/public-components.md`。可复用的是筛选条加满高表；API执行记录只是填进去的一页，换列表时换列和文案。
+- 列表与筛选的成功做法：本套件 `references/public-components.md`。可复用的是筛选条加满高表；API执行记录只是填进去的一页，换列表时换列和文案。筛选卡默认不传 `hint`，不要挂大段说明。

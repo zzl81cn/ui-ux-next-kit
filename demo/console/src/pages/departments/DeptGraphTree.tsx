@@ -289,6 +289,8 @@ export function DeptGraphTree<T>({
   canDragRow,
   onMove,
   canDrop,
+  /** 部门页：公司 + 二级双吸顶。产品分类：仅多根 L0 轮流吸顶，二级不吸。 */
+  stickyLevel1 = true,
 }: {
   nodes: T[];
   expandedKeys: string[];
@@ -300,6 +302,7 @@ export function DeptGraphTree<T>({
   canDragRow?: (node: T) => boolean;
   onMove?: (dragId: string, targetId: string, position: DropPosition) => void | Promise<void>;
   canDrop?: (dragId: string, targetId: string) => boolean;
+  stickyLevel1?: boolean;
 }) {
   const dark = useConsoleDark();
   const expandedSet = useMemo(() => new Set(expandedKeys), [expandedKeys]);
@@ -421,6 +424,22 @@ export function DeptGraphTree<T>({
       {companies.map((company) => {
         const companyKey = company.root ? getKey(company.root.node) : "loose";
         const rootIndex = company.root ? flatIndex++ : -1;
+        if (!stickyLevel1) {
+          const descendants = company.sections.flatMap((section) => [section.head, ...section.children]);
+          const childRows = descendants.map((row) => {
+            const index = flatIndex++;
+            return renderTreeRow(row, index, null);
+          });
+          if (!company.root) return <div key={companyKey}>{childRows}</div>;
+          return (
+            <RootSection
+              key={companyKey}
+              sectionKey={companyKey}
+              rootRow={(stuck) => renderTreeRow(company.root!, rootIndex, "company", stuck)}
+              childRows={childRows}
+            />
+          );
+        }
         const sections = company.sections.map((section) => {
           const sectionKey = getKey(section.head.node);
           const headIndex = flatIndex++;

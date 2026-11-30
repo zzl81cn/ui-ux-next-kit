@@ -1,8 +1,10 @@
 import {
   ApartmentOutlined,
+  AppstoreOutlined,
   AuditOutlined,
   BarChartOutlined,
   DashboardOutlined,
+  DatabaseOutlined,
   DesktopOutlined,
   FieldTimeOutlined,
   FileSearchOutlined,
@@ -13,8 +15,10 @@ import {
   MenuOutlined,
   MoonOutlined,
   PieChartOutlined,
+  ProjectOutlined,
   SafetyOutlined,
   SettingOutlined,
+  ShoppingOutlined,
   SkinOutlined,
   SunOutlined,
   TeamOutlined,
@@ -25,6 +29,10 @@ import type { ThemeMode } from "../theme/ThemeRoot";
 
 export const SHELL_ICONS: Record<string, ReactNode> = {
   dashboard: <DashboardOutlined />,
+  database: <DatabaseOutlined />,
+  appstore: <AppstoreOutlined />,
+  shopping: <ShoppingOutlined />,
+  project: <ProjectOutlined />,
   history: <HistoryOutlined />,
   "bar-chart": <BarChartOutlined />,
   "line-chart": <LineChartOutlined />,

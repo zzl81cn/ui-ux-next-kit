@@ -2,23 +2,23 @@
 
 Cursor Agent Skill。同事打开本文件。Cursor 读 `SKILL.md`。写界面时的尺寸、文案、顺序和时长以 `references/public-components.md` 为准。
 
-品牌定稿 **M3**（青绿整板 + 白块 + 粗 S 咬合）与 Favicon **F4**：主资源在 [`branding/logo-kit/masters/`](branding/logo-kit/masters/)，套件四槽与用法见 [`branding/logo-kit/`](branding/logo-kit/)。`demo/console` 默认 Logo / Favicon 已换用。
+品牌定稿 **Tilt Stack H-v3a3**（错位微旋软板叠压）+ 现行 tile 底板 **hybrid-a-curve-strong**（右上焦点等角强弧栅）。主资源在 [`branding/logo-kit-h-tilt/masters/`](branding/logo-kit-h-tilt/masters/)，四槽与用法见 [`branding/logo-kit-h-tilt/`](branding/logo-kit-h-tilt/)，细则 [`GUIDELINES.md`](branding/logo-kit-h-tilt/GUIDELINES.md)。`demo/console` 默认 Logo / Favicon 已换用。旧 **M3** 套件仍留在 [`branding/logo-kit/`](branding/logo-kit/) 备查。
 
 ## 品牌标识
 
-主标与组合标来自 `masters/`（可直接点开 SVG）。
+主标与组合标来自 `logo-kit-h-tilt/masters/`（可直接点开 SVG）。
 
 <p align="center">
-  <img src="branding/logo-kit/masters/next-kit-symbol.svg" alt="next-kit 标志" height="96" />
+  <img src="branding/logo-kit-h-tilt/masters/next-kit-symbol.svg" alt="next-kit 标志（Tilt Stack）" height="96" />
   &nbsp;&nbsp;&nbsp;
-  <img src="branding/logo-kit/masters/next-kit-horizontal.svg" alt="next-kit 横版组合标" height="72" />
+  <img src="branding/logo-kit-h-tilt/masters/next-kit-horizontal.svg" alt="next-kit 横版组合标" height="72" />
 </p>
 
-| 纵版 | 平涂 | 黑 | 白（宜深底） |
+| 纵版 | Tile 底板 | 黑 | 白（宜深底） |
 | --- | --- | --- | --- |
-| ![纵版](branding/logo-kit/masters/next-kit-stacked.svg) | ![平涂](branding/logo-kit/masters/next-kit-symbol-flat.svg) | ![黑](branding/logo-kit/masters/next-kit-symbol-black.svg) | ![白](branding/logo-kit/masters/next-kit-symbol-white.svg) |
+| ![纵版](branding/logo-kit-h-tilt/masters/next-kit-stacked.svg) | ![Tile](branding/logo-kit-h-tilt/masters/next-kit-symbol-tile.svg) | ![黑](branding/logo-kit-h-tilt/masters/next-kit-symbol-black.svg) | ![白](branding/logo-kit-h-tilt/masters/next-kit-symbol-white.svg) |
 
-控制台上传用四槽：`console-slots/logo.svg`、`logo_dark.svg`、`logo_collapsed.svg`、`favicon.svg`。
+控制台上传用四槽（已同步到 `demo/console` 资源）：`console-slots/logo.svg`、`logo_dark.svg`、`logo_collapsed.svg`、`favicon.svg`。
 
 ## 效果预览
 
@@ -145,7 +145,7 @@ cd demo/console && pnpm install && pnpm dev
 
 ## 发布和应用
 
-当前发布版本是 `0.0.11`，页面是 https://www.npmjs.com/package/ui-ux-next-kit 。`latest` 指向这一版。注册表上的 `0.0.0-stage` 是 npm 的占位版本，不要安装，也不要删除。
+仓库 / GitHub Pages 演示版本线是 `0.0.12`。npm 上 `latest` 仍为 `0.0.11`（https://www.npmjs.com/package/ui-ux-next-kit ）；Pages 验过后再 `npm publish` 升到 `0.0.12`。注册表上的 `0.0.0-stage` 是 npm 的占位版本，不要安装，也不要删除。
 
 Cursor 读的仍是 `SKILL.md`。npm 包负责把这份目录挂进项目，并让后续版本能被 `npm update` 拉下来。包里有契约、脚本、规则和示例。`demo/` 留在 Git 仓库，不进 npm 包。同事要看可运行的演示，克隆仓库后按下面的「演示」一节启动。
 
@@ -274,4 +274,4 @@ bash /path/to/ui-ux-next-kit/scripts/run-all.sh
 
 ## License
 
-MIT · `0.1.0`
+MIT · `0.0.12`

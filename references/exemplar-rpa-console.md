@@ -39,7 +39,7 @@ Figma 若交付 Arco，不要按那套组件硬套。视觉规格用手绘的色
 | 列表 | 上面筛选 + 下面满高表，见 `public-components.md` 的「筛选列表」。API执行记录只是填进去的一页 |
 | 筛选 | 公共筛选组件 `DashFilterPanel` + `DashFilterField`，见 `public-components.md` |
 | 两侧挑选 | 公共穿梭组件（antd `Transfer` + 内嵌表），见 `public-components.md` |
-| 部门树 | 公共部门树，见 `public-components.md`。公司吸顶、黄绿/紫胶囊、面板内滚动，不按产品分类的多根吸顶改回去 |
+| 部门树 | 公共部门树，见 `public-components.md`。公司吸顶、黄绿/紫胶囊、面板内滚动，不按「图形轨道树」演示页的多根吸顶改回去 |
 | 空数据 | `Empty`；手机列表用 `antd-mobile` 的 `ErrorBlock` |
 | 加载 / 失败 | `Spin` / `Skeleton`；失败可重试 |
 | 危险操作 | `Button danger` + `Popconfirm` / `Modal.confirm` |

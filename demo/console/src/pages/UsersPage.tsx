@@ -316,7 +316,6 @@ export function UsersPage() {
         控制台账号；角色在此指定
       </Typography.Paragraph>
       <DashFilterPanel
-        hint="角色说明与能力矩阵见「角色管理」「权限管理」"
         onSearch={search}
         onReset={() => {
           setDraft(EMPTY);

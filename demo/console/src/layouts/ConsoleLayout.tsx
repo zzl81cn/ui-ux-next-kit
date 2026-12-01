@@ -49,11 +49,13 @@ function HeaderLogo({
   fallback,
   mobile,
   compact,
+  alt,
 }: {
   src: string | null;
   fallback: string | null;
   mobile: boolean;
   compact?: boolean;
+  alt: string;
 }) {
   const [step, setStep] = useState<"src" | "fallback" | "mark">("src");
   useEffect(() => setStep("src"), [src, fallback]);
@@ -62,7 +64,7 @@ function HeaderLogo({
   return (
     <img
       src={mark}
-      alt=""
+      alt={alt}
       className={compact ? "console-header-logo is-compact" : "console-header-logo"}
       style={{
         height: compact ? 28 : mobile ? 26 : 28,
@@ -119,7 +121,7 @@ function DesktopShell() {
     <>
       <ProLayout
         title={collapsed ? false : title}
-        logo={<HeaderLogo src={logoSrc} fallback={logoFallback} mobile={false} compact={collapsed} />}
+        logo={<HeaderLogo src={logoSrc} fallback={logoFallback} mobile={false} compact={collapsed} alt={title} />}
         headerTitleRender={(logo, heading) => (
           <div className={["console-brand-lockup", collapsed ? "is-collapsed" : ""].filter(Boolean).join(" ")}>
             {logo}

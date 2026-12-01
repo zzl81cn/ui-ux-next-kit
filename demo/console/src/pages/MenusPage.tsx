@@ -227,7 +227,6 @@ export function MenusPage() {
         目录、页面和链接。内置页面的路由不能改。
       </Typography.Paragraph>
       <DashFilterPanel
-        hint="按名称、启用状态、侧栏显示筛选；有界树表，不分页"
         onSearch={() => setApplied(draft)}
         onReset={() => {
           setDraft(EMPTY);

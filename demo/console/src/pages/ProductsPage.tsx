@@ -1,6 +1,6 @@
 import { CopyOutlined, DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
-import { Alert, Button, Drawer, Form, Input, Modal, Space, Switch, Tag, TreeSelect, message } from "antd";
+import { Alert, Button, Drawer, Empty, Form, Input, Modal, Space, Switch, Tag, TreeSelect, message } from "antd";
 import type { DataNode } from "antd/es/tree";
 import dayjs from "dayjs";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -333,6 +333,18 @@ export function ProductsPage() {
         scroll={{ y: scrollY }}
         options={{ density: true, fullScreen: false, setting: true, reload: () => message.success("已刷新") }}
         rowClassName={(record) => (record.is_enabled ? "" : "product-row is-offline")}
+        locale={{
+          emptyText: (
+            <Empty
+              image={Empty.PRESENTED_IMAGE_SIMPLE}
+              description={
+                applied.keyword.trim() || applied.category_id || applied.is_enabled
+                  ? "没有符合条件的产品。清空筛选或换条件再试。"
+                  : "还没有产品。点「新建产品」添加。"
+              }
+            />
+          ),
+        }}
         toolBarRender={() => [
           <Button key="create" type="primary" icon={<PlusOutlined />} onClick={() => setEditor({ mode: "create", row: null })}>
             新建产品

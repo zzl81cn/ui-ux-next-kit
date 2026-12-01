@@ -165,7 +165,6 @@ export function SystemLogsPage() {
       <Tabs className="console-page-tabs" activeKey={tab} onChange={(key) => setTab(key as (typeof LOG_TABS)[number])} items={LOG_TABS.map((item) => ({ key: item, label: item }))} />
       <div className="console-executions-pane" ref={ref}>
         <DashFilterPanel
-          hint="按关键字、角色、时间筛选；默认近 30 天"
           onSearch={() => setApplied({ ...draft, range: [draft.range[0], draft.range[1]] })}
           onReset={() => {
             const next = emptyDraft();

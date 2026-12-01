@@ -44,7 +44,6 @@ export function RolesPage() {
   return (
     <div className="console-executions-pane" ref={ref}>
       <DashFilterPanel
-        hint="内置四级；高级包含低级"
         onSearch={() => setApplied(draft)}
         onReset={() => {
           setDraft("");

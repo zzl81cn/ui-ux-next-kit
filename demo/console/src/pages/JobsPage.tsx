@@ -298,6 +298,21 @@ function ApiExecutions() {
     onChange: (value: [Dayjs | null, Dayjs | null] | null) => setField(key, value?.[0] && value?.[1] ? [value[0], value[1]] : null),
   });
 
+  const filtering = useMemo(() => {
+    const hasQuick = Object.values(quickFilter).some((list) => list?.length);
+    const hasField = Boolean(
+      applied.title.trim() ||
+        applied.result ||
+        applied.robot.trim() ||
+        applied.created ||
+        applied.started ||
+        applied.finished ||
+        applied.misTaskId.trim() ||
+        queueId != null,
+    );
+    return hasQuick || hasField;
+  }, [quickFilter, applied, queueId]);
+
   const appliedFilterItems = useMemo(() => {
     const items: DashAppliedFilterItem[] = [];
     for (const group of quickFilterGroups) {
@@ -517,7 +532,11 @@ function ApiExecutions() {
           emptyText: (
             <Empty
               image={Empty.PRESENTED_IMAGE_SIMPLE}
-              description="还没有 API 执行。高级任务的 webhook / 添加队列项建出队列项后，执行机领走开跑，每次执行在这里一行。"
+              description={
+                filtering
+                  ? "没有符合条件的执行。清空筛选或换条件再试。"
+                  : "还没有 API 执行。高级任务的 webhook / 添加队列项建出队列项后，执行机领走开跑，每次执行在这里一行。"
+              }
             />
           ),
         }}

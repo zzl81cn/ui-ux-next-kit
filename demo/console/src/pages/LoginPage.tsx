@@ -150,9 +150,9 @@ export function LoginPage() {
       </div>
       <div className="console-login-card" ref={cardRef} onMouseMove={trackPointer} onMouseLeave={leavePointer}>
         {brand.logo_url ? (
-          <img src={brand.logo_url} alt="" style={{ height: 40, width: "auto" }} />
+          <img src={brand.logo_url} alt={brand.site_name || PRODUCT_NAME} style={{ height: 40, width: "auto" }} />
         ) : (
-          <img src={PRODUCT_LOGO} alt="" style={{ height: 40, width: 40, display: "block" }} />
+          <img src={PRODUCT_LOGO} alt={PRODUCT_NAME} style={{ height: 40, width: 40, display: "block" }} />
         )}
         <Typography.Title level={3} className="console-login-title">
           <span className="console-login-title__text">{brand.site_name || PRODUCT_NAME}</span>

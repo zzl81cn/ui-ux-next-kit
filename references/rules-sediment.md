@@ -11,7 +11,7 @@
 | C 布局 | 统一 Layout；内边距用 Token | 代码评审 |
 | 顶栏面包屑 | 顶部导航面包屑行高 22px，用 flex 在顶栏居中；**禁止** `line-height: 56px`（或顶栏高度）撑高，否则悬停灰底贴顶、文字落中 | 评审 / 审计 C；对照 `public-components.md`「控制台壳」与 `demo/console` `.console-breadcrumb--header` |
 | D 交互 | 三态 + 防重 + 危险确认 | 评审 + 自查清单 |
-| G 可访问性 | 图标钮有名；禁无替代 `outline: none`；危险确认；`prefers-reduced-motion`；状态不只靠色。口径 `a11y-wcag.md` | `scripts/check-a11y.sh` 线索；评审；axe/Lighthouse 映射准则 ID |
+| G 可访问性 | 图标钮有名；品牌 Logo 有站点名 `alt`；禁无替代 `outline: none`；危险确认；`prefers-reduced-motion`；状态不只靠色。口径 `a11y-wcag.md` | `scripts/check-a11y.sh` 线索；评审；axe/Lighthouse 映射准则 ID |
 | H 框架 | 禁全局覆盖组件库类名；弹层挂载统一。开工时复制 `templates/cursor-rules/figma-handoff.mdc`：Arco 不硬套，外观走 token，覆盖分批删，交互留 antd 原有行为 | Stylelint 禁 `.ant-*` 全局选择器；`scripts/check-globals.sh` 扫 `.ant-*` 当线索 |
 | 发版 | 默认 Jenkins 构建镜像，目标机用生产 compose 拉起。见 `exemplar-deploy.md` | 流水线参数：推送默认开，上线默认关 |
 | 本仓库 demo | **Skill 为主、demo 为辅**；Pages 静态托管。数据用 seed / 生成器 + `localStorage`/`IndexedDB`；页面只走本地 `listXxx`/`saveXxx`。不上库、不上常驻 API。见 README「仓库与演示边界」 | 评审；勿把 `exemplar-rpa-architecture` 的全栈形态抄进本 demo |

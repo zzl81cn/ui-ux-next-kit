@@ -289,7 +289,7 @@ export function DeptGraphTree<T>({
   canDragRow,
   onMove,
   canDrop,
-  /** 部门页：公司 + 二级双吸顶。产品分类：仅多根 L0 轮流吸顶，二级不吸。 */
+  /** 部门页：公司 + 二级双吸顶。图形轨道树页：仅多根 L0 轮流吸顶，二级不吸。 */
   stickyLevel1 = true,
 }: {
   nodes: T[];

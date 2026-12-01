@@ -54,7 +54,6 @@ export function PermissionsPage() {
   return (
     <div className="console-executions-pane" ref={ref}>
       <DashFilterPanel
-        hint="只读矩阵。达到最低角色及以上的列打勾"
         onSearch={() => setApplied(draft)}
         onReset={() => {
           setDraft(EMPTY);

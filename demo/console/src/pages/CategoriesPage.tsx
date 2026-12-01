@@ -234,7 +234,6 @@ export function CategoriesPage() {
                   <span className="dept-tree-node__grow" />
                   <span className="dept-tree-node__actions">
                     <Switch
-                      size="small"
                       checked={node.is_enabled}
                       checkedChildren="开"
                       unCheckedChildren="关"

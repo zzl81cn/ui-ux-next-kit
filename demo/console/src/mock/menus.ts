@@ -21,7 +21,7 @@ export type MenuNode = {
 export const MENU_PAGES = [
   { path: "/stats", label: "数据统计" },
   { path: "/jobs", label: "执行记录" },
-  { path: "/data/categories", label: "产品分类" },
+  { path: "/data/categories", label: "图形轨道树" },
   { path: "/data/products", label: "产品管理" },
   { path: "/data/schemes", label: "方案管理" },
   { path: "/charts/keyboard", label: "键盘图" },
@@ -68,7 +68,7 @@ function seed(): MenuNode[] {
       redirect: "/jobs",
       children: [
         node({ id: "jobs", key: "jobs", name: "执行记录", type: "menu", path: "/jobs", icon: "history", sort: 10 }),
-        node({ id: "categories", key: "categories", name: "产品分类", type: "menu", path: "/data/categories", icon: "appstore", sort: 20 }),
+        node({ id: "categories", key: "categories", name: "图形轨道树", type: "menu", path: "/data/categories", icon: "appstore", sort: 20 }),
         node({ id: "products", key: "products", name: "产品管理", type: "menu", path: "/data/products", icon: "shopping", sort: 25 }),
         node({ id: "schemes", key: "schemes", name: "方案管理", type: "menu", path: "/data/schemes", icon: "project", sort: 30 }),
       ],

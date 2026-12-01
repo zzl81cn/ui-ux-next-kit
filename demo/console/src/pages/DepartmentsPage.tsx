@@ -6,7 +6,7 @@ import {
   PlusOutlined,
   ReloadOutlined,
 } from "@ant-design/icons";
-import { Button, Empty, Form, Input, Modal, Space, TreeSelect, message } from "antd";
+import { Button, Empty, Form, Input, Modal, Space, Switch, TreeSelect, message } from "antd";
 import type { DataNode } from "antd/es/tree";
 import { useMemo, useState } from "react";
 import { PageHelpTip } from "../components/PageHelpTip";
@@ -18,6 +18,7 @@ type Dept = {
   name: string;
   parent_id: string | null;
   sort_order: number;
+  is_enabled: boolean;
   user_count: number;
   extra_user_count: number;
   app_count: number;
@@ -30,7 +31,7 @@ type DeptNode = Dept & { children?: DeptNode[]; level: number };
 const ROOT_ID = "dept_root";
 const DRAG_HELP = "拖拽行首仅调整同级顺序。更换上级请点「编辑」，在弹窗里改上级部门。";
 
-const SEED: Dept[] = [
+const SEED_RAW: Omit<Dept, "is_enabled">[] = [
   { id: ROOT_ID, name: "示例公司", parent_id: null, sort_order: 0, user_count: 0, extra_user_count: 0, app_count: 0, robot_count: 0, group_count: 0 },
   { id: "d-rd", name: "研发中心", parent_id: ROOT_ID, sort_order: 0, user_count: 28, extra_user_count: 2, app_count: 9, robot_count: 5, group_count: 3 },
   { id: "d-fe", name: "前端", parent_id: "d-rd", sort_order: 0, user_count: 8, extra_user_count: 0, app_count: 3, robot_count: 0, group_count: 1 },
@@ -77,6 +78,8 @@ const SEED: Dept[] = [
   { id: "d-legal", name: "法务合规", parent_id: ROOT_ID, sort_order: 7, user_count: 2, extra_user_count: 0, app_count: 0, robot_count: 0, group_count: 0 },
   { id: "d-admin", name: "行政后勤", parent_id: ROOT_ID, sort_order: 8, user_count: 3, extra_user_count: 0, app_count: 0, robot_count: 0, group_count: 0 },
 ];
+
+const SEED: Dept[] = SEED_RAW.map((row) => ({ ...row, is_enabled: true }));
 
 function usageText(row: Dept) {
   return [
@@ -154,6 +157,21 @@ function findNode(nodes: DeptNode[], id: string): DeptNode | null {
   return null;
 }
 
+function isParentEnabled(list: Dept[], parentId: string | null | undefined): boolean {
+  if (!parentId) return true;
+  const parent = list.find((row) => row.id === parentId);
+  return parent?.is_enabled !== false;
+}
+
+function isDescendant(list: Dept[], ancestorId: string, id: string) {
+  let current = list.find((row) => row.id === id);
+  while (current?.parent_id) {
+    if (current.parent_id === ancestorId) return true;
+    current = list.find((row) => row.id === current!.parent_id);
+  }
+  return false;
+}
+
 export function DepartmentsPage() {
   const [rows, setRows] = useState<Dept[]>(SEED);
   const [keyword, setKeyword] = useState("");
@@ -161,9 +179,47 @@ export function DepartmentsPage() {
   const [expanded, setExpanded] = useState<string[]>(() => collectExpandableIds(buildTree(SEED)));
   const [editing, setEditing] = useState<DeptNode | null>(null);
   const [creatingParent, setCreatingParent] = useState<string | null>(null);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
   const tree = useMemo(() => buildTree(rows), [rows]);
   const view = useMemo(() => filterTree(tree, applied), [tree, applied]);
   const searching = applied.trim() !== "";
+
+  function setEnabled(row: Dept, enabled: boolean) {
+    if (row.id === ROOT_ID) {
+      message.warning("公司根不能停用");
+      return;
+    }
+    if (enabled && !isParentEnabled(rows, row.parent_id)) {
+      message.warning("上级部门未启用，请先启用上级");
+      return;
+    }
+    const apply = () => {
+      setTogglingId(row.id);
+      setRows((prev) =>
+        prev.map((item) => {
+          if (item.id === row.id) return { ...item, is_enabled: enabled };
+          if (!enabled && isDescendant(prev, row.id, item.id)) return { ...item, is_enabled: false };
+          return item;
+        }),
+      );
+      setTogglingId(null);
+      message.success(enabled ? "已启用" : "已停用");
+    };
+    if (!enabled) {
+      const kids = rows.filter((item) => item.parent_id === row.id && item.is_enabled).length;
+      if (kids > 0) {
+        Modal.confirm({
+          title: "停用部门",
+          content: `「${row.name}」下还有 ${kids} 个已启用的下级部门，将一并停用。继续？`,
+          okText: "停用",
+          okButtonProps: { danger: true },
+          onOk: apply,
+        });
+        return;
+      }
+    }
+    apply();
+  }
 
   function reorder(dragId: string, targetId: string, position: "before" | "after") {
     const drag = rows.find((row) => row.id === dragId);
@@ -263,15 +319,27 @@ export function DepartmentsPage() {
             renderRow={(node) => {
               const isRoot = node.id === ROOT_ID;
               const usage = usageText(node);
+              const parentOk = isParentEnabled(rows, node.parent_id);
+              const enableBlocked = isRoot || (!node.is_enabled && !parentOk);
               return (
-                <div className="dept-tree-node">
+                <div className={["dept-tree-node", node.is_enabled ? "" : "is-offline"].filter(Boolean).join(" ")}>
                   <span className="dept-tree-node__label">
                     <span className="dept-tree-node__name">{node.name}</span>
                     {usage ? <span className="dept-tree-node__meta">{usage}</span> : null}
                   </span>
+                  {!node.is_enabled ? <span className="category-tree-node__off">已停用</span> : null}
                   <span className="dept-tree-node__badge">L{node.level}</span>
                   <span className="dept-tree-node__grow" />
                   <span className="dept-tree-node__actions">
+                    <Switch
+                      checked={node.is_enabled}
+                      checkedChildren="开"
+                      unCheckedChildren="关"
+                      disabled={enableBlocked}
+                      loading={togglingId === node.id}
+                      aria-label={`${node.name}${node.is_enabled ? "停用" : "启用"}`}
+                      onChange={(checked) => setEnabled(node, checked)}
+                    />
                     <Button type="link" className="dept-tree-node__btn" icon={<EditOutlined />} onClick={() => setEditing(node)}>
                       编辑
                     </Button>
@@ -338,6 +406,7 @@ export function DepartmentsPage() {
               name: values.name,
               parent_id: values.parent_id,
               sort_order: 99,
+              is_enabled: isParentEnabled(prev, values.parent_id),
               user_count: 0,
               extra_user_count: 0,
               app_count: 0,

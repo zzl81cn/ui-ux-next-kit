@@ -85,14 +85,14 @@ function MenuTree({
   );
 }
 
-function MobileLogo({ src, fallback }: { src: string | null; fallback: string | null }) {
+function MobileLogo({ src, fallback, alt }: { src: string | null; fallback: string | null; alt: string }) {
   const [step, setStep] = useState<"src" | "fallback" | "mark">("src");
   useEffect(() => setStep("src"), [src, fallback]);
   const shown = step === "src" ? src : step === "fallback" ? fallback : null;
   return (
     <img
       src={shown ?? PRODUCT_LOGO}
-      alt=""
+      alt={alt}
       className="mobile-shell__logo"
       onError={() => setStep(step === "src" && fallback && fallback !== src ? "fallback" : "mark")}
     />
@@ -157,7 +157,7 @@ export function MobileShell() {
               <LeftOutlined />
             </button>
           ) : (
-            <MobileLogo src={logoSrc} fallback={brand.logo_url} />
+            <MobileLogo src={logoSrc} fallback={brand.logo_url} alt={brandTitle(brand)} />
           )}
         </div>
         <h1 className="mobile-shell__title">{title}</h1>

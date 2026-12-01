@@ -573,7 +573,6 @@ html[data-console-theme="dark"] {
 .robot-member-avatars--group .robot-member-avatar:focus-visible {
   transform: scale(1.16);
   z-index: 20;
-  outline: none;
 }
 
 /* 左右紧挨着的两颗各向外让开 2px（只有一侧有邻居就只让那一侧），把高亮的那颗从叠圆里托出来。只动 transform；触屏不做 */
@@ -587,6 +586,7 @@ html[data-console-theme="dark"] {
   }
 }
 
+/* 与 sponsors 同级：键盘聚焦必须有可见环（O3），不要只靠放大 */
 .robot-member-avatars--group .robot-member-avatar:focus-visible {
   outline: 2px solid var(--ant-color-primary, #3b82f6);
   outline-offset: 2px;
@@ -663,7 +663,6 @@ html[data-console-theme="dark"] {
 .robot-member-avatars--sponsors .robot-member-avatar:focus-visible,
 .robot-member-avatars--sponsors .robot-member-avatar:focus-within {
   z-index: 1;
-  outline: none;
 }
 
 .robot-member-avatars--sponsors .robot-member-avatar:focus-visible {
@@ -3295,7 +3294,8 @@ html[data-console-theme="dark"] .dept-tree-summary__pill--node {
   line-height: 22px;
 }
 
-.category-tree-node.is-offline .dept-tree-node__name {
+.category-tree-node.is-offline .dept-tree-node__name,
+.dept-tree-node.is-offline .dept-tree-node__name {
   color: var(--ant-color-text-secondary);
 }
 

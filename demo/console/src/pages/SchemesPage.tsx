@@ -1,6 +1,6 @@
 import { DeleteOutlined, EditOutlined, HolderOutlined, PlusOutlined } from "@ant-design/icons";
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
-import { Button, Form, Input, Modal, Space, Switch, Tag, message } from "antd";
+import { Button, Empty, Form, Input, Modal, Space, Switch, Tag, message } from "antd";
 import dayjs from "dayjs";
 import { useMemo, useState, useSyncExternalStore, type DragEvent } from "react";
 import { Link } from "react-router-dom";
@@ -212,6 +212,18 @@ export function SchemesPage() {
         }}
         scroll={{ y: scrollY }}
         options={{ density: true, fullScreen: false, setting: true, reload: () => message.success("已刷新") }}
+        locale={{
+          emptyText: (
+            <Empty
+              image={Empty.PRESENTED_IMAGE_SIMPLE}
+              description={
+                applied.keyword.trim() || applied.is_default
+                  ? "没有符合条件的方案。清空筛选或换条件再试。"
+                  : "还没有方案。点「新建方案」添加。"
+              }
+            />
+          ),
+        }}
         toolBarRender={() => [
           <Button key="create" type="primary" icon={<PlusOutlined />} onClick={() => setCreating(true)}>
             新建方案

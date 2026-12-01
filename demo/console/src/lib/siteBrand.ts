@@ -24,7 +24,7 @@ function darkSvgDataUrl(svg: string) {
   return svgDataUrl(lightenDarkSvg(svg) ?? svg);
 }
 
-/** 演示初始态：四槽来自 branding/logo-kit/console-slots（彩色带影 / 收缩平涂 / favicon）。 */
+/** 演示初始态：四槽来自 branding/logo-kit-h-tilt/console-slots（H-v3a3 tile / favicon）。 */
 const SEED_BRAND: Brand = {
   logo_url: PRODUCT_LOGO,
   logo_dark_url: PRODUCT_LOGO_DARK,

@@ -5,3 +5,5 @@ ROOT="${1:-.}"
 bash "$DIR/check-tokens.sh" "$ROOT"
 echo
 bash "$DIR/check-globals.sh" "$ROOT"
+echo
+bash "$DIR/check-a11y.sh" "$ROOT"

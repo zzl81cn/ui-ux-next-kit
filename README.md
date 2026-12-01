@@ -98,7 +98,7 @@ cd demo/console && pnpm install && pnpm dev
 
 ### 执行记录（窄屏）
 
-桌面仍是筛选卡 + 满高 ProTable；窄屏换成卡片列表，不复用桌面表：
+桌面是**快捷筛选**（`app` / `status` / `robot` 进 URL）+ **字段筛选**卡 + **已应用筛选** Chip 条 + 满高 ProTable（奇偶行浅底、分页可跳转）；窄屏换成卡片列表，不复用桌面表：
 
 | 块 | 做法 |
 | --- | --- |
@@ -204,17 +204,17 @@ cp .cursor/skills/ui-ux-next-kit/templates/cursor-rules/*.mdc .cursor/rules/
 ## 功能
 
 - 对照范本 **参考控制台** 定档（已是这套 / 另一套完整库 / 无组件库）。版本与「不要原样抄」的部分见 `references/exemplar-rpa-console.md`
-- A–I 维度扫描：Token、组件、布局、三态、表格表单、文案、a11y、框架陷阱、工程卡口
-- 可选静态扫描脚本（硬编码色、内联 style、`.ant-*` 覆盖、`z-index` 等）
-- 报告落盘：`YYYYMMDD-[项目名]UI-UX审计报告.md`
-- 分组修复 Prompt（防翻车底线：不改数据流、不重写整文件、不碰范围外页面）
+- A–I 维度扫描：Token、组件、布局、三态、表格表单、文案、**可访问性（控制台 WCAG 2.2 AA 子集）**、框架陷阱、工程卡口
+- 可选静态扫描脚本（硬编码色、内联 style、`.ant-*` 覆盖、`z-index`、a11y 线索等）
+- 报告落盘：`YYYYMMDD-[项目名]UI-UX审计报告.md`（含 G 维准则 ID）
+- 分组修复 Prompt（防翻车底线：不改数据流、不重写整文件、不碰范围外页面；a11y 用 `P-G-a11y.md`）
 
 ## 工作流
 
 Agent 读入本 Skill 的 `SKILL.md` 后，按四步执行（用户只需说「做一次 UI/UX 审计」一类意图即可触发）：
 
 1. **确立基准**：读 `package.json` 定技术栈档位，对照 `references/tech-stacks.md` 和 `references/exemplar-rpa-console.md`（范本：参考控制台），检查全局 Token / 统一 Layout。
-2. **只读审计**：跑 `scripts/` 或用 `rg` / Grep，按 `references/audit-dimensions.md` 扫 Token、原生控件混用、异步三态、全局 `.ant-*` 污染与 `z-index` 等。
+2. **只读审计**：跑 `scripts/`（含 `check-a11y.sh`）或用 `rg` / Grep，按 `references/audit-dimensions.md` 扫 Token、原生控件混用、异步三态、全局 `.ant-*` 污染、`z-index`，以及 `references/a11y-wcag.md` 子集。
 3. **结构化报告**：严格按 `templates/report-template.md` 输出，划分 High / Medium / Low，并给出置信度；报告落在**被审计项目根目录**。
 4. **拆解修复分组 (P1–Pn)**：按「能一起改、能一起验」打包独立修复 Prompt，套用 `templates/fix-prompts/` 中的防翻车底线。
 
@@ -233,7 +233,8 @@ ui-ux-next-kit/                   # 仓库目录（Skill 名：ui-ux-next-kit）
 │   ├── exemplar-rpa-console.md   # 参考控制台范本与不要原样抄的部分
 │   ├── exemplar-rpa-architecture.md # 可选：同仓、前后端分离
 │   ├── exemplar-deploy.md        # 默认发版：Jenkins 构建，Docker 上线
-│   ├── public-components.md      # 界面契约（筛选、满高表、部门树、登录、看板、壳、设置、详情、手机壳）
+│   ├── public-components.md      # 界面契约（快捷/字段/已应用筛选、满高表、部门树、登录、看板、壳、设置、详情、手机壳）
+│   ├── a11y-wcag.md              # 控制台 WCAG 2.2 AA 子集（审计/还原必过）
 │   ├── figma-handoff.md          # Figma 若是 Arco：手绘规格 + antd v6，不硬套
 │   ├── audit-dimensions.md       # A–I 维度判定与红线
 │   └── rules-sediment.md         # 规则沉淀说明
@@ -242,6 +243,7 @@ ui-ux-next-kit/                   # 仓库目录（Skill 名：ui-ux-next-kit）
 ├── scripts/                      # 静态检索引擎
 │   ├── check-tokens.sh           # 硬编码色、内联 style 等
 │   ├── check-globals.sh          # 全局类名污染、z-index 等
+│   ├── check-a11y.sh             # 可访问性线索（焦点环、可点 div、img alt 等）
 │   ├── run-all.sh
 │   └── lib.sh
 └── templates/                    # 强结构化输出

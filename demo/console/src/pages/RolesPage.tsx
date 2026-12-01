@@ -67,7 +67,7 @@ export function RolesPage() {
         size={density.size}
         onSizeChange={density.onSizeChange}
         scroll={{ x: "max-content", y: scrollY }}
-        pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal }}
+        pagination={{ defaultPageSize: 20, showSizeChanger: true, showQuickJumper: true, showTotal }}
       />
     </div>
   );

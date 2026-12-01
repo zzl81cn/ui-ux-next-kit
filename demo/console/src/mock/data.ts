@@ -1,7 +1,7 @@
 /** 演示用内存数据。字段对齐参考控制台的派单记录，不接真实库。 */
 
 import { loadCaptchaSettings, type CaptchaSettings } from "../lib/consolePrefs";
-import { generateExecutions } from "./generate";
+import { DEMO_APPS, DEMO_ROBOTS, generateExecutions } from "./generate";
 
 export type ExecutionStatus =
   | "pending"
@@ -206,8 +206,46 @@ function inRange(iso: string | null, range?: DayRange) {
   return true;
 }
 
+/** 执行记录快捷筛选预置三组：应用 / 执行结果 / 执行机。 */
+export function listExecutionQuickFilterGroups(): {
+  key: string;
+  label: string;
+  options: { value: string; label: string }[];
+}[] {
+  return [
+    {
+      key: "app",
+      label: "应用",
+      /** value 用 config_key，便于 URL `app=invoice-sync` 分享 */
+      options: DEMO_APPS.map((app) => ({ value: app.key, label: app.title })),
+    },
+    {
+      key: "result",
+      label: "执行结果",
+      options: [
+        { value: "running", label: "运行中" },
+        { value: "succeeded", label: "成功" },
+        { value: "failed", label: "失败" },
+        { value: "stopped", label: "已停止" },
+        { value: "pending", label: "待领取" },
+      ],
+    },
+    {
+      key: "robot",
+      label: "执行机",
+      options: DEMO_ROBOTS.map((robot) => ({ value: robot.id, label: robot.name })),
+    },
+  ];
+}
+
 export function listExecutions(query: {
   title?: string;
+  /** 快捷筛选 · 应用 config_key；空 = 不限。与 title 模糊取交集。 */
+  appKeys?: string[];
+  /** 快捷筛选 · 执行结果；空 = 不限。与 result 下拉取交集。 */
+  statuses?: string[];
+  /** 快捷筛选 · 执行机 id；空 = 不限。与 robot 模糊取交集。 */
+  robotIds?: string[];
   result?: string;
   /** 名称或标识，模糊 */
   robot?: string;
@@ -222,9 +260,15 @@ export function listExecutions(query: {
   limit: number;
 }): { items: Execution[]; total: number } {
   const title = query.title?.trim().toLowerCase() ?? "";
+  const appKeySet = query.appKeys?.length ? new Set(query.appKeys) : null;
+  const statusSet = query.statuses?.length ? new Set(query.statuses) : null;
+  const robotIdSet = query.robotIds?.length ? new Set(query.robotIds) : null;
   const robot = query.robot?.trim().toLowerCase() ?? "";
   const mis = query.misTaskId?.trim() ?? "";
   const filtered = executions.filter((row) => {
+    if (appKeySet && !appKeySet.has(row.config_key)) return false;
+    if (statusSet && !statusSet.has(row.status)) return false;
+    if (robotIdSet && !(row.robot_id && robotIdSet.has(row.robot_id))) return false;
     if (title && !row.title.toLowerCase().includes(title)) return false;
     if (query.result && row.status !== query.result) return false;
     if (robot && !`${row.robot_name ?? ""} ${row.robot_id ?? ""}`.toLowerCase().includes(robot)) return false;

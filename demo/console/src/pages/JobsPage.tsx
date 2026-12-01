@@ -1,12 +1,27 @@
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
 import { Alert, DatePicker, Descriptions, Drawer, Empty, Popconfirm, Space, Tabs, Tag, Typography, message } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
-import { useMemo, useState, type HTMLAttributes } from "react";
+import { useCallback, useMemo, useState, type HTMLAttributes } from "react";
 import { useSearchParams } from "react-router-dom";
+import { DashAppliedFilters, type DashAppliedFilterItem } from "../components/DashAppliedFilters";
 import { DashFilterField, DashFilterPanel, FilterInput, FilterSelect } from "../components/DashFilterPanel";
+import { DashQuickFilter, type DashQuickFilterValue } from "../components/DashQuickFilter";
 import { ResizableTh } from "../components/ResizableTh";
-import { listExecutions, queueIdOf, type DayRange, type Execution, type ExecutionSortField, type ExecutionStatus } from "../mock/data";
+import {
+  listExecutionQuickFilterGroups,
+  listExecutions,
+  queueIdOf,
+  type DayRange,
+  type Execution,
+  type ExecutionSortField,
+  type ExecutionStatus,
+} from "../mock/data";
 import { useTableScrollY } from "../hooks/useTableScrollY";
+import {
+  clearQuickFilterParams,
+  readQuickFilterFromParams,
+  writeQuickFilterToParams,
+} from "../lib/executionQuickFilterUrl";
 import { useTableDensity } from "../lib/tableDensity";
 import { useNarrow } from "../layouts/useNarrow";
 import { JobsMobile } from "./jobs/JobsMobile";
@@ -43,6 +58,11 @@ const EMPTY_DRAFT: Draft = { title: "", result: "", robot: "", created: null, st
 
 // 日历只选日期。开始日按北京时间 00:00:00，结束日按 23:59:59，两端都含，空着不限
 const toDays = (range: DateRange): DayRange => ({ from: range?.[0].format("YYYY-MM-DD"), to: range?.[1].format("YYYY-MM-DD") });
+
+function fmtRangeChip(range: DateRange) {
+  if (!range) return "";
+  return `${range[0].format("YYYY-MM-DD")} ~ ${range[1].format("YYYY-MM-DD")}`;
+}
 
 type Sort = { field: ExecutionSortField; order: "ascend" | "descend" };
 const DEFAULT_SORT: Sort = { field: "created_at", order: "descend" };
@@ -123,6 +143,22 @@ function ApiExecutions() {
   }, []);
   const [draft, setDraft] = useState<Draft>(initial);
   const [applied, setApplied] = useState<Draft>(initial);
+  const quickFilterGroups = useMemo(() => listExecutionQuickFilterGroups(), []);
+  /** 快捷筛选以查询串为唯一来源：app / status / robot，刷新可复现 */
+  const quickFilter = useMemo(
+    () => readQuickFilterFromParams(searchParams, quickFilterGroups),
+    [searchParams, quickFilterGroups],
+  );
+  const setQuickFilter = useCallback(
+    (next: DashQuickFilterValue | ((prev: DashQuickFilterValue) => DashQuickFilterValue)) => {
+      const resolved =
+        typeof next === "function" ? next(readQuickFilterFromParams(searchParams, quickFilterGroups)) : next;
+      const params = new URLSearchParams(searchParams);
+      writeQuickFilterToParams(params, resolved);
+      setSearchParams(params, { replace: true });
+    },
+    [searchParams, setSearchParams, quickFilterGroups],
+  );
   const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
   const [detail, setDetail] = useState<Execution | null>(null);
   const [widths, setWidths] = useState<Partial<Record<ColKey, number>>>({});
@@ -251,12 +287,108 @@ function ApiExecutions() {
   );
 
   const setField = <K extends keyof Draft>(key: K, value: Draft[K]) => setDraft((prev) => ({ ...prev, [key]: value }));
+  const clearField = useCallback(<K extends keyof Draft>(key: K, empty: Draft[K]) => {
+    setDraft((prev) => ({ ...prev, [key]: empty }));
+    setApplied((prev) => ({ ...prev, [key]: empty }));
+  }, []);
   const rangeProps = (key: "created" | "started" | "finished") => ({
     className: "dash-filter-range",
     allowClear: true,
     value: draft[key],
     onChange: (value: [Dayjs | null, Dayjs | null] | null) => setField(key, value?.[0] && value?.[1] ? [value[0], value[1]] : null),
   });
+
+  const appliedFilterItems = useMemo(() => {
+    const items: DashAppliedFilterItem[] = [];
+    for (const group of quickFilterGroups) {
+      const labelOf = new Map(group.options.map((option) => [option.value, option.label]));
+      for (const value of quickFilter[group.key] ?? []) {
+        items.push({
+          key: `quick:${group.key}:${value}`,
+          label: `${group.label}：${labelOf.get(value) ?? value}`,
+          onClose: () => {
+            setQuickFilter((prev) => {
+              const nextList = (prev[group.key] ?? []).filter((item) => item !== value);
+              const next = { ...prev, [group.key]: nextList };
+              if (!nextList.length) delete next[group.key];
+              return next;
+            });
+          },
+        });
+      }
+    }
+    if (applied.title.trim()) {
+      items.push({
+        key: "field:title",
+        label: `应用名称：${applied.title.trim()}`,
+        onClose: () => clearField("title", ""),
+      });
+    }
+    if (applied.result) {
+      const text = RESULT_OPTIONS.find((item) => item.value === applied.result)?.label ?? applied.result;
+      items.push({
+        key: "field:result",
+        label: `执行结果：${text}`,
+        onClose: () => clearField("result", ""),
+      });
+    }
+    if (applied.robot.trim()) {
+      items.push({
+        key: "field:robot",
+        label: `执行机器人：${applied.robot.trim()}`,
+        onClose: () => clearField("robot", ""),
+      });
+    }
+    if (applied.created) {
+      items.push({
+        key: "field:created",
+        label: `触发时间：${fmtRangeChip(applied.created)}`,
+        onClose: () => clearField("created", null),
+      });
+    }
+    if (applied.started) {
+      items.push({
+        key: "field:started",
+        label: `执行时间：${fmtRangeChip(applied.started)}`,
+        onClose: () => clearField("started", null),
+      });
+    }
+    if (applied.finished) {
+      items.push({
+        key: "field:finished",
+        label: `结束时间：${fmtRangeChip(applied.finished)}`,
+        onClose: () => clearField("finished", null),
+      });
+    }
+    if (applied.misTaskId.trim()) {
+      items.push({
+        key: "field:mis",
+        label: `MIS_ID：${applied.misTaskId.trim()}`,
+        onClose: () => clearField("misTaskId", ""),
+      });
+    }
+    if (queueId != null) {
+      items.push({
+        key: "field:queue",
+        label: `队列项：#${queueId}`,
+        onClose: () => {
+          const next = new URLSearchParams(searchParams);
+          next.delete("queue");
+          setSearchParams(next, { replace: true });
+        },
+      });
+    }
+    return items;
+  }, [quickFilterGroups, quickFilter, applied, queueId, searchParams, setSearchParams, clearField, setQuickFilter]);
+
+  function clearAllFilters() {
+    setDraft(EMPTY_DRAFT);
+    setApplied(EMPTY_DRAFT);
+    const next = new URLSearchParams(searchParams);
+    clearQuickFilterParams(next);
+    next.delete("queue");
+    setSearchParams(next, { replace: true });
+  }
 
   return (
     <div className="console-executions-pane" ref={ref}>
@@ -279,12 +411,10 @@ function ApiExecutions() {
           }
         />
       ) : null}
+      <DashQuickFilter groups={quickFilterGroups} value={quickFilter} onChange={setQuickFilter} />
       <DashFilterPanel
         onSearch={() => setApplied(draft)}
-        onReset={() => {
-          setDraft(EMPTY_DRAFT);
-          setApplied(EMPTY_DRAFT);
-        }}
+        onReset={clearAllFilters}
       >
         <DashFilterField label="应用名称">
           <FilterInput
@@ -328,6 +458,7 @@ function ApiExecutions() {
           />
         </DashFilterField>
       </DashFilterPanel>
+      <DashAppliedFilters items={appliedFilterItems} onClearAll={clearAllFilters} />
       <ProTable<Execution>
         className="console-pro-table"
         headerTitle="执行记录"
@@ -355,12 +486,15 @@ function ApiExecutions() {
             action?.reload?.();
           },
         }}
-        params={{ ...applied, queueId, sort }}
+        params={{ ...applied, queueId, sort, quickFilter }}
         request={async (query) => {
           const current = query.current ?? 1;
           const pageSize = query.pageSize ?? 20;
           const { items, total } = listExecutions({
             title: applied.title,
+            appKeys: quickFilter.app,
+            statuses: quickFilter.result,
+            robotIds: quickFilter.robot,
             result: applied.result,
             robot: applied.robot,
             misTaskId: applied.misTaskId,
@@ -378,7 +512,7 @@ function ApiExecutions() {
         onSizeChange={density.onSizeChange}
         tableLayout="fixed"
         scroll={{ x: tableWidth, y: scrollY }}
-        pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal }}
+        pagination={{ defaultPageSize: 20, showSizeChanger: true, showQuickJumper: true, showTotal }}
         locale={{
           emptyText: (
             <Empty

@@ -204,7 +204,12 @@ export function SchemesPage() {
         search={false}
         cardBordered
         dataSource={view}
-        pagination={{ pageSize: 20, showTotal: (total, range) => `显示第 ${range[0]} 到第 ${range[1]} 条记录，共 ${total} 条记录` }}
+        pagination={{
+          pageSize: 20,
+          showSizeChanger: true,
+          showQuickJumper: true,
+          showTotal: (total, range) => `显示第 ${range[0]} 到第 ${range[1]} 条记录，共 ${total} 条记录`,
+        }}
         scroll={{ y: scrollY }}
         options={{ density: true, fullScreen: false, setting: true, reload: () => message.success("已刷新") }}
         toolBarRender={() => [

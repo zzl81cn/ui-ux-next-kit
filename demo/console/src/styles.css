@@ -1281,6 +1281,238 @@ html[data-console-theme="dark"] .console-executions-pane > .console-pro-table > 
   font-size: 13px;
 }
 
+/* 已应用筛选：字段筛选卡与表之间的可删 Chip 条 */
+.dash-applied-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--console-card-border);
+  border-radius: 12px;
+  background: var(--ant-color-bg-container, #fff);
+  box-shadow: var(--console-elevation-1);
+}
+
+.dash-applied-filters__label {
+  flex: none;
+  color: var(--ant-color-text-secondary);
+  font-size: 13px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.dash-applied-filters__list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dash-applied-filters__chip.ant-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border-color: color-mix(in srgb, var(--ant-color-primary) 28%, transparent);
+  background: var(--ant-color-primary-bg, #e6f4ff);
+  color: var(--ant-color-primary);
+  font-size: 13px;
+  line-height: 22px;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.dash-applied-filters__chip.ant-tag:hover {
+  border-color: color-mix(in srgb, var(--ant-color-primary) 48%, transparent);
+  background: color-mix(in srgb, var(--ant-color-primary-bg, #e6f4ff) 70%, var(--ant-color-primary) 12%);
+  color: var(--ant-color-primary-hover, var(--ant-color-primary));
+}
+
+.dash-applied-filters__chip.ant-tag .ant-tag-close-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 2px;
+  border-radius: 4px;
+  color: var(--ant-color-primary);
+  font-size: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.dash-applied-filters__chip.ant-tag .ant-tag-close-icon:hover {
+  background: color-mix(in srgb, var(--ant-color-primary) 16%, transparent);
+  color: var(--ant-color-primary-active, var(--ant-color-primary-hover, var(--ant-color-primary)));
+}
+
+.dash-applied-filters__clear.ant-btn-link {
+  flex: none;
+  height: 28px;
+  margin-inline-start: auto;
+  padding-inline: 4px;
+  line-height: 28px;
+}
+
+/* 快捷筛选：勾选 Tag 条，卡面跟字段筛选同款，收起约两行 */
+.dash-quick-filter {
+  position: relative;
+  flex-shrink: 0;
+  border: 1px solid var(--console-card-border);
+  border-radius: 12px;
+  background: var(--ant-color-bg-container, #fff);
+  box-shadow: var(--console-elevation-1);
+  overflow: hidden;
+}
+
+.dash-quick-filter__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 8px 18px 0;
+}
+
+.dash-quick-filter__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--ant-color-text);
+}
+
+.dash-quick-filter__count {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 28px;
+  color: var(--ant-color-primary);
+}
+
+.dash-quick-filter__count[hidden] {
+  display: none;
+}
+
+.dash-quick-filter__clear.ant-btn-link,
+.dash-quick-filter__toggle.ant-btn-link {
+  height: 28px;
+  padding-inline: 4px;
+  line-height: 28px;
+}
+
+/* 无勾选时仍占位，避免点选后标题行被「清空」撑高 */
+.dash-quick-filter__clear.ant-btn-link:disabled {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dash-quick-filter__toggle .anticon {
+  margin-inline-start: 4px;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dash-quick-filter__toggle .anticon.is-flipped {
+  transform: rotate(180deg);
+}
+
+.dash-quick-filter__body {
+  box-sizing: border-box;
+  padding: 10px 18px 4px;
+  overflow: hidden;
+}
+
+.dash-quick-filter__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 14px 8px;
+}
+
+.dash-quick-filter__body.is-sliding {
+  transition: height 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dash-quick-filter__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 表单项：左 label、右标签可换行；窄屏 label 到上方 */
+.dash-quick-filter__item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 8px;
+  align-items: start;
+}
+
+.dash-quick-filter__label {
+  padding-top: 5px;
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.dash-quick-filter__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+@media (max-width: 575.98px) {
+  .dash-quick-filter__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dash-quick-filter__label {
+    padding-top: 0;
+  }
+}
+
+.dash-quick-filter__tag.ant-tag {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+  background: var(--ant-color-fill-quaternary, rgba(0, 0, 0, 0.02));
+  color: var(--ant-color-text);
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.dash-quick-filter__tag.ant-tag-checkable-checked {
+  color: var(--ant-color-primary);
+  background: var(--ant-color-primary-bg, #e6f4ff);
+  border-color: color-mix(in srgb, var(--ant-color-primary) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-quick-filter__body.is-sliding,
+  .dash-quick-filter__toggle .anticon {
+    transition: none !important;
+  }
+}
+
 .dash-filter-body.is-query {
   position: relative;
   display: grid;
@@ -4978,13 +5210,23 @@ html[data-console-theme="dark"] .task-bar {
 }
 
 /* 满高表奇偶隔色：第 2、4、6… 行 colorFillAlter；悬停整行（含固定列）colorPrimaryBg，无过渡。
-   用 of .ant-table-row 避开 measure 行；固定列叠不透明容器底，避免横滚透字。 */
+   用 of .ant-table-row 避开 measure 行。
+   固定列必须先铺不透明容器底，再叠隔色/悬停（fill-alter、primary-bg 常半透明，单层会透出横滚文字）。 */
+.console-pro-table .ant-table-tbody > tr.ant-table-row > .ant-table-cell-fix {
+  background: var(--ant-color-bg-container, #fff);
+}
+
 .console-pro-table .ant-table-tbody > tr.ant-table-row:nth-child(even of .ant-table-row) > .ant-table-cell {
   background: var(--ant-color-fill-alter, rgba(0, 0, 0, 0.02));
 }
 
 .console-pro-table .ant-table-tbody > tr.ant-table-row:nth-child(even of .ant-table-row) > .ant-table-cell-fix {
-  background: color-mix(in srgb, var(--ant-color-fill-alter, rgba(0, 0, 0, 0.02)) 100%, var(--ant-color-bg-container, #fff));
+  background:
+    linear-gradient(
+      var(--ant-color-fill-alter, rgba(0, 0, 0, 0.02)),
+      var(--ant-color-fill-alter, rgba(0, 0, 0, 0.02))
+    ),
+    var(--ant-color-bg-container, #fff);
 }
 
 .console-pro-table .ant-table-tbody > tr.ant-table-row:hover > .ant-table-cell {
@@ -4993,7 +5235,9 @@ html[data-console-theme="dark"] .task-bar {
 }
 
 .console-pro-table .ant-table-tbody > tr.ant-table-row:hover > .ant-table-cell-fix {
-  background: color-mix(in srgb, var(--ant-color-primary-bg, #e6f4ff) 100%, var(--ant-color-bg-container, #fff)) !important;
+  background:
+    linear-gradient(var(--ant-color-primary-bg, #e6f4ff), var(--ant-color-primary-bg, #e6f4ff)),
+    var(--ant-color-bg-container, #fff) !important;
 }
 
 /* ---------- 手机壳（<768px，antd-mobile）---------- */

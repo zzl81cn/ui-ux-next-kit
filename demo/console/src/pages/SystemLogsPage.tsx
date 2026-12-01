@@ -237,7 +237,7 @@ export function SystemLogsPage() {
             </Button>,
           ]}
           scroll={{ x: tableWidth, y: scrollY }}
-          pagination={{ defaultPageSize: 20, showSizeChanger: true, showTotal }}
+          pagination={{ defaultPageSize: 20, showSizeChanger: true, showQuickJumper: true, showTotal }}
           locale={{ emptyText: "这段时间没有审计记录。放宽时间或换类型再查。" }}
         />
       </div>

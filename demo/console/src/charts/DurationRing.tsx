@@ -32,7 +32,13 @@ function LegendName({ name }: { name: string }) {
   );
 }
 
-export function DurationRing({ enter }: { enter: boolean }) {
+type DurationRingProps = {
+  enter: boolean;
+  /** card：数据统计卡内 168px；page：图表页铺满可用高度 */
+  layout?: "card" | "page";
+};
+
+export function DurationRing({ enter, layout = "card" }: DurationRingProps) {
   const { dark } = useThemeMode();
   const hostRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<echarts.ECharts | null>(null);
@@ -41,6 +47,7 @@ export function DurationRing({ enter }: { enter: boolean }) {
   const enterOnce = useRef(enter && !reduce);
   // 评审用：重播入场。产品里只播一次
   const [replay, setReplay] = useState(0);
+  const page = layout === "page";
   function playAgain() {
     enterOnce.current = !reduce;
     setReplay((n) => n + 1);
@@ -57,6 +64,8 @@ export function DurationRing({ enter }: { enter: boolean }) {
     chartRef.current = chart;
     const ink = dark ? "#e6e8eb" : "#111827";
     const [num, unit] = fmtDuration(total).split(" ");
+    const titleNum = page ? 28 : 14;
+    const titleSub = page ? 14 : 12;
     chart.setOption({
       color: COLORS,
       tooltip: {
@@ -64,7 +73,7 @@ export function DurationRing({ enter }: { enter: boolean }) {
         appendTo: "body",
         borderWidth: 0,
         backgroundColor: dark ? "#1f1f1f" : "#fff",
-        textStyle: { color: ink, fontSize: 12 },
+        textStyle: { color: ink, fontSize: page ? 13 : 12 },
         formatter: (raw: unknown) => {
           const item = (Array.isArray(raw) ? raw[0] : raw) as { name?: string; value?: unknown; percent?: number } | undefined;
           const value = typeof item?.value === "number" ? item.value : 0;
@@ -78,8 +87,8 @@ export function DurationRing({ enter }: { enter: boolean }) {
         top: "center",
         textStyle: {
           rich: {
-            n: { fontSize: 14, fontWeight: 600, color: ink, lineHeight: 18, align: "center" },
-            s: { fontSize: 12, fontWeight: 600, color: ink, lineHeight: 16, align: "center" },
+            n: { fontSize: titleNum, fontWeight: 600, color: ink, lineHeight: titleNum + 8, align: "center" },
+            s: { fontSize: titleSub, fontWeight: 600, color: ink, lineHeight: titleSub + 6, align: "center" },
           },
         },
       },
@@ -87,19 +96,19 @@ export function DurationRing({ enter }: { enter: boolean }) {
       series: [
         {
           type: "pie",
-          radius: ["66%", "86%"],
+          radius: page ? ["58%", "78%"] : ["66%", "86%"],
           center: ["50%", "50%"],
           startAngle: 90,
           clockwise: false,
           padAngle: 5,
           minAngle: 3,
           cursor: "pointer",
-          itemStyle: { borderRadius: 6 },
+          itemStyle: { borderRadius: page ? 8 : 6 },
           label: { show: false },
           labelLine: { show: false },
           emphasis: {
             scale: true,
-            scaleSize: 8,
+            scaleSize: page ? 10 : 8,
             itemStyle: { shadowBlur: 12, shadowOffsetY: 2, shadowColor: "rgba(0, 0, 0, 0.16)" },
           },
           animation: !reduce,
@@ -113,11 +122,13 @@ export function DurationRing({ enter }: { enter: boolean }) {
         },
       ],
     });
-    // observe() 会立刻回调一次，此时 resize 会打断入场；只在宽度真的变了才 resize
-    let lastWidth = el.clientWidth;
+    // observe() 会立刻回调一次，此时 resize 会打断入场；只在尺寸真的变了才 resize
+    let lastW = el.clientWidth;
+    let lastH = el.clientHeight;
     const observer = new ResizeObserver(() => {
-      if (el.clientWidth === lastWidth) return;
-      lastWidth = el.clientWidth;
+      if (el.clientWidth === lastW && el.clientHeight === lastH) return;
+      lastW = el.clientWidth;
+      lastH = el.clientHeight;
       chart.resize();
     });
     observer.observe(el);
@@ -127,10 +138,10 @@ export function DurationRing({ enter }: { enter: boolean }) {
       chart.dispose();
       chartRef.current = null;
     };
-  }, [dark, total, replay]);
+  }, [dark, total, replay, page]);
 
   return (
-    <div className="stats-share">
+    <div className={["stats-share", page ? "stats-share--page" : ""].filter(Boolean).join(" ")}>
       <div ref={hostRef} className="stats-ring" />
       <ul>
         {SLICES.map((item, index) => (

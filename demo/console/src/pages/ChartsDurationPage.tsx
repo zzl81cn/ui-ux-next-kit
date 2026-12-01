@@ -31,7 +31,7 @@ export function ChartsDurationPage() {
           </div>
         </div>
         <div className="charts-page__panel charts-page__panel--ring">
-          <DurationRing key={enterKey} enter={!reduceMotion} />
+          <DurationRing key={enterKey} enter={!reduceMotion} layout="page" />
         </div>
       </section>
     </div>

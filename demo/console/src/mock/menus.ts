@@ -26,6 +26,7 @@ export const MENU_PAGES = [
   { path: "/data/schemes", label: "方案管理" },
   { path: "/charts/keyboard", label: "键盘图" },
   { path: "/charts/line", label: "折线图" },
+  { path: "/charts/forecast", label: "预测趋势" },
   { path: "/charts/mix", label: "混合图" },
   { path: "/charts/duration", label: "各任务用时占比" },
   { path: "/charts/timeline", label: "执行时间轴" },
@@ -85,6 +86,7 @@ function seed(): MenuNode[] {
       children: [
         node({ id: "charts-keyboard", key: "charts.keyboard", name: "键盘图", type: "menu", path: "/charts/keyboard", icon: "bar-chart", sort: 10 }),
         node({ id: "charts-line", key: "charts.line", name: "折线图", type: "menu", path: "/charts/line", icon: "line-chart", sort: 20 }),
+        node({ id: "charts-forecast", key: "charts.forecast", name: "预测趋势", type: "menu", path: "/charts/forecast", icon: "fund", sort: 25 }),
         node({ id: "charts-mix", key: "charts.mix", name: "混合图", type: "menu", path: "/charts/mix", icon: "fund", sort: 30 }),
         node({ id: "charts-duration", key: "charts.duration", name: "各任务用时占比", type: "menu", path: "/charts/duration", icon: "pie-chart", sort: 40 }),
         node({ id: "charts-timeline", key: "charts.timeline", name: "执行时间轴", type: "menu", path: "/charts/timeline", icon: "field-time", sort: 50 }),

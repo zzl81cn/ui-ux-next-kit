@@ -5,6 +5,7 @@ import zhCN from "antd-mobile/es/locales/zh-CN";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { PRODUCT_LOGO } from "../brand";
+import { BrandHomeLink } from "../components/BrandHomeLink";
 import { NotificationBell } from "../components/NotificationBell";
 import { clearSession } from "../lib/session";
 import { brandTitle, headerLogoSrc, useSiteBrand } from "../lib/siteBrand";
@@ -157,7 +158,9 @@ export function MobileShell() {
               <LeftOutlined />
             </button>
           ) : (
-            <MobileLogo src={logoSrc} fallback={brand.logo_url} alt={brandTitle(brand)} />
+            <BrandHomeLink brand={brand} className="mobile-shell__brand-link">
+              <MobileLogo src={logoSrc} fallback={brand.logo_url} alt={brandTitle(brand)} />
+            </BrandHomeLink>
           )}
         </div>
         <h1 className="mobile-shell__title">{title}</h1>

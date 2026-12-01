@@ -143,8 +143,13 @@ function BrandTab() {
     <Form
       className="console-settings-form"
       layout="vertical"
-      initialValues={{ site_name: brand.site_name, site_tag: brand.site_tag, logo_alt: brand.logo_alt || PRODUCT_NAME }}
-      onFinish={async (values: { site_name: string; site_tag: string; logo_alt: string }) => {
+      initialValues={{
+        site_name: brand.site_name,
+        site_tag: brand.site_tag,
+        logo_alt: brand.logo_alt || PRODUCT_NAME,
+        home_url: brand.home_url,
+      }}
+      onFinish={async (values: { site_name: string; site_tag: string; logo_alt: string; home_url: string }) => {
         if (!values.logo_alt?.trim()) {
           message.error("请填写 Logo 替代文字");
           return;
@@ -156,6 +161,7 @@ function BrandTab() {
             site_name: values.site_name.trim(),
             site_tag: values.site_tag.trim(),
             logo_alt: values.logo_alt.trim(),
+            home_url: values.home_url.trim(),
           });
           message.success("已保存");
         } catch {
@@ -190,6 +196,13 @@ function BrandTab() {
         </Form.Item>
         <Form.Item name="logo_alt" label="Logo 替代文字" rules={[{ required: true, message: "请填写 Logo 替代文字" }]} extra="图片加载失败时的说明，同时用作浏览器标签标题。">
           <Input maxLength={40} />
+        </Form.Item>
+        <Form.Item
+          name="home_url"
+          label="品牌链接"
+          extra="顶栏 Logo 与站点名称点击跳转。留空回到首页（/）。可填站内路径（如 /stats）或 http(s) 外链。"
+        >
+          <Input maxLength={200} placeholder="/" />
         </Form.Item>
       </div>
       <div className="console-settings-action-bar">

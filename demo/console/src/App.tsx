@@ -4,6 +4,7 @@ import { RequireSession } from "./layouts/RequireSession";
 import { AccountSettingsPage } from "./pages/AccountSettingsPage";
 import { CategoriesPage } from "./pages/CategoriesPage";
 import { ChartsDurationPage } from "./pages/ChartsDurationPage";
+import { ChartsForecastPage } from "./pages/ChartsForecastPage";
 import { ProductsPage } from "./pages/ProductsPage";
 import { SchemeDetailPage } from "./pages/SchemeDetailPage";
 import { SchemesPage } from "./pages/SchemesPage";
@@ -44,6 +45,7 @@ export function App() {
               <Route path="/charts" element={<Navigate to="/charts/keyboard" replace />} />
               <Route path="/charts/keyboard" element={<ChartsKeyboardPage />} />
               <Route path="/charts/line" element={<ChartsLinePage />} />
+              <Route path="/charts/forecast" element={<ChartsForecastPage />} />
               <Route path="/charts/mix" element={<ChartsMixPage />} />
               <Route path="/charts/duration" element={<ChartsDurationPage />} />
               <Route path="/charts/timeline" element={<ChartsTimelinePage />} />

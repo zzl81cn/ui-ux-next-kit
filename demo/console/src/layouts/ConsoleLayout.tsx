@@ -13,6 +13,7 @@ import { Avatar, Breadcrumb, Drawer, Dropdown, Radio, Tag, Tooltip } from "antd"
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { PRODUCT_LOGO } from "../brand";
+import { BrandHomeLink } from "../components/BrandHomeLink";
 import { NotificationBell } from "../components/NotificationBell";
 import { getShellLayoutSnapshot, subscribeShellLayout } from "../lib/consolePrefs";
 import { clearSession } from "../lib/session";
@@ -32,6 +33,7 @@ const LOCKED = new Set([
   "/data/schemes",
   "/charts/keyboard",
   "/charts/line",
+  "/charts/forecast",
   "/charts/mix",
   "/charts/duration",
   "/charts/timeline",
@@ -123,11 +125,14 @@ function DesktopShell() {
         title={collapsed ? false : title}
         logo={<HeaderLogo src={logoSrc} fallback={logoFallback} mobile={false} compact={collapsed} alt={title} />}
         headerTitleRender={(logo, heading) => (
-          <div className={["console-brand-lockup", collapsed ? "is-collapsed" : ""].filter(Boolean).join(" ")}>
+          <BrandHomeLink
+            brand={brand}
+            className={["console-brand-lockup", collapsed ? "is-collapsed" : ""].filter(Boolean).join(" ")}
+          >
             {logo}
             {collapsed ? null : heading}
             {!collapsed && brand.site_tag ? <span className="console-brand-tag">{brand.site_tag}</span> : null}
-          </div>
+          </BrandHomeLink>
         )}
         headerContentRender={
           breadcrumbInHeader

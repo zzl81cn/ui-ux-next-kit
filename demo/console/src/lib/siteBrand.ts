@@ -13,7 +13,12 @@ export type Brand = {
   site_name: string;
   site_tag: string;
   logo_alt: string;
+  /** 顶栏 Logo / 站名点击跳转。空字符串表示默认首页 `/`。可填站内路径或 http(s) 外链。 */
+  home_url: string;
 };
+
+/** 品牌链接留空时的默认首页（与路由 `/` → 统计首页一致）。 */
+export const DEFAULT_BRAND_HOME = "/";
 
 function svgDataUrl(svg: string) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
@@ -33,6 +38,7 @@ const SEED_BRAND: Brand = {
   site_name: "",
   site_tag: "",
   logo_alt: PRODUCT_NAME,
+  home_url: "",
 };
 
 /** 「恢复默认」写回套件四槽，而不是清空。 */
@@ -62,9 +68,19 @@ export function subscribeBrand(listener: () => void) {
   };
 }
 
-export function saveBrandText(next: Pick<Brand, "site_name" | "site_tag" | "logo_alt">) {
+export function saveBrandText(next: Pick<Brand, "site_name" | "site_tag" | "logo_alt" | "home_url">) {
   brand = { ...brand, ...next };
   emit();
+}
+
+/** 顶栏品牌区实际跳转地址；空配置回首页。 */
+export function brandHomeHref(value: Brand = brand) {
+  const raw = value.home_url?.trim();
+  return raw || DEFAULT_BRAND_HOME;
+}
+
+export function isExternalBrandHome(href: string) {
+  return /^https?:\/\//i.test(href) || href.startsWith("//");
 }
 
 export function saveBrandSlot(slot: BrandSlot, url: string | null) {

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">A · One Latch — abstract from M3</title>
+  <!-- Same tile as M3; S 多折收成单次咬合。缝更偏竖带，台阶短，避免读成「+」 -->
+  <defs>
+    <clipPath id="outer"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0F766E"/>
+  <g clip-path="url(#outer)">
+    <rect x="12" y="12" width="232" height="232" rx="36" fill="#FFFFFF"/>
+    <!-- Vertical ribbon ~56; one step of depth 36; left mass larger -->
+    <path fill="#0F766E" d="M112 12 H168 V92 H196 V164 H168 V244 H112 V164 H84 V92 H112 Z"/>
+  </g>
+</svg>

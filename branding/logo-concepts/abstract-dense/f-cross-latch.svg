@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">F · Basket Latch — dense abstract</title>
+  <!-- 双竖 + 双横篮织：四带交错上压/下穿，层次最密；仍落在 M3 圆角板里 -->
+  <defs>
+    <clipPath id="outer"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0F766E"/>
+  <g clip-path="url(#outer)">
+    <rect x="12" y="12" width="232" height="232" rx="36" fill="#FFFFFF"/>
+
+    <!-- Left vertical deep — full, under horizontals except where we punch for weave -->
+    <path fill="#0F766E" d="M56 12 H96 V92 H56 Z"/>
+    <path fill="#0F766E" d="M56 116 H96 V140 H56 Z"/>
+    <path fill="#0F766E" d="M56 164 H96 V244 H56 Z"/>
+
+    <!-- Right vertical deep -->
+    <path fill="#0F766E" d="M160 12 H200 V92 H160 Z"/>
+    <path fill="#0F766E" d="M160 116 H200 V140 H160 Z"/>
+    <path fill="#0F766E" d="M160 164 H200 V244 H160 Z"/>
+
+    <!-- Top horizontal bright — continuous over verticals -->
+    <path fill="#14B8A6" d="M12 72 H244 V108 H12 Z"/>
+    <!-- Bottom horizontal bright — continuous over verticals -->
+    <path fill="#14B8A6" d="M12 148 H244 V184 H12 Z"/>
+
+    <!-- Micro latch teeth on horizontals (kit DNA) — notches facing inward -->
+    <path fill="#FFFFFF" d="M112 72 H144 V84 H112 Z"/>
+    <path fill="#FFFFFF" d="M112 172 H144 V184 H112 Z"/>
+    <path fill="#0F766E" d="M120 84 H136 V96 H120 Z"/>
+    <path fill="#0F766E" d="M120 160 H136 V172 H120 Z"/>
+  </g>
+</svg>

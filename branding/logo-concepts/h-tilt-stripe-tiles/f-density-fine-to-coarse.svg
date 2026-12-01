@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-tilt · 上密下疏栅</title>
+  <!-- 周期由密到疏（占空仍约 50%）；像扫描线散焦 -->
+  <defs>
+    <clipPath id="f_density_fine_to_coarse"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#f_density_fine_to_coarse)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="2.50" fill="#242424"/>
+    <rect y="5.00" width="256" height="2.72" fill="#242424"/>
+    <rect y="10.45" width="256" height="2.97" fill="#242424"/>
+    <rect y="16.39" width="256" height="3.24" fill="#242424"/>
+    <rect y="22.86" width="256" height="3.53" fill="#242424"/>
+    <rect y="29.91" width="256" height="3.84" fill="#242424"/>
+    <rect y="37.60" width="256" height="4.19" fill="#242424"/>
+    <rect y="45.98" width="256" height="4.57" fill="#242424"/>
+    <rect y="55.11" width="256" height="4.98" fill="#242424"/>
+    <rect y="65.06" width="256" height="5.42" fill="#242424"/>
+    <rect y="75.91" width="256" height="5.91" fill="#242424"/>
+    <rect y="87.73" width="256" height="6.44" fill="#242424"/>
+    <rect y="100.61" width="256" height="7.02" fill="#242424"/>
+    <rect y="114.65" width="256" height="7.65" fill="#242424"/>
+    <rect y="129.95" width="256" height="8.34" fill="#242424"/>
+    <rect y="146.62" width="256" height="9.09" fill="#242424"/>
+    <rect y="164.80" width="256" height="9.90" fill="#242424"/>
+    <rect y="184.60" width="256" height="10.79" fill="#242424"/>
+    <rect y="206.19" width="256" height="11.76" fill="#242424"/>
+    <rect y="229.71" width="256" height="12.82" fill="#242424"/>
+    <rect y="255.35" width="256" height="0.65" fill="#242424"/>
+  </g>
+  <g clip-path="url(#f_density_fine_to_coarse)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

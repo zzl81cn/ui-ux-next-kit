@@ -1,0 +1,549 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">H-v3a3 · facet-a-slabs.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；透视实心条带四边形作底色 -->
+  <g id="c0-facet-base">
+    <polygon points="168.97,83.06 265.82,80.99 256.11,43.52 209.77,49.82" fill="#0D0D0D"/>
+    <polygon points="110.50,124.03 267.83,120.76 257.69,86.19 170.30,88.40" fill="#0D0D0D"/>
+    <polygon points="67.35,153.01 258.93,157.97 257.89,116.06 127.02,123.31" fill="#0D0D0D"/>
+    <polygon points="11.10,189.40 262.23,194.00 267.78,151.28 73.93,153.11" fill="#0D0D0D"/>
+    <polygon points="-25.68,228.53 268.66,223.24 262.03,187.64 20.70,192.26" fill="#0D0D0D"/>
+    <polygon points="-77.77,264.93 265.95,265.54 264.97,228.71 -34.66,227.06" fill="#0D0D0D"/>
+    <polygon points="-25.68,228.53 268.66,223.24 262.03,187.64 20.70,192.26" fill="#141414"/>
+    <polygon points="67.35,153.01 258.93,157.97 257.89,116.06 127.02,123.31" fill="#141414"/>
+    <polygon points="168.97,83.06 265.82,80.99 256.11,43.52 209.77,49.82" fill="#141414"/>
+  </g>
+    <g id="c0-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">H-v3a3 · facet-a-slabs.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；透视实心条带四边形作底色 -->
+  <g id="s064-facet-base">
+    <polygon points="168.97,83.06 265.82,80.99 256.11,43.52 209.77,49.82" fill="#0D0D0D"/>
+    <polygon points="110.50,124.03 267.83,120.76 257.69,86.19 170.30,88.40" fill="#0D0D0D"/>
+    <polygon points="67.35,153.01 258.93,157.97 257.89,116.06 127.02,123.31" fill="#0D0D0D"/>
+    <polygon points="11.10,189.40 262.23,194.00 267.78,151.28 73.93,153.11" fill="#0D0D0D"/>
+    <polygon points="-25.68,228.53 268.66,223.24 262.03,187.64 20.70,192.26" fill="#0D0D0D"/>
+    <polygon points="-77.77,264.93 265.95,265.54 264.97,228.71 -34.66,227.06" fill="#0D0D0D"/>
+    <polygon points="-25.68,228.53 268.66,223.24 262.03,187.64 20.70,192.26" fill="#141414"/>
+    <polygon points="67.35,153.01 258.93,157.97 257.89,116.06 127.02,123.31" fill="#141414"/>
+    <polygon points="168.97,83.06 265.82,80.99 256.11,43.52 209.77,49.82" fill="#141414"/>
+  </g>
+    <g id="s064-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">H-v3a3 · facet-a-slabs.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；透视实心条带四边形作底色 -->
+  <g id="s032-facet-base">
+    <polygon points="168.97,83.06 265.82,80.99 256.11,43.52 209.77,49.82" fill="#0D0D0D"/>
+    <polygon points="110.50,124.03 267.83,120.76 257.69,86.19 170.30,88.40" fill="#0D0D0D"/>
+    <polygon points="67.35,153.01 258.93,157.97 257.89,116.06 127.02,123.31" fill="#0D0D0D"/>
+    <polygon points="11.10,189.40 262.23,194.00 267.78,151.28 73.93,153.11" fill="#0D0D0D"/>
+    <polygon points="-25.68,228.53 268.66,223.24 262.03,187.64 20.70,192.26" fill="#0D0D0D"/>
+    <polygon points="-77.77,264.93 265.95,265.54 264.97,228.71 -34.66,227.06" fill="#0D0D0D"/>
+    <polygon points="-25.68,228.53 268.66,223.24 262.03,187.64 20.70,192.26" fill="#141414"/>
+    <polygon points="67.35,153.01 258.93,157.97 257.89,116.06 127.02,123.31" fill="#141414"/>
+    <polygon points="168.97,83.06 265.82,80.99 256.11,43.52 209.77,49.82" fill="#141414"/>
+  </g>
+    <g id="s032-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">H-v3a3 · facet-a-slabs.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；透视实心条带四边形作底色 -->
+  <g id="s016-facet-base">
+    <polygon points="168.97,83.06 265.82,80.99 256.11,43.52 209.77,49.82" fill="#0D0D0D"/>
+    <polygon points="110.50,124.03 267.83,120.76 257.69,86.19 170.30,88.40" fill="#0D0D0D"/>
+    <polygon points="67.35,153.01 258.93,157.97 257.89,116.06 127.02,123.31" fill="#0D0D0D"/>
+    <polygon points="11.10,189.40 262.23,194.00 267.78,151.28 73.93,153.11" fill="#0D0D0D"/>
+    <polygon points="-25.68,228.53 268.66,223.24 262.03,187.64 20.70,192.26" fill="#0D0D0D"/>
+    <polygon points="-77.77,264.93 265.95,265.54 264.97,228.71 -34.66,227.06" fill="#0D0D0D"/>
+    <polygon points="-25.68,228.53 268.66,223.24 262.03,187.64 20.70,192.26" fill="#141414"/>
+    <polygon points="67.35,153.01 258.93,157.97 257.89,116.06 127.02,123.31" fill="#141414"/>
+    <polygon points="168.97,83.06 265.82,80.99 256.11,43.52 209.77,49.82" fill="#141414"/>
+  </g>
+    <g id="s016-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · A Solid slabs</text><text x="90.0" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">透视条带实心底</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">H-v3a3 · facet-b-shards.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；碎裂倾斜实心四边形作底色 -->
+  <g id="c1-facet-base">
+    <polygon points="0.95,256.09 260.19,242.12 224.92,148.77 1.27,164.69" fill="#0D0D0D"/>
+    <polygon points="36.58,190.21 238.94,154.26 214.06,90.04 71.85,107.35" fill="#121212"/>
+    <polygon points="79.78,116.22 233.11,89.17 252.63,23.03 113.91,50.09" fill="#0A0A0A"/>
+    <polygon points="-3.37,153.00 112.54,118.67 85.99,19.94 -9.20,48.59" fill="#161616"/>
+    <polygon points="146.56,241.61 269.79,203.04 267.41,112.11 169.82,149.06" fill="#0D0D0D"/>
+    <polygon points="51.02,85.38 159.32,59.40 166.34,-5.27 77.82,22.85" fill="#101010"/>
+    <polygon points="164.55,82.71 244.40,64.74 255.51,3.32 190.34,36.20" fill="#0B0B0B"/>
+  </g>
+    <g id="c1-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">H-v3a3 · facet-b-shards.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；碎裂倾斜实心四边形作底色 -->
+  <g id="s164-facet-base">
+    <polygon points="0.95,256.09 260.19,242.12 224.92,148.77 1.27,164.69" fill="#0D0D0D"/>
+    <polygon points="36.58,190.21 238.94,154.26 214.06,90.04 71.85,107.35" fill="#121212"/>
+    <polygon points="79.78,116.22 233.11,89.17 252.63,23.03 113.91,50.09" fill="#0A0A0A"/>
+    <polygon points="-3.37,153.00 112.54,118.67 85.99,19.94 -9.20,48.59" fill="#161616"/>
+    <polygon points="146.56,241.61 269.79,203.04 267.41,112.11 169.82,149.06" fill="#0D0D0D"/>
+    <polygon points="51.02,85.38 159.32,59.40 166.34,-5.27 77.82,22.85" fill="#101010"/>
+    <polygon points="164.55,82.71 244.40,64.74 255.51,3.32 190.34,36.20" fill="#0B0B0B"/>
+  </g>
+    <g id="s164-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">H-v3a3 · facet-b-shards.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；碎裂倾斜实心四边形作底色 -->
+  <g id="s132-facet-base">
+    <polygon points="0.95,256.09 260.19,242.12 224.92,148.77 1.27,164.69" fill="#0D0D0D"/>
+    <polygon points="36.58,190.21 238.94,154.26 214.06,90.04 71.85,107.35" fill="#121212"/>
+    <polygon points="79.78,116.22 233.11,89.17 252.63,23.03 113.91,50.09" fill="#0A0A0A"/>
+    <polygon points="-3.37,153.00 112.54,118.67 85.99,19.94 -9.20,48.59" fill="#161616"/>
+    <polygon points="146.56,241.61 269.79,203.04 267.41,112.11 169.82,149.06" fill="#0D0D0D"/>
+    <polygon points="51.02,85.38 159.32,59.40 166.34,-5.27 77.82,22.85" fill="#101010"/>
+    <polygon points="164.55,82.71 244.40,64.74 255.51,3.32 190.34,36.20" fill="#0B0B0B"/>
+  </g>
+    <g id="s132-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">H-v3a3 · facet-b-shards.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；碎裂倾斜实心四边形作底色 -->
+  <g id="s116-facet-base">
+    <polygon points="0.95,256.09 260.19,242.12 224.92,148.77 1.27,164.69" fill="#0D0D0D"/>
+    <polygon points="36.58,190.21 238.94,154.26 214.06,90.04 71.85,107.35" fill="#121212"/>
+    <polygon points="79.78,116.22 233.11,89.17 252.63,23.03 113.91,50.09" fill="#0A0A0A"/>
+    <polygon points="-3.37,153.00 112.54,118.67 85.99,19.94 -9.20,48.59" fill="#161616"/>
+    <polygon points="146.56,241.61 269.79,203.04 267.41,112.11 169.82,149.06" fill="#0D0D0D"/>
+    <polygon points="51.02,85.38 159.32,59.40 166.34,-5.27 77.82,22.85" fill="#101010"/>
+    <polygon points="164.55,82.71 244.40,64.74 255.51,3.32 190.34,36.20" fill="#0B0B0B"/>
+  </g>
+    <g id="s116-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · B Solid shards</text><text x="592.6666666666667" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="592.6666666666667" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">碎裂倾斜实心底 · 已启用</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title">H-v3a3 · facet-c-cells.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；透视网格实心切面作底色 -->
+  <g id="c2-facet-base">
+    <polygon points="136.83,19.67 164.63,18.42 142.90,66.22 101.68,68.54" fill="#0D0D0D"/>
+    <polygon points="167.03,17.63 185.50,7.61 167.54,59.59 142.81,66.29" fill="#151515"/>
+    <polygon points="186.28,5.68 211.55,4.76 199.59,60.79 164.47,59.90" fill="#0D0D0D"/>
+    <polygon points="213.90,3.91 244.64,-0.86 242.22,56.78 198.94,65.42" fill="#151515"/>
+    <polygon points="245.14,-1.69 270.39,-2.28 274.10,55.87 242.36,61.23" fill="#0D0D0D"/>
+    <polygon points="100.89,64.72 143.63,67.74 112.18,118.22 81.65,118.52" fill="#151515"/>
+    <polygon points="140.84,64.93 169.52,60.47 153.15,116.61 114.18,116.93" fill="#0D0D0D"/>
+    <polygon points="167.58,58.17 200.39,61.16 193.51,109.44 151.83,114.90" fill="#151515"/>
+    <polygon points="199.44,63.98 243.76,56.25 234.29,106.56 195.17,110.66" fill="#0D0D0D"/>
+    <polygon points="242.15,57.96 276.25,53.87 273.99,101.05 234.59,106.73" fill="#151515"/>
+    <polygon points="79.45,119.07 109.28,116.15 95.39,167.48 50.25,173.12" fill="#0D0D0D"/>
+    <polygon points="109.34,118.59 152.38,117.33 136.23,169.48 96.50,165.58" fill="#151515"/>
+    <polygon points="151.63,114.00 197.50,108.23 178.37,164.36 136.36,168.93" fill="#0D0D0D"/>
+    <polygon points="193.57,111.65 233.65,111.03 228.56,161.37 178.14,165.57" fill="#151515"/>
+    <polygon points="233.37,110.46 274.19,101.07 269.61,161.23 230.32,159.05" fill="#0D0D0D"/>
+    <polygon points="46.79,172.95 95.02,165.35 64.38,213.10 11.48,214.84" fill="#151515"/>
+    <polygon points="97.52,170.03 140.29,168.98 113.64,216.96 69.06,217.21" fill="#0D0D0D"/>
+    <polygon points="136.03,168.70 176.15,163.98 171.04,212.86 112.70,217.94" fill="#151515"/>
+    <polygon points="178.20,162.15 225.62,157.40 219.29,216.33 166.55,215.14" fill="#0D0D0D"/>
+    <polygon points="230.56,158.34 274.75,162.60 271.46,214.48 220.06,216.12" fill="#151515"/>
+    <polygon points="10.34,215.36 66.32,215.77 41.97,272.77 -15.35,268.82" fill="#0D0D0D"/>
+    <polygon points="65.14,213.53 114.62,215.07 97.23,264.40 43.95,274.34" fill="#151515"/>
+    <polygon points="112.38,217.70 168.96,212.61 166.03,268.51 97.09,262.28" fill="#0D0D0D"/>
+    <polygon points="170.10,210.96 217.62,213.71 223.02,263.14 163.19,272.03" fill="#151515"/>
+    <polygon points="218.76,213.89 268.62,215.61 278.52,270.72 218.79,261.90" fill="#0D0D0D"/>
+  </g>
+    <g id="c2-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title">H-v3a3 · facet-c-cells.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；透视网格实心切面作底色 -->
+  <g id="s264-facet-base">
+    <polygon points="136.83,19.67 164.63,18.42 142.90,66.22 101.68,68.54" fill="#0D0D0D"/>
+    <polygon points="167.03,17.63 185.50,7.61 167.54,59.59 142.81,66.29" fill="#151515"/>
+    <polygon points="186.28,5.68 211.55,4.76 199.59,60.79 164.47,59.90" fill="#0D0D0D"/>
+    <polygon points="213.90,3.91 244.64,-0.86 242.22,56.78 198.94,65.42" fill="#151515"/>
+    <polygon points="245.14,-1.69 270.39,-2.28 274.10,55.87 242.36,61.23" fill="#0D0D0D"/>
+    <polygon points="100.89,64.72 143.63,67.74 112.18,118.22 81.65,118.52" fill="#151515"/>
+    <polygon points="140.84,64.93 169.52,60.47 153.15,116.61 114.18,116.93" fill="#0D0D0D"/>
+    <polygon points="167.58,58.17 200.39,61.16 193.51,109.44 151.83,114.90" fill="#151515"/>
+    <polygon points="199.44,63.98 243.76,56.25 234.29,106.56 195.17,110.66" fill="#0D0D0D"/>
+    <polygon points="242.15,57.96 276.25,53.87 273.99,101.05 234.59,106.73" fill="#151515"/>
+    <polygon points="79.45,119.07 109.28,116.15 95.39,167.48 50.25,173.12" fill="#0D0D0D"/>
+    <polygon points="109.34,118.59 152.38,117.33 136.23,169.48 96.50,165.58" fill="#151515"/>
+    <polygon points="151.63,114.00 197.50,108.23 178.37,164.36 136.36,168.93" fill="#0D0D0D"/>
+    <polygon points="193.57,111.65 233.65,111.03 228.56,161.37 178.14,165.57" fill="#151515"/>
+    <polygon points="233.37,110.46 274.19,101.07 269.61,161.23 230.32,159.05" fill="#0D0D0D"/>
+    <polygon points="46.79,172.95 95.02,165.35 64.38,213.10 11.48,214.84" fill="#151515"/>
+    <polygon points="97.52,170.03 140.29,168.98 113.64,216.96 69.06,217.21" fill="#0D0D0D"/>
+    <polygon points="136.03,168.70 176.15,163.98 171.04,212.86 112.70,217.94" fill="#151515"/>
+    <polygon points="178.20,162.15 225.62,157.40 219.29,216.33 166.55,215.14" fill="#0D0D0D"/>
+    <polygon points="230.56,158.34 274.75,162.60 271.46,214.48 220.06,216.12" fill="#151515"/>
+    <polygon points="10.34,215.36 66.32,215.77 41.97,272.77 -15.35,268.82" fill="#0D0D0D"/>
+    <polygon points="65.14,213.53 114.62,215.07 97.23,264.40 43.95,274.34" fill="#151515"/>
+    <polygon points="112.38,217.70 168.96,212.61 166.03,268.51 97.09,262.28" fill="#0D0D0D"/>
+    <polygon points="170.10,210.96 217.62,213.71 223.02,263.14 163.19,272.03" fill="#151515"/>
+    <polygon points="218.76,213.89 268.62,215.61 278.52,270.72 218.79,261.90" fill="#0D0D0D"/>
+  </g>
+    <g id="s264-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title">H-v3a3 · facet-c-cells.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；透视网格实心切面作底色 -->
+  <g id="s232-facet-base">
+    <polygon points="136.83,19.67 164.63,18.42 142.90,66.22 101.68,68.54" fill="#0D0D0D"/>
+    <polygon points="167.03,17.63 185.50,7.61 167.54,59.59 142.81,66.29" fill="#151515"/>
+    <polygon points="186.28,5.68 211.55,4.76 199.59,60.79 164.47,59.90" fill="#0D0D0D"/>
+    <polygon points="213.90,3.91 244.64,-0.86 242.22,56.78 198.94,65.42" fill="#151515"/>
+    <polygon points="245.14,-1.69 270.39,-2.28 274.10,55.87 242.36,61.23" fill="#0D0D0D"/>
+    <polygon points="100.89,64.72 143.63,67.74 112.18,118.22 81.65,118.52" fill="#151515"/>
+    <polygon points="140.84,64.93 169.52,60.47 153.15,116.61 114.18,116.93" fill="#0D0D0D"/>
+    <polygon points="167.58,58.17 200.39,61.16 193.51,109.44 151.83,114.90" fill="#151515"/>
+    <polygon points="199.44,63.98 243.76,56.25 234.29,106.56 195.17,110.66" fill="#0D0D0D"/>
+    <polygon points="242.15,57.96 276.25,53.87 273.99,101.05 234.59,106.73" fill="#151515"/>
+    <polygon points="79.45,119.07 109.28,116.15 95.39,167.48 50.25,173.12" fill="#0D0D0D"/>
+    <polygon points="109.34,118.59 152.38,117.33 136.23,169.48 96.50,165.58" fill="#151515"/>
+    <polygon points="151.63,114.00 197.50,108.23 178.37,164.36 136.36,168.93" fill="#0D0D0D"/>
+    <polygon points="193.57,111.65 233.65,111.03 228.56,161.37 178.14,165.57" fill="#151515"/>
+    <polygon points="233.37,110.46 274.19,101.07 269.61,161.23 230.32,159.05" fill="#0D0D0D"/>
+    <polygon points="46.79,172.95 95.02,165.35 64.38,213.10 11.48,214.84" fill="#151515"/>
+    <polygon points="97.52,170.03 140.29,168.98 113.64,216.96 69.06,217.21" fill="#0D0D0D"/>
+    <polygon points="136.03,168.70 176.15,163.98 171.04,212.86 112.70,217.94" fill="#151515"/>
+    <polygon points="178.20,162.15 225.62,157.40 219.29,216.33 166.55,215.14" fill="#0D0D0D"/>
+    <polygon points="230.56,158.34 274.75,162.60 271.46,214.48 220.06,216.12" fill="#151515"/>
+    <polygon points="10.34,215.36 66.32,215.77 41.97,272.77 -15.35,268.82" fill="#0D0D0D"/>
+    <polygon points="65.14,213.53 114.62,215.07 97.23,264.40 43.95,274.34" fill="#151515"/>
+    <polygon points="112.38,217.70 168.96,212.61 166.03,268.51 97.09,262.28" fill="#0D0D0D"/>
+    <polygon points="170.10,210.96 217.62,213.71 223.02,263.14 163.19,272.03" fill="#151515"/>
+    <polygon points="218.76,213.89 268.62,215.61 278.52,270.72 218.79,261.90" fill="#0D0D0D"/>
+  </g>
+    <g id="s232-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title">H-v3a3 · facet-c-cells.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；透视网格实心切面作底色 -->
+  <g id="s216-facet-base">
+    <polygon points="136.83,19.67 164.63,18.42 142.90,66.22 101.68,68.54" fill="#0D0D0D"/>
+    <polygon points="167.03,17.63 185.50,7.61 167.54,59.59 142.81,66.29" fill="#151515"/>
+    <polygon points="186.28,5.68 211.55,4.76 199.59,60.79 164.47,59.90" fill="#0D0D0D"/>
+    <polygon points="213.90,3.91 244.64,-0.86 242.22,56.78 198.94,65.42" fill="#151515"/>
+    <polygon points="245.14,-1.69 270.39,-2.28 274.10,55.87 242.36,61.23" fill="#0D0D0D"/>
+    <polygon points="100.89,64.72 143.63,67.74 112.18,118.22 81.65,118.52" fill="#151515"/>
+    <polygon points="140.84,64.93 169.52,60.47 153.15,116.61 114.18,116.93" fill="#0D0D0D"/>
+    <polygon points="167.58,58.17 200.39,61.16 193.51,109.44 151.83,114.90" fill="#151515"/>
+    <polygon points="199.44,63.98 243.76,56.25 234.29,106.56 195.17,110.66" fill="#0D0D0D"/>
+    <polygon points="242.15,57.96 276.25,53.87 273.99,101.05 234.59,106.73" fill="#151515"/>
+    <polygon points="79.45,119.07 109.28,116.15 95.39,167.48 50.25,173.12" fill="#0D0D0D"/>
+    <polygon points="109.34,118.59 152.38,117.33 136.23,169.48 96.50,165.58" fill="#151515"/>
+    <polygon points="151.63,114.00 197.50,108.23 178.37,164.36 136.36,168.93" fill="#0D0D0D"/>
+    <polygon points="193.57,111.65 233.65,111.03 228.56,161.37 178.14,165.57" fill="#151515"/>
+    <polygon points="233.37,110.46 274.19,101.07 269.61,161.23 230.32,159.05" fill="#0D0D0D"/>
+    <polygon points="46.79,172.95 95.02,165.35 64.38,213.10 11.48,214.84" fill="#151515"/>
+    <polygon points="97.52,170.03 140.29,168.98 113.64,216.96 69.06,217.21" fill="#0D0D0D"/>
+    <polygon points="136.03,168.70 176.15,163.98 171.04,212.86 112.70,217.94" fill="#151515"/>
+    <polygon points="178.20,162.15 225.62,157.40 219.29,216.33 166.55,215.14" fill="#0D0D0D"/>
+    <polygon points="230.56,158.34 274.75,162.60 271.46,214.48 220.06,216.12" fill="#151515"/>
+    <polygon points="10.34,215.36 66.32,215.77 41.97,272.77 -15.35,268.82" fill="#0D0D0D"/>
+    <polygon points="65.14,213.53 114.62,215.07 97.23,264.40 43.95,274.34" fill="#151515"/>
+    <polygon points="112.38,217.70 168.96,212.61 166.03,268.51 97.09,262.28" fill="#0D0D0D"/>
+    <polygon points="170.10,210.96 217.62,213.71 223.02,263.14 163.19,272.03" fill="#151515"/>
+    <polygon points="218.76,213.89 268.62,215.61 278.52,270.72 218.79,261.90" fill="#0D0D0D"/>
+  </g>
+    <g id="s216-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · C Solid cells</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">网格切面实心底</text></svg>

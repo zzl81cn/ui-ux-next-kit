@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-tilt · 中心放射角宽渐变</title>
+  <!-- 中心太阳纹；角宽一侧粗一侧细，扫过整圆 -->
+  <defs>
+    <clipPath id="radial_g_center_sun"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#radial_g_center_sun)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L128.00 -672.00 L345.15 -641.96 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L546.00 -554.11 L708.68 -422.28 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L831.58 -252.76 L903.92 -66.79 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L927.99 131.31 L904.72 319.58 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L837.78 497.07 L737.40 646.30 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L606.22 769.33 L459.92 855.89 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L298.64 909.59 L139.57 927.92 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-19.96 914.20 L-164.35 872.67 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-298.43 804.88 L-410.17 719.93 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-505.34 616.76 L-576.36 507.30 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-628.65 387.76 L-659.10 271.08 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-671.67 151.15 L-667.20 40.54 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-647.52 -68.39 L-616.67 -164.35 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-574.00 -255.66 L-525.95 -332.82 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-469.46 -404.02 L-412.61 -461.70 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-350.22 -513.33 L-291.41 -553.25 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-229.29 -587.78 L-173.56 -612.99 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-116.07 -633.86 L-66.79 -647.92 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L-16.70 -658.80 L24.13 -665.23 Z"/>
+    <path fill="#FFFFFF" d="M128.00 128.00 L65.23 -669.53 L96.59 -671.38 Z"/>
+  </g>
+  <g clip-path="url(#radial_g_center_sun)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

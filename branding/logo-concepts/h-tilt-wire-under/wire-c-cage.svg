@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-v3a3 · wire · wire-c-cage.svg</title>
+  <!-- 变形透视网格笼 + 不规则切割线 -->
+  <defs>
+    <clipPath id="tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#tile)" id="wire-under">
+    <polygon points="126.70,47.06 158.67,41.22 134.16,95.06 97.03,102.23" fill="none" stroke="#7A7A7A" stroke-width="1.26" stroke-linejoin="miter"/>
+    <polygon points="158.67,41.22 186.52,43.13 175.19,93.58 134.16,95.06" fill="none" stroke="#B5B5B5" stroke-width="1.70" stroke-linejoin="miter"/>
+    <polygon points="186.52,43.13 218.59,34.49 205.64,87.97 175.19,93.58" fill="none" stroke="#7A7A7A" stroke-width="1.13" stroke-linejoin="miter"/>
+    <polygon points="218.59,34.49 245.52,34.94 244.46,82.92 205.64,87.97" fill="none" stroke="#B5B5B5" stroke-width="1.61" stroke-linejoin="miter"/>
+    <polygon points="97.03,102.23 134.16,95.06 111.51,150.77 69.08,152.89" fill="none" stroke="#B5B5B5" stroke-width="1.45" stroke-linejoin="miter"/>
+    <polygon points="134.16,95.06 175.19,93.58 160.78,145.44 111.51,150.77" fill="none" stroke="#7A7A7A" stroke-width="1.42" stroke-linejoin="miter"/>
+    <polygon points="175.19,93.58 205.64,87.97 202.56,138.94 160.78,145.44" fill="none" stroke="#B5B5B5" stroke-width="2.44" stroke-linejoin="miter"/>
+    <polygon points="205.64,87.97 244.46,82.92 240.56,142.84 202.56,138.94" fill="none" stroke="#7A7A7A" stroke-width="2.01" stroke-linejoin="miter"/>
+    <polygon points="69.08,152.89 111.51,150.77 94.59,202.50 36.84,201.21" fill="none" stroke="#7A7A7A" stroke-width="2.04" stroke-linejoin="miter"/>
+    <polygon points="111.51,150.77 160.78,145.44 138.48,196.07 94.59,202.50" fill="none" stroke="#B5B5B5" stroke-width="1.79" stroke-linejoin="miter"/>
+    <polygon points="160.78,145.44 202.56,138.94 191.30,192.68 138.48,196.07" fill="none" stroke="#7A7A7A" stroke-width="2.19" stroke-linejoin="miter"/>
+    <polygon points="202.56,138.94 240.56,142.84 240.56,191.70 191.30,192.68" fill="none" stroke="#B5B5B5" stroke-width="2.73" stroke-linejoin="miter"/>
+    <polygon points="36.84,201.21 94.59,202.50 65.85,249.88 8.04,255.15" fill="none" stroke="#B5B5B5" stroke-width="1.68" stroke-linejoin="miter"/>
+    <polygon points="94.59,202.50 138.48,196.07 123.33,252.98 65.85,249.88" fill="none" stroke="#7A7A7A" stroke-width="1.15" stroke-linejoin="miter"/>
+    <polygon points="138.48,196.07 191.30,192.68 189.47,247.48 123.33,252.98" fill="none" stroke="#B5B5B5" stroke-width="2.06" stroke-linejoin="miter"/>
+    <polygon points="191.30,192.68 240.56,191.70 242.24,241.19 189.47,247.48" fill="none" stroke="#7A7A7A" stroke-width="1.83" stroke-linejoin="miter"/>
+    <path d="M69.08 152.89 L97.03 102.23" fill="none" stroke="#D0D0D0" stroke-width="4.33" stroke-linecap="square"/>
+    <path d="M138.48 196.07 L205.64 87.97" fill="none" stroke="#D0D0D0" stroke-width="3.77" stroke-linecap="square"/>
+    <path d="M36.84 201.21 L245.52 34.94" fill="none" stroke="#D0D0D0" stroke-width="4.31" stroke-linecap="square"/>
+    <path d="M202.56 138.94 L202.56 138.94" fill="none" stroke="#D0D0D0" stroke-width="4.36" stroke-linecap="square"/>
+    <path d="M138.48 196.07 L240.56 191.70" fill="none" stroke="#D0D0D0" stroke-width="4.40" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#tile)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

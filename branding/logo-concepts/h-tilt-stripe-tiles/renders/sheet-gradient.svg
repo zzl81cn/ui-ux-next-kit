@@ -1,0 +1,629 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">H-tilt · 上粗下细渐变栅</title>
+  <!-- 条带由上至下变细；重力/淡出，上半更有材质 -->
+  <defs>
+    <clipPath id="c0-d_taper_thick_to_thin"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#c0-d_taper_thick_to_thin)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="15.52" fill="#262626"/>
+    <rect y="31.03" width="256" height="14.53" fill="#262626"/>
+    <rect y="60.10" width="256" height="13.55" fill="#262626"/>
+    <rect y="87.21" width="256" height="12.57" fill="#262626"/>
+    <rect y="112.36" width="256" height="11.59" fill="#262626"/>
+    <rect y="135.54" width="256" height="10.61" fill="#262626"/>
+    <rect y="156.77" width="256" height="9.63" fill="#262626"/>
+    <rect y="176.04" width="256" height="8.65" fill="#262626"/>
+    <rect y="193.34" width="256" height="7.67" fill="#262626"/>
+    <rect y="208.69" width="256" height="6.69" fill="#262626"/>
+    <rect y="222.07" width="256" height="5.71" fill="#262626"/>
+    <rect y="233.49" width="256" height="4.73" fill="#262626"/>
+    <rect y="242.96" width="256" height="3.75" fill="#262626"/>
+    <rect y="250.46" width="256" height="2.77" fill="#262626"/>
+  </g>
+  <g clip-path="url(#c0-d_taper_thick_to_thin)" id="c0-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">H-tilt · 上粗下细渐变栅</title>
+  <!-- 条带由上至下变细；重力/淡出，上半更有材质 -->
+  <defs>
+    <clipPath id="s064-d_taper_thick_to_thin"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s064-d_taper_thick_to_thin)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="15.52" fill="#262626"/>
+    <rect y="31.03" width="256" height="14.53" fill="#262626"/>
+    <rect y="60.10" width="256" height="13.55" fill="#262626"/>
+    <rect y="87.21" width="256" height="12.57" fill="#262626"/>
+    <rect y="112.36" width="256" height="11.59" fill="#262626"/>
+    <rect y="135.54" width="256" height="10.61" fill="#262626"/>
+    <rect y="156.77" width="256" height="9.63" fill="#262626"/>
+    <rect y="176.04" width="256" height="8.65" fill="#262626"/>
+    <rect y="193.34" width="256" height="7.67" fill="#262626"/>
+    <rect y="208.69" width="256" height="6.69" fill="#262626"/>
+    <rect y="222.07" width="256" height="5.71" fill="#262626"/>
+    <rect y="233.49" width="256" height="4.73" fill="#262626"/>
+    <rect y="242.96" width="256" height="3.75" fill="#262626"/>
+    <rect y="250.46" width="256" height="2.77" fill="#262626"/>
+  </g>
+  <g clip-path="url(#s064-d_taper_thick_to_thin)" id="s064-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">H-tilt · 上粗下细渐变栅</title>
+  <!-- 条带由上至下变细；重力/淡出，上半更有材质 -->
+  <defs>
+    <clipPath id="s032-d_taper_thick_to_thin"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s032-d_taper_thick_to_thin)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="15.52" fill="#262626"/>
+    <rect y="31.03" width="256" height="14.53" fill="#262626"/>
+    <rect y="60.10" width="256" height="13.55" fill="#262626"/>
+    <rect y="87.21" width="256" height="12.57" fill="#262626"/>
+    <rect y="112.36" width="256" height="11.59" fill="#262626"/>
+    <rect y="135.54" width="256" height="10.61" fill="#262626"/>
+    <rect y="156.77" width="256" height="9.63" fill="#262626"/>
+    <rect y="176.04" width="256" height="8.65" fill="#262626"/>
+    <rect y="193.34" width="256" height="7.67" fill="#262626"/>
+    <rect y="208.69" width="256" height="6.69" fill="#262626"/>
+    <rect y="222.07" width="256" height="5.71" fill="#262626"/>
+    <rect y="233.49" width="256" height="4.73" fill="#262626"/>
+    <rect y="242.96" width="256" height="3.75" fill="#262626"/>
+    <rect y="250.46" width="256" height="2.77" fill="#262626"/>
+  </g>
+  <g clip-path="url(#s032-d_taper_thick_to_thin)" id="s032-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">H-tilt · 上粗下细渐变栅</title>
+  <!-- 条带由上至下变细；重力/淡出，上半更有材质 -->
+  <defs>
+    <clipPath id="s016-d_taper_thick_to_thin"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s016-d_taper_thick_to_thin)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="15.52" fill="#262626"/>
+    <rect y="31.03" width="256" height="14.53" fill="#262626"/>
+    <rect y="60.10" width="256" height="13.55" fill="#262626"/>
+    <rect y="87.21" width="256" height="12.57" fill="#262626"/>
+    <rect y="112.36" width="256" height="11.59" fill="#262626"/>
+    <rect y="135.54" width="256" height="10.61" fill="#262626"/>
+    <rect y="156.77" width="256" height="9.63" fill="#262626"/>
+    <rect y="176.04" width="256" height="8.65" fill="#262626"/>
+    <rect y="193.34" width="256" height="7.67" fill="#262626"/>
+    <rect y="208.69" width="256" height="6.69" fill="#262626"/>
+    <rect y="222.07" width="256" height="5.71" fill="#262626"/>
+    <rect y="233.49" width="256" height="4.73" fill="#262626"/>
+    <rect y="242.96" width="256" height="3.75" fill="#262626"/>
+    <rect y="250.46" width="256" height="2.77" fill="#262626"/>
+  </g>
+  <g clip-path="url(#s016-d_taper_thick_to_thin)" id="s016-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · D Thick→thin</text><text x="90.0" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="90.0" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">上粗下细，上半材质重</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">H-tilt · 上细下粗渐变栅</title>
+  <!-- 条带由上至下变粗；底座加重，像落地阴影 -->
+  <defs>
+    <clipPath id="c1-e_taper_thin_to_thick"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#c1-e_taper_thin_to_thick)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="2.77" fill="#262626"/>
+    <rect y="5.54" width="256" height="3.75" fill="#262626"/>
+    <rect y="13.04" width="256" height="4.73" fill="#262626"/>
+    <rect y="22.51" width="256" height="5.71" fill="#262626"/>
+    <rect y="33.93" width="256" height="6.69" fill="#262626"/>
+    <rect y="47.31" width="256" height="7.67" fill="#262626"/>
+    <rect y="62.66" width="256" height="8.65" fill="#262626"/>
+    <rect y="79.96" width="256" height="9.63" fill="#262626"/>
+    <rect y="99.23" width="256" height="10.61" fill="#262626"/>
+    <rect y="120.46" width="256" height="11.59" fill="#262626"/>
+    <rect y="143.64" width="256" height="12.57" fill="#262626"/>
+    <rect y="168.79" width="256" height="13.55" fill="#262626"/>
+    <rect y="195.90" width="256" height="14.53" fill="#262626"/>
+    <rect y="224.97" width="256" height="15.52" fill="#262626"/>
+  </g>
+  <g clip-path="url(#c1-e_taper_thin_to_thick)" id="c1-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">H-tilt · 上细下粗渐变栅</title>
+  <!-- 条带由上至下变粗；底座加重，像落地阴影 -->
+  <defs>
+    <clipPath id="s164-e_taper_thin_to_thick"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s164-e_taper_thin_to_thick)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="2.77" fill="#262626"/>
+    <rect y="5.54" width="256" height="3.75" fill="#262626"/>
+    <rect y="13.04" width="256" height="4.73" fill="#262626"/>
+    <rect y="22.51" width="256" height="5.71" fill="#262626"/>
+    <rect y="33.93" width="256" height="6.69" fill="#262626"/>
+    <rect y="47.31" width="256" height="7.67" fill="#262626"/>
+    <rect y="62.66" width="256" height="8.65" fill="#262626"/>
+    <rect y="79.96" width="256" height="9.63" fill="#262626"/>
+    <rect y="99.23" width="256" height="10.61" fill="#262626"/>
+    <rect y="120.46" width="256" height="11.59" fill="#262626"/>
+    <rect y="143.64" width="256" height="12.57" fill="#262626"/>
+    <rect y="168.79" width="256" height="13.55" fill="#262626"/>
+    <rect y="195.90" width="256" height="14.53" fill="#262626"/>
+    <rect y="224.97" width="256" height="15.52" fill="#262626"/>
+  </g>
+  <g clip-path="url(#s164-e_taper_thin_to_thick)" id="s164-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">H-tilt · 上细下粗渐变栅</title>
+  <!-- 条带由上至下变粗；底座加重，像落地阴影 -->
+  <defs>
+    <clipPath id="s132-e_taper_thin_to_thick"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s132-e_taper_thin_to_thick)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="2.77" fill="#262626"/>
+    <rect y="5.54" width="256" height="3.75" fill="#262626"/>
+    <rect y="13.04" width="256" height="4.73" fill="#262626"/>
+    <rect y="22.51" width="256" height="5.71" fill="#262626"/>
+    <rect y="33.93" width="256" height="6.69" fill="#262626"/>
+    <rect y="47.31" width="256" height="7.67" fill="#262626"/>
+    <rect y="62.66" width="256" height="8.65" fill="#262626"/>
+    <rect y="79.96" width="256" height="9.63" fill="#262626"/>
+    <rect y="99.23" width="256" height="10.61" fill="#262626"/>
+    <rect y="120.46" width="256" height="11.59" fill="#262626"/>
+    <rect y="143.64" width="256" height="12.57" fill="#262626"/>
+    <rect y="168.79" width="256" height="13.55" fill="#262626"/>
+    <rect y="195.90" width="256" height="14.53" fill="#262626"/>
+    <rect y="224.97" width="256" height="15.52" fill="#262626"/>
+  </g>
+  <g clip-path="url(#s132-e_taper_thin_to_thick)" id="s132-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">H-tilt · 上细下粗渐变栅</title>
+  <!-- 条带由上至下变粗；底座加重，像落地阴影 -->
+  <defs>
+    <clipPath id="s116-e_taper_thin_to_thick"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s116-e_taper_thin_to_thick)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="2.77" fill="#262626"/>
+    <rect y="5.54" width="256" height="3.75" fill="#262626"/>
+    <rect y="13.04" width="256" height="4.73" fill="#262626"/>
+    <rect y="22.51" width="256" height="5.71" fill="#262626"/>
+    <rect y="33.93" width="256" height="6.69" fill="#262626"/>
+    <rect y="47.31" width="256" height="7.67" fill="#262626"/>
+    <rect y="62.66" width="256" height="8.65" fill="#262626"/>
+    <rect y="79.96" width="256" height="9.63" fill="#262626"/>
+    <rect y="99.23" width="256" height="10.61" fill="#262626"/>
+    <rect y="120.46" width="256" height="11.59" fill="#262626"/>
+    <rect y="143.64" width="256" height="12.57" fill="#262626"/>
+    <rect y="168.79" width="256" height="13.55" fill="#262626"/>
+    <rect y="195.90" width="256" height="14.53" fill="#262626"/>
+    <rect y="224.97" width="256" height="15.52" fill="#262626"/>
+  </g>
+  <g clip-path="url(#s116-e_taper_thin_to_thick)" id="s116-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · E Thin→thick</text><text x="592.6666666666667" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">上细下粗，底座加重</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title">H-tilt · 上密下疏栅</title>
+  <!-- 周期由密到疏（占空仍约 50%）；像扫描线散焦 -->
+  <defs>
+    <clipPath id="c2-f_density_fine_to_coarse"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#c2-f_density_fine_to_coarse)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="2.50" fill="#242424"/>
+    <rect y="5.00" width="256" height="2.72" fill="#242424"/>
+    <rect y="10.45" width="256" height="2.97" fill="#242424"/>
+    <rect y="16.39" width="256" height="3.24" fill="#242424"/>
+    <rect y="22.86" width="256" height="3.53" fill="#242424"/>
+    <rect y="29.91" width="256" height="3.84" fill="#242424"/>
+    <rect y="37.60" width="256" height="4.19" fill="#242424"/>
+    <rect y="45.98" width="256" height="4.57" fill="#242424"/>
+    <rect y="55.11" width="256" height="4.98" fill="#242424"/>
+    <rect y="65.06" width="256" height="5.42" fill="#242424"/>
+    <rect y="75.91" width="256" height="5.91" fill="#242424"/>
+    <rect y="87.73" width="256" height="6.44" fill="#242424"/>
+    <rect y="100.61" width="256" height="7.02" fill="#242424"/>
+    <rect y="114.65" width="256" height="7.65" fill="#242424"/>
+    <rect y="129.95" width="256" height="8.34" fill="#242424"/>
+    <rect y="146.62" width="256" height="9.09" fill="#242424"/>
+    <rect y="164.80" width="256" height="9.90" fill="#242424"/>
+    <rect y="184.60" width="256" height="10.79" fill="#242424"/>
+    <rect y="206.19" width="256" height="11.76" fill="#242424"/>
+    <rect y="229.71" width="256" height="12.82" fill="#242424"/>
+    <rect y="255.35" width="256" height="0.65" fill="#242424"/>
+  </g>
+  <g clip-path="url(#c2-f_density_fine_to_coarse)" id="c2-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title">H-tilt · 上密下疏栅</title>
+  <!-- 周期由密到疏（占空仍约 50%）；像扫描线散焦 -->
+  <defs>
+    <clipPath id="s264-f_density_fine_to_coarse"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s264-f_density_fine_to_coarse)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="2.50" fill="#242424"/>
+    <rect y="5.00" width="256" height="2.72" fill="#242424"/>
+    <rect y="10.45" width="256" height="2.97" fill="#242424"/>
+    <rect y="16.39" width="256" height="3.24" fill="#242424"/>
+    <rect y="22.86" width="256" height="3.53" fill="#242424"/>
+    <rect y="29.91" width="256" height="3.84" fill="#242424"/>
+    <rect y="37.60" width="256" height="4.19" fill="#242424"/>
+    <rect y="45.98" width="256" height="4.57" fill="#242424"/>
+    <rect y="55.11" width="256" height="4.98" fill="#242424"/>
+    <rect y="65.06" width="256" height="5.42" fill="#242424"/>
+    <rect y="75.91" width="256" height="5.91" fill="#242424"/>
+    <rect y="87.73" width="256" height="6.44" fill="#242424"/>
+    <rect y="100.61" width="256" height="7.02" fill="#242424"/>
+    <rect y="114.65" width="256" height="7.65" fill="#242424"/>
+    <rect y="129.95" width="256" height="8.34" fill="#242424"/>
+    <rect y="146.62" width="256" height="9.09" fill="#242424"/>
+    <rect y="164.80" width="256" height="9.90" fill="#242424"/>
+    <rect y="184.60" width="256" height="10.79" fill="#242424"/>
+    <rect y="206.19" width="256" height="11.76" fill="#242424"/>
+    <rect y="229.71" width="256" height="12.82" fill="#242424"/>
+    <rect y="255.35" width="256" height="0.65" fill="#242424"/>
+  </g>
+  <g clip-path="url(#s264-f_density_fine_to_coarse)" id="s264-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title">H-tilt · 上密下疏栅</title>
+  <!-- 周期由密到疏（占空仍约 50%）；像扫描线散焦 -->
+  <defs>
+    <clipPath id="s232-f_density_fine_to_coarse"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s232-f_density_fine_to_coarse)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="2.50" fill="#242424"/>
+    <rect y="5.00" width="256" height="2.72" fill="#242424"/>
+    <rect y="10.45" width="256" height="2.97" fill="#242424"/>
+    <rect y="16.39" width="256" height="3.24" fill="#242424"/>
+    <rect y="22.86" width="256" height="3.53" fill="#242424"/>
+    <rect y="29.91" width="256" height="3.84" fill="#242424"/>
+    <rect y="37.60" width="256" height="4.19" fill="#242424"/>
+    <rect y="45.98" width="256" height="4.57" fill="#242424"/>
+    <rect y="55.11" width="256" height="4.98" fill="#242424"/>
+    <rect y="65.06" width="256" height="5.42" fill="#242424"/>
+    <rect y="75.91" width="256" height="5.91" fill="#242424"/>
+    <rect y="87.73" width="256" height="6.44" fill="#242424"/>
+    <rect y="100.61" width="256" height="7.02" fill="#242424"/>
+    <rect y="114.65" width="256" height="7.65" fill="#242424"/>
+    <rect y="129.95" width="256" height="8.34" fill="#242424"/>
+    <rect y="146.62" width="256" height="9.09" fill="#242424"/>
+    <rect y="164.80" width="256" height="9.90" fill="#242424"/>
+    <rect y="184.60" width="256" height="10.79" fill="#242424"/>
+    <rect y="206.19" width="256" height="11.76" fill="#242424"/>
+    <rect y="229.71" width="256" height="12.82" fill="#242424"/>
+    <rect y="255.35" width="256" height="0.65" fill="#242424"/>
+  </g>
+  <g clip-path="url(#s232-f_density_fine_to_coarse)" id="s232-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title">H-tilt · 上密下疏栅</title>
+  <!-- 周期由密到疏（占空仍约 50%）；像扫描线散焦 -->
+  <defs>
+    <clipPath id="s216-f_density_fine_to_coarse"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s216-f_density_fine_to_coarse)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="2.50" fill="#242424"/>
+    <rect y="5.00" width="256" height="2.72" fill="#242424"/>
+    <rect y="10.45" width="256" height="2.97" fill="#242424"/>
+    <rect y="16.39" width="256" height="3.24" fill="#242424"/>
+    <rect y="22.86" width="256" height="3.53" fill="#242424"/>
+    <rect y="29.91" width="256" height="3.84" fill="#242424"/>
+    <rect y="37.60" width="256" height="4.19" fill="#242424"/>
+    <rect y="45.98" width="256" height="4.57" fill="#242424"/>
+    <rect y="55.11" width="256" height="4.98" fill="#242424"/>
+    <rect y="65.06" width="256" height="5.42" fill="#242424"/>
+    <rect y="75.91" width="256" height="5.91" fill="#242424"/>
+    <rect y="87.73" width="256" height="6.44" fill="#242424"/>
+    <rect y="100.61" width="256" height="7.02" fill="#242424"/>
+    <rect y="114.65" width="256" height="7.65" fill="#242424"/>
+    <rect y="129.95" width="256" height="8.34" fill="#242424"/>
+    <rect y="146.62" width="256" height="9.09" fill="#242424"/>
+    <rect y="164.80" width="256" height="9.90" fill="#242424"/>
+    <rect y="184.60" width="256" height="10.79" fill="#242424"/>
+    <rect y="206.19" width="256" height="11.76" fill="#242424"/>
+    <rect y="229.71" width="256" height="12.82" fill="#242424"/>
+    <rect y="255.35" width="256" height="0.65" fill="#242424"/>
+  </g>
+  <g clip-path="url(#s216-f_density_fine_to_coarse)" id="s216-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · F Dense→sparse</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">上密下疏，扫描线散焦</text></svg>

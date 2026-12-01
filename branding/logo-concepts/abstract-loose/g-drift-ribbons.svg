@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">G · Drift Ribbons — loose abstract</title>
+  <!-- 两条不等宽软带斜交；深带在交点断开，浅带压上 —— 无外框、无台阶齿 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="symbol">
+    <!-- Deep ribbon under, split for weave (~ -22°) -->
+    <g transform="rotate(-22 128 140)">
+      <rect x="28" y="118" width="78" height="48" rx="24" fill="#0F766E"/>
+      <rect x="150" y="118" width="78" height="48" rx="24" fill="#0F766E"/>
+    </g>
+    <!-- Bright ribbon over (~ +34°), longer & thinner -->
+    <g transform="rotate(34 120 120)">
+      <rect x="18" y="108" width="210" height="40" rx="20" fill="#14B8A6"/>
+    </g>
+  </g>
+</svg>

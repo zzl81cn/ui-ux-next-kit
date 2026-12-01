@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-tilt · 左下角等角辐射</title>
+  <!-- 从左下角等角黑白射线 -->
+  <defs>
+    <clipPath id="radial_a_bl_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#radial_a_bl_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L776.96 206.28 L779.75 256.06 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L779.44 305.91 L776.02 355.65 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L769.52 405.09 L759.94 454.02 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L747.34 502.26 L731.75 549.62 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L713.25 595.91 L691.90 640.97 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L667.78 684.61 L640.99 726.66 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L611.63 766.96 L579.82 805.35 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L545.69 841.69 L509.35 875.82 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L470.96 907.63 L430.66 936.99 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L388.61 963.78 L344.97 987.90 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L299.91 1009.25 L253.62 1027.75 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L206.26 1043.34 L158.02 1055.94 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L109.09 1065.52 L59.65 1072.02 Z"/>
+    <path fill="#FFFFFF" d="M-20.00 276.00 L9.91 1075.44 L-39.94 1075.75 Z"/>
+  </g>
+  <g clip-path="url(#radial_a_bl_equal)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ui-ux-next-kit 标志 · 单色白</title>
+  <!-- 反白略收：前环椭圆窗略放大，减轻 irradiation -->
+  <g id="symbol" fill="#FFFFFF">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill-rule="evenodd" d="
+          M20 20 H160 A36 36 0 0 1 196 56 V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148 V56 A36 36 0 0 1 56 20 H20 Z
+          M72 64 H140 A18 18 0 0 1 158 82 V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124 V82 A18 18 0 0 1 94 64 H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <path fill-rule="evenodd" d="
+        M36 0 H72 A36 36 0 0 1 108 36 V72 A36 36 0 0 1 72 108
+        H36 A36 36 0 0 1 0 72 V36 A36 36 0 0 1 36 0 Z
+        M58 54 m-30 0 a30 36 0 1 0 60 0 a30 36 0 1 0 -60 0"/>
+    </g>
+  </g>
+</svg>

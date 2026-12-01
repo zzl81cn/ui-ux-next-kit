@@ -1,0 +1,33 @@
+{
+  "brand": "ui-ux-next-kit",
+  "tagline": "UI · UX next kit",
+  "brief": "A design-system / console kit brand mark. Needs to feel modular and slightly off-balance — not a stiff grid tile — while staying usable as a nav icon and favicon.",
+  "adjectives": ["modular", "tilted", "layered", "tech-craft"],
+  "criteria": "Distinct from the earlier S-cut M3; readable at 28–40 px nav; works as app tile on dark; one-colour silhouette available.",
+  "industry": "software",
+  "brand_color": "#0F766E",
+  "greyscale": false,
+  "designer": "ui-ux-next-kit",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Tilt Stack H-v3a3",
+      "symbol": "../masters/next-kit-symbol-tile.svg",
+      "lockup": "../masters/next-kit-horizontal.svg",
+      "idea": "错位微旋软板叠压：底层放大下沉，上层轻扣 —— 套件模块感而不板正。",
+      "rationale": [
+        "保留 H 方向的松动与失衡，图标比例仍可用",
+        "双青 + 白环建立层次，深色圆角板适配控制台",
+        "小尺寸另有简化稿；单色用手绘 evenodd 镂空"
+      ],
+      "symbol_on_tile": "../masters/next-kit-symbol-tile.svg",
+      "lockup_on_dark": "../masters/next-kit-horizontal.svg",
+      "tile_color": "#0D0D0D"
+    }
+  ],
+  "recommendation": "Tilt Stack H-v3a3 — 定稿方向；I 方向仍备份保留。",
+  "next_steps": [
+    "需要时可同步到 demo/console 四槽",
+    "商标检索与字体轮廓化（若外发印刷）"
+  ]
+}

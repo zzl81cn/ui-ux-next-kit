@@ -1,0 +1,701 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">H-tilt · 细等宽横栅</title>
+  <!-- 等宽细栅 ~3px；工业刻度感，远看仍接近纯墨底 -->
+  <defs>
+    <clipPath id="c0-a_fine_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#c0-a_fine_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="3.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="9.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="15.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="21.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="27.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="33.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="39.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="45.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="51.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="57.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="63.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="69.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="75.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="81.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="87.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="93.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="99.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="105.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="111.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="117.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="123.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="129.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="135.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="141.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="147.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="153.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="159.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="165.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="171.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="177.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="183.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="189.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="195.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="201.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="207.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="213.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="219.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="225.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="231.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="237.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="243.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="249.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="255.00" width="256" height="1.00" fill="#1C1C1C"/>
+  </g>
+  <g clip-path="url(#c0-a_fine_equal)" id="c0-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">H-tilt · 细等宽横栅</title>
+  <!-- 等宽细栅 ~3px；工业刻度感，远看仍接近纯墨底 -->
+  <defs>
+    <clipPath id="s064-a_fine_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s064-a_fine_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="3.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="9.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="15.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="21.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="27.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="33.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="39.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="45.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="51.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="57.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="63.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="69.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="75.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="81.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="87.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="93.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="99.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="105.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="111.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="117.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="123.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="129.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="135.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="141.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="147.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="153.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="159.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="165.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="171.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="177.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="183.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="189.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="195.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="201.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="207.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="213.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="219.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="225.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="231.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="237.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="243.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="249.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="255.00" width="256" height="1.00" fill="#1C1C1C"/>
+  </g>
+  <g clip-path="url(#s064-a_fine_equal)" id="s064-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">H-tilt · 细等宽横栅</title>
+  <!-- 等宽细栅 ~3px；工业刻度感，远看仍接近纯墨底 -->
+  <defs>
+    <clipPath id="s032-a_fine_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s032-a_fine_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="3.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="9.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="15.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="21.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="27.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="33.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="39.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="45.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="51.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="57.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="63.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="69.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="75.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="81.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="87.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="93.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="99.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="105.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="111.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="117.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="123.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="129.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="135.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="141.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="147.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="153.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="159.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="165.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="171.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="177.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="183.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="189.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="195.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="201.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="207.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="213.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="219.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="225.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="231.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="237.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="243.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="249.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="255.00" width="256" height="1.00" fill="#1C1C1C"/>
+  </g>
+  <g clip-path="url(#s032-a_fine_equal)" id="s032-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">H-tilt · 细等宽横栅</title>
+  <!-- 等宽细栅 ~3px；工业刻度感，远看仍接近纯墨底 -->
+  <defs>
+    <clipPath id="s016-a_fine_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s016-a_fine_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="3.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="9.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="15.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="21.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="27.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="33.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="39.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="45.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="51.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="57.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="63.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="69.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="75.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="81.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="87.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="93.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="99.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="105.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="111.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="117.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="123.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="129.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="135.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="141.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="147.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="153.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="159.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="165.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="171.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="177.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="183.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="189.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="195.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="201.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="207.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="213.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="219.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="225.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="231.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="237.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="243.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="249.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="255.00" width="256" height="1.00" fill="#1C1C1C"/>
+  </g>
+  <g clip-path="url(#s016-a_fine_equal)" id="s016-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · A Fine equal</text><text x="90.0" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">细等宽，远看仍偏墨底</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">H-tilt · 中等宽横栅</title>
+  <!-- 等宽中栅 ~8px；条纹可读，仍克制 -->
+  <defs>
+    <clipPath id="c1-b_medium_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#c1-b_medium_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="8.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="24.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="40.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="56.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="72.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="88.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="104.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="120.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="136.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="152.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="168.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="184.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="200.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="216.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="232.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="248.00" width="256" height="8.00" fill="#222222"/>
+  </g>
+  <g clip-path="url(#c1-b_medium_equal)" id="c1-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">H-tilt · 中等宽横栅</title>
+  <!-- 等宽中栅 ~8px；条纹可读，仍克制 -->
+  <defs>
+    <clipPath id="s164-b_medium_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s164-b_medium_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="8.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="24.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="40.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="56.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="72.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="88.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="104.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="120.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="136.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="152.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="168.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="184.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="200.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="216.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="232.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="248.00" width="256" height="8.00" fill="#222222"/>
+  </g>
+  <g clip-path="url(#s164-b_medium_equal)" id="s164-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">H-tilt · 中等宽横栅</title>
+  <!-- 等宽中栅 ~8px；条纹可读，仍克制 -->
+  <defs>
+    <clipPath id="s132-b_medium_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s132-b_medium_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="8.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="24.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="40.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="56.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="72.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="88.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="104.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="120.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="136.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="152.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="168.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="184.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="200.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="216.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="232.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="248.00" width="256" height="8.00" fill="#222222"/>
+  </g>
+  <g clip-path="url(#s132-b_medium_equal)" id="s132-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">H-tilt · 中等宽横栅</title>
+  <!-- 等宽中栅 ~8px；条纹可读，仍克制 -->
+  <defs>
+    <clipPath id="s116-b_medium_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s116-b_medium_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="8.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="24.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="40.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="56.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="72.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="88.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="104.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="120.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="136.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="152.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="168.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="184.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="200.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="216.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="232.00" width="256" height="8.00" fill="#222222"/>
+    <rect y="248.00" width="256" height="8.00" fill="#222222"/>
+  </g>
+  <g clip-path="url(#s116-b_medium_equal)" id="s116-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · B Medium equal</text><text x="592.6666666666667" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="592.6666666666667" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">中等宽，条纹可读</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title">H-tilt · 粗等宽横栅</title>
+  <!-- 等宽粗栅 ~16px；接近百叶/条码，个性强 -->
+  <defs>
+    <clipPath id="c2-c_bold_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#c2-c_bold_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="16.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="48.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="80.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="112.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="144.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="176.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="208.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="240.00" width="256" height="16.00" fill="#2A2A2A"/>
+  </g>
+  <g clip-path="url(#c2-c_bold_equal)" id="c2-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title">H-tilt · 粗等宽横栅</title>
+  <!-- 等宽粗栅 ~16px；接近百叶/条码，个性强 -->
+  <defs>
+    <clipPath id="s264-c_bold_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s264-c_bold_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="16.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="48.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="80.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="112.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="144.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="176.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="208.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="240.00" width="256" height="16.00" fill="#2A2A2A"/>
+  </g>
+  <g clip-path="url(#s264-c_bold_equal)" id="s264-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title">H-tilt · 粗等宽横栅</title>
+  <!-- 等宽粗栅 ~16px；接近百叶/条码，个性强 -->
+  <defs>
+    <clipPath id="s232-c_bold_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s232-c_bold_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="16.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="48.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="80.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="112.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="144.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="176.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="208.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="240.00" width="256" height="16.00" fill="#2A2A2A"/>
+  </g>
+  <g clip-path="url(#s232-c_bold_equal)" id="s232-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title">H-tilt · 粗等宽横栅</title>
+  <!-- 等宽粗栅 ~16px；接近百叶/条码，个性强 -->
+  <defs>
+    <clipPath id="s216-c_bold_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s216-c_bold_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="16.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="48.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="80.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="112.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="144.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="176.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="208.00" width="256" height="16.00" fill="#2A2A2A"/>
+    <rect y="240.00" width="256" height="16.00" fill="#2A2A2A"/>
+  </g>
+  <g clip-path="url(#s216-c_bold_equal)" id="s216-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · C Bold equal</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">粗等宽，百叶/条码感</text></svg>

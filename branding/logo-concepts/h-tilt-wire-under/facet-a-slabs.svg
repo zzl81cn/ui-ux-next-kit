@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-v3a3 · facet-a-slabs.svg</title>
+  <!-- 底色=黑色见楞见角透视四边形；透视实心条带四边形作底色 -->
+  <g id="facet-base">
+    <polygon points="168.97,83.06 265.82,80.99 256.11,43.52 209.77,49.82" fill="#0D0D0D"/>
+    <polygon points="110.50,124.03 267.83,120.76 257.69,86.19 170.30,88.40" fill="#0D0D0D"/>
+    <polygon points="67.35,153.01 258.93,157.97 257.89,116.06 127.02,123.31" fill="#0D0D0D"/>
+    <polygon points="11.10,189.40 262.23,194.00 267.78,151.28 73.93,153.11" fill="#0D0D0D"/>
+    <polygon points="-25.68,228.53 268.66,223.24 262.03,187.64 20.70,192.26" fill="#0D0D0D"/>
+    <polygon points="-77.77,264.93 265.95,265.54 264.97,228.71 -34.66,227.06" fill="#0D0D0D"/>
+    <polygon points="-25.68,228.53 268.66,223.24 262.03,187.64 20.70,192.26" fill="#141414"/>
+    <polygon points="67.35,153.01 258.93,157.97 257.89,116.06 127.02,123.31" fill="#141414"/>
+    <polygon points="168.97,83.06 265.82,80.99 256.11,43.52 209.77,49.82" fill="#141414"/>
+  </g>
+    <g id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+    </g>
+</svg>

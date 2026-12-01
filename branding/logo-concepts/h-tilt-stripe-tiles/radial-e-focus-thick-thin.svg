@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ui-ux-next-kit 标志 · 径向角宽渐变栅</title>
+  <!-- H-v3a3 + 板内左下焦点径向散射；角宽 Thick→thin（E Focus taper） -->
+  <defs>
+    <clipPath id="tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-472.00 -676.81 L-147.32 -796.72 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L198.76 -801.62 L509.40 -700.08 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L772.23 -505.83 L951.73 -256.18 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L1049.02 35.52 L1057.69 323.52 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L985.78 602.54 L851.07 835.09 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L660.49 1024.59 L445.22 1150.41 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L205.91 1220.47 L-23.72 1232.02 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-250.14 1192.04 L-444.79 1111.97 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-618.95 993.81 L-753.05 857.80 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-859.56 699.25 L-928.60 542.24 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-970.47 375.91 L-983.90 224.49 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-974.76 72.75 L-948.54 -57.13 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-905.78 -182.54 L-856.78 -284.33 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-796.87 -380.11 L-739.60 -453.93 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-675.83 -522.23 L-621.17 -571.94 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-563.06 -617.58 L-518.32 -648.40 Z"/>
+  </g>
+  <g clip-path="url(#tile)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

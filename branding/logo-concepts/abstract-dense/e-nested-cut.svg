@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">E · Nested Cut — dense abstract</title>
+  <!-- 错位嵌套：外板 / 深中框 / 浅内核；内核用对角单扣，避免同心靶心感 -->
+  <defs>
+    <clipPath id="outer"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0F766E"/>
+  <g clip-path="url(#outer)">
+    <rect x="12" y="12" width="232" height="232" rx="36" fill="#FFFFFF"/>
+
+    <!-- Deep mid plate — shifted down-left -->
+    <rect x="28" y="44" width="168" height="168" rx="30" fill="#0F766E"/>
+    <!-- Bright inner tile — shifted up-right (overlap creates third layer) -->
+    <rect x="72" y="28" width="148" height="148" rx="28" fill="#14B8A6"/>
+    <!-- White window punched in bright tile -->
+    <rect x="96" y="52" width="100" height="100" rx="18" fill="#FFFFFF"/>
+    <!-- Deep latch cut inside white window (single step, diagonal mass) -->
+    <path fill="#0F766E" d="M132 52 H168 V88 H188 V116 H168 V152 H132 V116 H112 V88 H132 Z"/>
+  </g>
+</svg>

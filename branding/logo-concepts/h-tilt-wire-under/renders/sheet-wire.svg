@@ -1,0 +1,629 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">H-v3a3 · wire · wire-a-bands.svg</title>
+  <!-- 透视条带四边形 + 消点直线 -->
+  <defs>
+    <clipPath id="c0-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#c0-tile)" id="c0-wire-under">
+    <polygon points="-60.71,251.36 247.55,249.79 244.69,213.52 -8.45,215.07" fill="none" stroke="#8A8A8A" stroke-width="5.15" stroke-linejoin="miter"/>
+    <path d="M-60.71 251.36 L244.69 213.52" fill="none" stroke="#C4C4C4" stroke-width="2.39" stroke-linecap="square"/>
+    <polygon points="-9.26,213.82 243.23,215.86 247.52,174.25 32.98,181.79" fill="none" stroke="#B0B0B0" stroke-width="4.52" stroke-linejoin="miter"/>
+    <polygon points="35.88,176.94 243.32,178.17 240.51,139.14 89.78,140.18" fill="none" stroke="#8A8A8A" stroke-width="3.72" stroke-linejoin="miter"/>
+    <path d="M35.88 176.94 L240.51 139.14" fill="none" stroke="#C4C4C4" stroke-width="1.68" stroke-linecap="square"/>
+    <path d="M243.32 178.17 L89.78 140.18" fill="none" stroke="#D8D8D8" stroke-width="3.14" stroke-linecap="square"/>
+    <polygon points="85.53,143.84 248.30,142.97 245.89,103.67 131.62,109.97" fill="none" stroke="#B0B0B0" stroke-width="3.37" stroke-linejoin="miter"/>
+    <polygon points="132.52,105.89 246.70,104.73 241.84,70.60 187.00,73.08" fill="none" stroke="#8A8A8A" stroke-width="2.36" stroke-linejoin="miter"/>
+    <path d="M132.52 105.89 L241.84 70.60" fill="none" stroke="#C4C4C4" stroke-width="2.72" stroke-linecap="square"/>
+    <path d="M25.56 242.01 L164.19 46.56" fill="none" stroke="#A0A0A0" stroke-width="1.90" stroke-linecap="square"/>
+    <path d="M53.01 249.09 L180.06 54.39" fill="none" stroke="#A0A0A0" stroke-width="0.90" stroke-linecap="square"/>
+    <path d="M94.46 244.70 L185.08 63.99" fill="none" stroke="#A0A0A0" stroke-width="1.90" stroke-linecap="square"/>
+    <path d="M129.13 243.18 L199.93 73.62" fill="none" stroke="#A0A0A0" stroke-width="0.60" stroke-linecap="square"/>
+    <path d="M159.44 246.87 L220.31 61.68" fill="none" stroke="#A0A0A0" stroke-width="2.60" stroke-linecap="square"/>
+    <path d="M190.05 249.32 L220.95 55.63" fill="none" stroke="#A0A0A0" stroke-width="0.60" stroke-linecap="square"/>
+    <path d="M228.32 251.90 L230.01 45.83" fill="none" stroke="#A0A0A0" stroke-width="0.80" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#c0-tile)" id="c0-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">H-v3a3 · wire · wire-a-bands.svg</title>
+  <!-- 透视条带四边形 + 消点直线 -->
+  <defs>
+    <clipPath id="s064-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#s064-tile)" id="s064-wire-under">
+    <polygon points="-60.71,251.36 247.55,249.79 244.69,213.52 -8.45,215.07" fill="none" stroke="#8A8A8A" stroke-width="5.15" stroke-linejoin="miter"/>
+    <path d="M-60.71 251.36 L244.69 213.52" fill="none" stroke="#C4C4C4" stroke-width="2.39" stroke-linecap="square"/>
+    <polygon points="-9.26,213.82 243.23,215.86 247.52,174.25 32.98,181.79" fill="none" stroke="#B0B0B0" stroke-width="4.52" stroke-linejoin="miter"/>
+    <polygon points="35.88,176.94 243.32,178.17 240.51,139.14 89.78,140.18" fill="none" stroke="#8A8A8A" stroke-width="3.72" stroke-linejoin="miter"/>
+    <path d="M35.88 176.94 L240.51 139.14" fill="none" stroke="#C4C4C4" stroke-width="1.68" stroke-linecap="square"/>
+    <path d="M243.32 178.17 L89.78 140.18" fill="none" stroke="#D8D8D8" stroke-width="3.14" stroke-linecap="square"/>
+    <polygon points="85.53,143.84 248.30,142.97 245.89,103.67 131.62,109.97" fill="none" stroke="#B0B0B0" stroke-width="3.37" stroke-linejoin="miter"/>
+    <polygon points="132.52,105.89 246.70,104.73 241.84,70.60 187.00,73.08" fill="none" stroke="#8A8A8A" stroke-width="2.36" stroke-linejoin="miter"/>
+    <path d="M132.52 105.89 L241.84 70.60" fill="none" stroke="#C4C4C4" stroke-width="2.72" stroke-linecap="square"/>
+    <path d="M25.56 242.01 L164.19 46.56" fill="none" stroke="#A0A0A0" stroke-width="1.90" stroke-linecap="square"/>
+    <path d="M53.01 249.09 L180.06 54.39" fill="none" stroke="#A0A0A0" stroke-width="0.90" stroke-linecap="square"/>
+    <path d="M94.46 244.70 L185.08 63.99" fill="none" stroke="#A0A0A0" stroke-width="1.90" stroke-linecap="square"/>
+    <path d="M129.13 243.18 L199.93 73.62" fill="none" stroke="#A0A0A0" stroke-width="0.60" stroke-linecap="square"/>
+    <path d="M159.44 246.87 L220.31 61.68" fill="none" stroke="#A0A0A0" stroke-width="2.60" stroke-linecap="square"/>
+    <path d="M190.05 249.32 L220.95 55.63" fill="none" stroke="#A0A0A0" stroke-width="0.60" stroke-linecap="square"/>
+    <path d="M228.32 251.90 L230.01 45.83" fill="none" stroke="#A0A0A0" stroke-width="0.80" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#s064-tile)" id="s064-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">H-v3a3 · wire · wire-a-bands.svg</title>
+  <!-- 透视条带四边形 + 消点直线 -->
+  <defs>
+    <clipPath id="s032-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#s032-tile)" id="s032-wire-under">
+    <polygon points="-60.71,251.36 247.55,249.79 244.69,213.52 -8.45,215.07" fill="none" stroke="#8A8A8A" stroke-width="5.15" stroke-linejoin="miter"/>
+    <path d="M-60.71 251.36 L244.69 213.52" fill="none" stroke="#C4C4C4" stroke-width="2.39" stroke-linecap="square"/>
+    <polygon points="-9.26,213.82 243.23,215.86 247.52,174.25 32.98,181.79" fill="none" stroke="#B0B0B0" stroke-width="4.52" stroke-linejoin="miter"/>
+    <polygon points="35.88,176.94 243.32,178.17 240.51,139.14 89.78,140.18" fill="none" stroke="#8A8A8A" stroke-width="3.72" stroke-linejoin="miter"/>
+    <path d="M35.88 176.94 L240.51 139.14" fill="none" stroke="#C4C4C4" stroke-width="1.68" stroke-linecap="square"/>
+    <path d="M243.32 178.17 L89.78 140.18" fill="none" stroke="#D8D8D8" stroke-width="3.14" stroke-linecap="square"/>
+    <polygon points="85.53,143.84 248.30,142.97 245.89,103.67 131.62,109.97" fill="none" stroke="#B0B0B0" stroke-width="3.37" stroke-linejoin="miter"/>
+    <polygon points="132.52,105.89 246.70,104.73 241.84,70.60 187.00,73.08" fill="none" stroke="#8A8A8A" stroke-width="2.36" stroke-linejoin="miter"/>
+    <path d="M132.52 105.89 L241.84 70.60" fill="none" stroke="#C4C4C4" stroke-width="2.72" stroke-linecap="square"/>
+    <path d="M25.56 242.01 L164.19 46.56" fill="none" stroke="#A0A0A0" stroke-width="1.90" stroke-linecap="square"/>
+    <path d="M53.01 249.09 L180.06 54.39" fill="none" stroke="#A0A0A0" stroke-width="0.90" stroke-linecap="square"/>
+    <path d="M94.46 244.70 L185.08 63.99" fill="none" stroke="#A0A0A0" stroke-width="1.90" stroke-linecap="square"/>
+    <path d="M129.13 243.18 L199.93 73.62" fill="none" stroke="#A0A0A0" stroke-width="0.60" stroke-linecap="square"/>
+    <path d="M159.44 246.87 L220.31 61.68" fill="none" stroke="#A0A0A0" stroke-width="2.60" stroke-linecap="square"/>
+    <path d="M190.05 249.32 L220.95 55.63" fill="none" stroke="#A0A0A0" stroke-width="0.60" stroke-linecap="square"/>
+    <path d="M228.32 251.90 L230.01 45.83" fill="none" stroke="#A0A0A0" stroke-width="0.80" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#s032-tile)" id="s032-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">H-v3a3 · wire · wire-a-bands.svg</title>
+  <!-- 透视条带四边形 + 消点直线 -->
+  <defs>
+    <clipPath id="s016-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#s016-tile)" id="s016-wire-under">
+    <polygon points="-60.71,251.36 247.55,249.79 244.69,213.52 -8.45,215.07" fill="none" stroke="#8A8A8A" stroke-width="5.15" stroke-linejoin="miter"/>
+    <path d="M-60.71 251.36 L244.69 213.52" fill="none" stroke="#C4C4C4" stroke-width="2.39" stroke-linecap="square"/>
+    <polygon points="-9.26,213.82 243.23,215.86 247.52,174.25 32.98,181.79" fill="none" stroke="#B0B0B0" stroke-width="4.52" stroke-linejoin="miter"/>
+    <polygon points="35.88,176.94 243.32,178.17 240.51,139.14 89.78,140.18" fill="none" stroke="#8A8A8A" stroke-width="3.72" stroke-linejoin="miter"/>
+    <path d="M35.88 176.94 L240.51 139.14" fill="none" stroke="#C4C4C4" stroke-width="1.68" stroke-linecap="square"/>
+    <path d="M243.32 178.17 L89.78 140.18" fill="none" stroke="#D8D8D8" stroke-width="3.14" stroke-linecap="square"/>
+    <polygon points="85.53,143.84 248.30,142.97 245.89,103.67 131.62,109.97" fill="none" stroke="#B0B0B0" stroke-width="3.37" stroke-linejoin="miter"/>
+    <polygon points="132.52,105.89 246.70,104.73 241.84,70.60 187.00,73.08" fill="none" stroke="#8A8A8A" stroke-width="2.36" stroke-linejoin="miter"/>
+    <path d="M132.52 105.89 L241.84 70.60" fill="none" stroke="#C4C4C4" stroke-width="2.72" stroke-linecap="square"/>
+    <path d="M25.56 242.01 L164.19 46.56" fill="none" stroke="#A0A0A0" stroke-width="1.90" stroke-linecap="square"/>
+    <path d="M53.01 249.09 L180.06 54.39" fill="none" stroke="#A0A0A0" stroke-width="0.90" stroke-linecap="square"/>
+    <path d="M94.46 244.70 L185.08 63.99" fill="none" stroke="#A0A0A0" stroke-width="1.90" stroke-linecap="square"/>
+    <path d="M129.13 243.18 L199.93 73.62" fill="none" stroke="#A0A0A0" stroke-width="0.60" stroke-linecap="square"/>
+    <path d="M159.44 246.87 L220.31 61.68" fill="none" stroke="#A0A0A0" stroke-width="2.60" stroke-linecap="square"/>
+    <path d="M190.05 249.32 L220.95 55.63" fill="none" stroke="#A0A0A0" stroke-width="0.60" stroke-linecap="square"/>
+    <path d="M228.32 251.90 L230.01 45.83" fill="none" stroke="#A0A0A0" stroke-width="0.80" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#s016-tile)" id="s016-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · A Perspective bands</text><text x="90.0" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">透视条带四边形</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">H-v3a3 · wire · wire-b-shards.svg</title>
+  <!-- 碎裂倾斜四边形 + 粗细不定射线 -->
+  <defs>
+    <clipPath id="c1-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#c1-tile)" id="c1-wire-under">
+    <polygon points="33.32,229.53 235.43,231.98 194.49,155.89 10.63,176.41" fill="none" stroke="#8A8A8A" stroke-width="3.89" stroke-linejoin="miter"/>
+    <polygon points="61.83,187.67 214.79,153.78 200.16,104.08 100.88,122.05" fill="none" stroke="#A3A3A3" stroke-width="1.54" stroke-linejoin="miter"/>
+    <polygon points="126.43,122.71 206.21,83.52 232.20,40.61 150.36,68.26" fill="none" stroke="#6E6E6E" stroke-width="4.09" stroke-linejoin="miter"/>
+    <polygon points="54.93,133.41 123.85,95.97 117.13,36.04 52.42,69.11" fill="none" stroke="#B0B0B0" stroke-width="3.22" stroke-linejoin="miter"/>
+    <polygon points="166.84,191.00 249.35,152.76 224.98,109.31 176.65,140.10" fill="none" stroke="#7A7A7A" stroke-width="2.82" stroke-linejoin="miter"/>
+    <path d="M0.00 240.00 L200.00 50.00" fill="none" stroke="#9A9A9A" stroke-width="0.70" stroke-linecap="square"/>
+    <path d="M40.00 255.00 L230.00 80.00" fill="none" stroke="#C0C0C0" stroke-width="3.20" stroke-linecap="square"/>
+    <path d="M120.00 255.00 L240.00 30.00" fill="none" stroke="#888888" stroke-width="1.40" stroke-linecap="square"/>
+    <path d="M-10.00 180.00 L180.00 20.00" fill="none" stroke="#D0D0D0" stroke-width="4.00" stroke-linecap="square"/>
+    <path d="M60.00 200.00 L250.00 120.00" fill="none" stroke="#777777" stroke-width="0.90" stroke-linecap="square"/>
+    <path d="M20.00 100.00 L160.00 10.00" fill="none" stroke="#A8A8A8" stroke-width="2.10" stroke-linecap="square"/>
+    <path d="M90.00 230.00 L210.00 160.00" fill="none" stroke="#B8B8B8" stroke-width="2.60" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#c1-tile)" id="c1-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">H-v3a3 · wire · wire-b-shards.svg</title>
+  <!-- 碎裂倾斜四边形 + 粗细不定射线 -->
+  <defs>
+    <clipPath id="s164-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#s164-tile)" id="s164-wire-under">
+    <polygon points="33.32,229.53 235.43,231.98 194.49,155.89 10.63,176.41" fill="none" stroke="#8A8A8A" stroke-width="3.89" stroke-linejoin="miter"/>
+    <polygon points="61.83,187.67 214.79,153.78 200.16,104.08 100.88,122.05" fill="none" stroke="#A3A3A3" stroke-width="1.54" stroke-linejoin="miter"/>
+    <polygon points="126.43,122.71 206.21,83.52 232.20,40.61 150.36,68.26" fill="none" stroke="#6E6E6E" stroke-width="4.09" stroke-linejoin="miter"/>
+    <polygon points="54.93,133.41 123.85,95.97 117.13,36.04 52.42,69.11" fill="none" stroke="#B0B0B0" stroke-width="3.22" stroke-linejoin="miter"/>
+    <polygon points="166.84,191.00 249.35,152.76 224.98,109.31 176.65,140.10" fill="none" stroke="#7A7A7A" stroke-width="2.82" stroke-linejoin="miter"/>
+    <path d="M0.00 240.00 L200.00 50.00" fill="none" stroke="#9A9A9A" stroke-width="0.70" stroke-linecap="square"/>
+    <path d="M40.00 255.00 L230.00 80.00" fill="none" stroke="#C0C0C0" stroke-width="3.20" stroke-linecap="square"/>
+    <path d="M120.00 255.00 L240.00 30.00" fill="none" stroke="#888888" stroke-width="1.40" stroke-linecap="square"/>
+    <path d="M-10.00 180.00 L180.00 20.00" fill="none" stroke="#D0D0D0" stroke-width="4.00" stroke-linecap="square"/>
+    <path d="M60.00 200.00 L250.00 120.00" fill="none" stroke="#777777" stroke-width="0.90" stroke-linecap="square"/>
+    <path d="M20.00 100.00 L160.00 10.00" fill="none" stroke="#A8A8A8" stroke-width="2.10" stroke-linecap="square"/>
+    <path d="M90.00 230.00 L210.00 160.00" fill="none" stroke="#B8B8B8" stroke-width="2.60" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#s164-tile)" id="s164-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">H-v3a3 · wire · wire-b-shards.svg</title>
+  <!-- 碎裂倾斜四边形 + 粗细不定射线 -->
+  <defs>
+    <clipPath id="s132-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#s132-tile)" id="s132-wire-under">
+    <polygon points="33.32,229.53 235.43,231.98 194.49,155.89 10.63,176.41" fill="none" stroke="#8A8A8A" stroke-width="3.89" stroke-linejoin="miter"/>
+    <polygon points="61.83,187.67 214.79,153.78 200.16,104.08 100.88,122.05" fill="none" stroke="#A3A3A3" stroke-width="1.54" stroke-linejoin="miter"/>
+    <polygon points="126.43,122.71 206.21,83.52 232.20,40.61 150.36,68.26" fill="none" stroke="#6E6E6E" stroke-width="4.09" stroke-linejoin="miter"/>
+    <polygon points="54.93,133.41 123.85,95.97 117.13,36.04 52.42,69.11" fill="none" stroke="#B0B0B0" stroke-width="3.22" stroke-linejoin="miter"/>
+    <polygon points="166.84,191.00 249.35,152.76 224.98,109.31 176.65,140.10" fill="none" stroke="#7A7A7A" stroke-width="2.82" stroke-linejoin="miter"/>
+    <path d="M0.00 240.00 L200.00 50.00" fill="none" stroke="#9A9A9A" stroke-width="0.70" stroke-linecap="square"/>
+    <path d="M40.00 255.00 L230.00 80.00" fill="none" stroke="#C0C0C0" stroke-width="3.20" stroke-linecap="square"/>
+    <path d="M120.00 255.00 L240.00 30.00" fill="none" stroke="#888888" stroke-width="1.40" stroke-linecap="square"/>
+    <path d="M-10.00 180.00 L180.00 20.00" fill="none" stroke="#D0D0D0" stroke-width="4.00" stroke-linecap="square"/>
+    <path d="M60.00 200.00 L250.00 120.00" fill="none" stroke="#777777" stroke-width="0.90" stroke-linecap="square"/>
+    <path d="M20.00 100.00 L160.00 10.00" fill="none" stroke="#A8A8A8" stroke-width="2.10" stroke-linecap="square"/>
+    <path d="M90.00 230.00 L210.00 160.00" fill="none" stroke="#B8B8B8" stroke-width="2.60" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#s132-tile)" id="s132-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">H-v3a3 · wire · wire-b-shards.svg</title>
+  <!-- 碎裂倾斜四边形 + 粗细不定射线 -->
+  <defs>
+    <clipPath id="s116-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#s116-tile)" id="s116-wire-under">
+    <polygon points="33.32,229.53 235.43,231.98 194.49,155.89 10.63,176.41" fill="none" stroke="#8A8A8A" stroke-width="3.89" stroke-linejoin="miter"/>
+    <polygon points="61.83,187.67 214.79,153.78 200.16,104.08 100.88,122.05" fill="none" stroke="#A3A3A3" stroke-width="1.54" stroke-linejoin="miter"/>
+    <polygon points="126.43,122.71 206.21,83.52 232.20,40.61 150.36,68.26" fill="none" stroke="#6E6E6E" stroke-width="4.09" stroke-linejoin="miter"/>
+    <polygon points="54.93,133.41 123.85,95.97 117.13,36.04 52.42,69.11" fill="none" stroke="#B0B0B0" stroke-width="3.22" stroke-linejoin="miter"/>
+    <polygon points="166.84,191.00 249.35,152.76 224.98,109.31 176.65,140.10" fill="none" stroke="#7A7A7A" stroke-width="2.82" stroke-linejoin="miter"/>
+    <path d="M0.00 240.00 L200.00 50.00" fill="none" stroke="#9A9A9A" stroke-width="0.70" stroke-linecap="square"/>
+    <path d="M40.00 255.00 L230.00 80.00" fill="none" stroke="#C0C0C0" stroke-width="3.20" stroke-linecap="square"/>
+    <path d="M120.00 255.00 L240.00 30.00" fill="none" stroke="#888888" stroke-width="1.40" stroke-linecap="square"/>
+    <path d="M-10.00 180.00 L180.00 20.00" fill="none" stroke="#D0D0D0" stroke-width="4.00" stroke-linecap="square"/>
+    <path d="M60.00 200.00 L250.00 120.00" fill="none" stroke="#777777" stroke-width="0.90" stroke-linecap="square"/>
+    <path d="M20.00 100.00 L160.00 10.00" fill="none" stroke="#A8A8A8" stroke-width="2.10" stroke-linecap="square"/>
+    <path d="M90.00 230.00 L210.00 160.00" fill="none" stroke="#B8B8B8" stroke-width="2.60" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#s116-tile)" id="s116-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · B Shard quads</text><text x="592.6666666666667" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="592.6666666666667" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">碎裂倾斜四边形 · 已启用</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title">H-v3a3 · wire · wire-c-cage.svg</title>
+  <!-- 变形透视网格笼 + 不规则切割线 -->
+  <defs>
+    <clipPath id="c2-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#c2-tile)" id="c2-wire-under">
+    <polygon points="126.70,47.06 158.67,41.22 134.16,95.06 97.03,102.23" fill="none" stroke="#7A7A7A" stroke-width="1.26" stroke-linejoin="miter"/>
+    <polygon points="158.67,41.22 186.52,43.13 175.19,93.58 134.16,95.06" fill="none" stroke="#B5B5B5" stroke-width="1.70" stroke-linejoin="miter"/>
+    <polygon points="186.52,43.13 218.59,34.49 205.64,87.97 175.19,93.58" fill="none" stroke="#7A7A7A" stroke-width="1.13" stroke-linejoin="miter"/>
+    <polygon points="218.59,34.49 245.52,34.94 244.46,82.92 205.64,87.97" fill="none" stroke="#B5B5B5" stroke-width="1.61" stroke-linejoin="miter"/>
+    <polygon points="97.03,102.23 134.16,95.06 111.51,150.77 69.08,152.89" fill="none" stroke="#B5B5B5" stroke-width="1.45" stroke-linejoin="miter"/>
+    <polygon points="134.16,95.06 175.19,93.58 160.78,145.44 111.51,150.77" fill="none" stroke="#7A7A7A" stroke-width="1.42" stroke-linejoin="miter"/>
+    <polygon points="175.19,93.58 205.64,87.97 202.56,138.94 160.78,145.44" fill="none" stroke="#B5B5B5" stroke-width="2.44" stroke-linejoin="miter"/>
+    <polygon points="205.64,87.97 244.46,82.92 240.56,142.84 202.56,138.94" fill="none" stroke="#7A7A7A" stroke-width="2.01" stroke-linejoin="miter"/>
+    <polygon points="69.08,152.89 111.51,150.77 94.59,202.50 36.84,201.21" fill="none" stroke="#7A7A7A" stroke-width="2.04" stroke-linejoin="miter"/>
+    <polygon points="111.51,150.77 160.78,145.44 138.48,196.07 94.59,202.50" fill="none" stroke="#B5B5B5" stroke-width="1.79" stroke-linejoin="miter"/>
+    <polygon points="160.78,145.44 202.56,138.94 191.30,192.68 138.48,196.07" fill="none" stroke="#7A7A7A" stroke-width="2.19" stroke-linejoin="miter"/>
+    <polygon points="202.56,138.94 240.56,142.84 240.56,191.70 191.30,192.68" fill="none" stroke="#B5B5B5" stroke-width="2.73" stroke-linejoin="miter"/>
+    <polygon points="36.84,201.21 94.59,202.50 65.85,249.88 8.04,255.15" fill="none" stroke="#B5B5B5" stroke-width="1.68" stroke-linejoin="miter"/>
+    <polygon points="94.59,202.50 138.48,196.07 123.33,252.98 65.85,249.88" fill="none" stroke="#7A7A7A" stroke-width="1.15" stroke-linejoin="miter"/>
+    <polygon points="138.48,196.07 191.30,192.68 189.47,247.48 123.33,252.98" fill="none" stroke="#B5B5B5" stroke-width="2.06" stroke-linejoin="miter"/>
+    <polygon points="191.30,192.68 240.56,191.70 242.24,241.19 189.47,247.48" fill="none" stroke="#7A7A7A" stroke-width="1.83" stroke-linejoin="miter"/>
+    <path d="M69.08 152.89 L97.03 102.23" fill="none" stroke="#D0D0D0" stroke-width="4.33" stroke-linecap="square"/>
+    <path d="M138.48 196.07 L205.64 87.97" fill="none" stroke="#D0D0D0" stroke-width="3.77" stroke-linecap="square"/>
+    <path d="M36.84 201.21 L245.52 34.94" fill="none" stroke="#D0D0D0" stroke-width="4.31" stroke-linecap="square"/>
+    <path d="M202.56 138.94 L202.56 138.94" fill="none" stroke="#D0D0D0" stroke-width="4.36" stroke-linecap="square"/>
+    <path d="M138.48 196.07 L240.56 191.70" fill="none" stroke="#D0D0D0" stroke-width="4.40" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#c2-tile)" id="c2-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title">H-v3a3 · wire · wire-c-cage.svg</title>
+  <!-- 变形透视网格笼 + 不规则切割线 -->
+  <defs>
+    <clipPath id="s264-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#s264-tile)" id="s264-wire-under">
+    <polygon points="126.70,47.06 158.67,41.22 134.16,95.06 97.03,102.23" fill="none" stroke="#7A7A7A" stroke-width="1.26" stroke-linejoin="miter"/>
+    <polygon points="158.67,41.22 186.52,43.13 175.19,93.58 134.16,95.06" fill="none" stroke="#B5B5B5" stroke-width="1.70" stroke-linejoin="miter"/>
+    <polygon points="186.52,43.13 218.59,34.49 205.64,87.97 175.19,93.58" fill="none" stroke="#7A7A7A" stroke-width="1.13" stroke-linejoin="miter"/>
+    <polygon points="218.59,34.49 245.52,34.94 244.46,82.92 205.64,87.97" fill="none" stroke="#B5B5B5" stroke-width="1.61" stroke-linejoin="miter"/>
+    <polygon points="97.03,102.23 134.16,95.06 111.51,150.77 69.08,152.89" fill="none" stroke="#B5B5B5" stroke-width="1.45" stroke-linejoin="miter"/>
+    <polygon points="134.16,95.06 175.19,93.58 160.78,145.44 111.51,150.77" fill="none" stroke="#7A7A7A" stroke-width="1.42" stroke-linejoin="miter"/>
+    <polygon points="175.19,93.58 205.64,87.97 202.56,138.94 160.78,145.44" fill="none" stroke="#B5B5B5" stroke-width="2.44" stroke-linejoin="miter"/>
+    <polygon points="205.64,87.97 244.46,82.92 240.56,142.84 202.56,138.94" fill="none" stroke="#7A7A7A" stroke-width="2.01" stroke-linejoin="miter"/>
+    <polygon points="69.08,152.89 111.51,150.77 94.59,202.50 36.84,201.21" fill="none" stroke="#7A7A7A" stroke-width="2.04" stroke-linejoin="miter"/>
+    <polygon points="111.51,150.77 160.78,145.44 138.48,196.07 94.59,202.50" fill="none" stroke="#B5B5B5" stroke-width="1.79" stroke-linejoin="miter"/>
+    <polygon points="160.78,145.44 202.56,138.94 191.30,192.68 138.48,196.07" fill="none" stroke="#7A7A7A" stroke-width="2.19" stroke-linejoin="miter"/>
+    <polygon points="202.56,138.94 240.56,142.84 240.56,191.70 191.30,192.68" fill="none" stroke="#B5B5B5" stroke-width="2.73" stroke-linejoin="miter"/>
+    <polygon points="36.84,201.21 94.59,202.50 65.85,249.88 8.04,255.15" fill="none" stroke="#B5B5B5" stroke-width="1.68" stroke-linejoin="miter"/>
+    <polygon points="94.59,202.50 138.48,196.07 123.33,252.98 65.85,249.88" fill="none" stroke="#7A7A7A" stroke-width="1.15" stroke-linejoin="miter"/>
+    <polygon points="138.48,196.07 191.30,192.68 189.47,247.48 123.33,252.98" fill="none" stroke="#B5B5B5" stroke-width="2.06" stroke-linejoin="miter"/>
+    <polygon points="191.30,192.68 240.56,191.70 242.24,241.19 189.47,247.48" fill="none" stroke="#7A7A7A" stroke-width="1.83" stroke-linejoin="miter"/>
+    <path d="M69.08 152.89 L97.03 102.23" fill="none" stroke="#D0D0D0" stroke-width="4.33" stroke-linecap="square"/>
+    <path d="M138.48 196.07 L205.64 87.97" fill="none" stroke="#D0D0D0" stroke-width="3.77" stroke-linecap="square"/>
+    <path d="M36.84 201.21 L245.52 34.94" fill="none" stroke="#D0D0D0" stroke-width="4.31" stroke-linecap="square"/>
+    <path d="M202.56 138.94 L202.56 138.94" fill="none" stroke="#D0D0D0" stroke-width="4.36" stroke-linecap="square"/>
+    <path d="M138.48 196.07 L240.56 191.70" fill="none" stroke="#D0D0D0" stroke-width="4.40" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#s264-tile)" id="s264-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title">H-v3a3 · wire · wire-c-cage.svg</title>
+  <!-- 变形透视网格笼 + 不规则切割线 -->
+  <defs>
+    <clipPath id="s232-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#s232-tile)" id="s232-wire-under">
+    <polygon points="126.70,47.06 158.67,41.22 134.16,95.06 97.03,102.23" fill="none" stroke="#7A7A7A" stroke-width="1.26" stroke-linejoin="miter"/>
+    <polygon points="158.67,41.22 186.52,43.13 175.19,93.58 134.16,95.06" fill="none" stroke="#B5B5B5" stroke-width="1.70" stroke-linejoin="miter"/>
+    <polygon points="186.52,43.13 218.59,34.49 205.64,87.97 175.19,93.58" fill="none" stroke="#7A7A7A" stroke-width="1.13" stroke-linejoin="miter"/>
+    <polygon points="218.59,34.49 245.52,34.94 244.46,82.92 205.64,87.97" fill="none" stroke="#B5B5B5" stroke-width="1.61" stroke-linejoin="miter"/>
+    <polygon points="97.03,102.23 134.16,95.06 111.51,150.77 69.08,152.89" fill="none" stroke="#B5B5B5" stroke-width="1.45" stroke-linejoin="miter"/>
+    <polygon points="134.16,95.06 175.19,93.58 160.78,145.44 111.51,150.77" fill="none" stroke="#7A7A7A" stroke-width="1.42" stroke-linejoin="miter"/>
+    <polygon points="175.19,93.58 205.64,87.97 202.56,138.94 160.78,145.44" fill="none" stroke="#B5B5B5" stroke-width="2.44" stroke-linejoin="miter"/>
+    <polygon points="205.64,87.97 244.46,82.92 240.56,142.84 202.56,138.94" fill="none" stroke="#7A7A7A" stroke-width="2.01" stroke-linejoin="miter"/>
+    <polygon points="69.08,152.89 111.51,150.77 94.59,202.50 36.84,201.21" fill="none" stroke="#7A7A7A" stroke-width="2.04" stroke-linejoin="miter"/>
+    <polygon points="111.51,150.77 160.78,145.44 138.48,196.07 94.59,202.50" fill="none" stroke="#B5B5B5" stroke-width="1.79" stroke-linejoin="miter"/>
+    <polygon points="160.78,145.44 202.56,138.94 191.30,192.68 138.48,196.07" fill="none" stroke="#7A7A7A" stroke-width="2.19" stroke-linejoin="miter"/>
+    <polygon points="202.56,138.94 240.56,142.84 240.56,191.70 191.30,192.68" fill="none" stroke="#B5B5B5" stroke-width="2.73" stroke-linejoin="miter"/>
+    <polygon points="36.84,201.21 94.59,202.50 65.85,249.88 8.04,255.15" fill="none" stroke="#B5B5B5" stroke-width="1.68" stroke-linejoin="miter"/>
+    <polygon points="94.59,202.50 138.48,196.07 123.33,252.98 65.85,249.88" fill="none" stroke="#7A7A7A" stroke-width="1.15" stroke-linejoin="miter"/>
+    <polygon points="138.48,196.07 191.30,192.68 189.47,247.48 123.33,252.98" fill="none" stroke="#B5B5B5" stroke-width="2.06" stroke-linejoin="miter"/>
+    <polygon points="191.30,192.68 240.56,191.70 242.24,241.19 189.47,247.48" fill="none" stroke="#7A7A7A" stroke-width="1.83" stroke-linejoin="miter"/>
+    <path d="M69.08 152.89 L97.03 102.23" fill="none" stroke="#D0D0D0" stroke-width="4.33" stroke-linecap="square"/>
+    <path d="M138.48 196.07 L205.64 87.97" fill="none" stroke="#D0D0D0" stroke-width="3.77" stroke-linecap="square"/>
+    <path d="M36.84 201.21 L245.52 34.94" fill="none" stroke="#D0D0D0" stroke-width="4.31" stroke-linecap="square"/>
+    <path d="M202.56 138.94 L202.56 138.94" fill="none" stroke="#D0D0D0" stroke-width="4.36" stroke-linecap="square"/>
+    <path d="M138.48 196.07 L240.56 191.70" fill="none" stroke="#D0D0D0" stroke-width="4.40" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#s232-tile)" id="s232-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title">H-v3a3 · wire · wire-c-cage.svg</title>
+  <!-- 变形透视网格笼 + 不规则切割线 -->
+  <defs>
+    <clipPath id="s216-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0D0D0D"/>
+  <g clip-path="url(#s216-tile)" id="s216-wire-under">
+    <polygon points="126.70,47.06 158.67,41.22 134.16,95.06 97.03,102.23" fill="none" stroke="#7A7A7A" stroke-width="1.26" stroke-linejoin="miter"/>
+    <polygon points="158.67,41.22 186.52,43.13 175.19,93.58 134.16,95.06" fill="none" stroke="#B5B5B5" stroke-width="1.70" stroke-linejoin="miter"/>
+    <polygon points="186.52,43.13 218.59,34.49 205.64,87.97 175.19,93.58" fill="none" stroke="#7A7A7A" stroke-width="1.13" stroke-linejoin="miter"/>
+    <polygon points="218.59,34.49 245.52,34.94 244.46,82.92 205.64,87.97" fill="none" stroke="#B5B5B5" stroke-width="1.61" stroke-linejoin="miter"/>
+    <polygon points="97.03,102.23 134.16,95.06 111.51,150.77 69.08,152.89" fill="none" stroke="#B5B5B5" stroke-width="1.45" stroke-linejoin="miter"/>
+    <polygon points="134.16,95.06 175.19,93.58 160.78,145.44 111.51,150.77" fill="none" stroke="#7A7A7A" stroke-width="1.42" stroke-linejoin="miter"/>
+    <polygon points="175.19,93.58 205.64,87.97 202.56,138.94 160.78,145.44" fill="none" stroke="#B5B5B5" stroke-width="2.44" stroke-linejoin="miter"/>
+    <polygon points="205.64,87.97 244.46,82.92 240.56,142.84 202.56,138.94" fill="none" stroke="#7A7A7A" stroke-width="2.01" stroke-linejoin="miter"/>
+    <polygon points="69.08,152.89 111.51,150.77 94.59,202.50 36.84,201.21" fill="none" stroke="#7A7A7A" stroke-width="2.04" stroke-linejoin="miter"/>
+    <polygon points="111.51,150.77 160.78,145.44 138.48,196.07 94.59,202.50" fill="none" stroke="#B5B5B5" stroke-width="1.79" stroke-linejoin="miter"/>
+    <polygon points="160.78,145.44 202.56,138.94 191.30,192.68 138.48,196.07" fill="none" stroke="#7A7A7A" stroke-width="2.19" stroke-linejoin="miter"/>
+    <polygon points="202.56,138.94 240.56,142.84 240.56,191.70 191.30,192.68" fill="none" stroke="#B5B5B5" stroke-width="2.73" stroke-linejoin="miter"/>
+    <polygon points="36.84,201.21 94.59,202.50 65.85,249.88 8.04,255.15" fill="none" stroke="#B5B5B5" stroke-width="1.68" stroke-linejoin="miter"/>
+    <polygon points="94.59,202.50 138.48,196.07 123.33,252.98 65.85,249.88" fill="none" stroke="#7A7A7A" stroke-width="1.15" stroke-linejoin="miter"/>
+    <polygon points="138.48,196.07 191.30,192.68 189.47,247.48 123.33,252.98" fill="none" stroke="#B5B5B5" stroke-width="2.06" stroke-linejoin="miter"/>
+    <polygon points="191.30,192.68 240.56,191.70 242.24,241.19 189.47,247.48" fill="none" stroke="#7A7A7A" stroke-width="1.83" stroke-linejoin="miter"/>
+    <path d="M69.08 152.89 L97.03 102.23" fill="none" stroke="#D0D0D0" stroke-width="4.33" stroke-linecap="square"/>
+    <path d="M138.48 196.07 L205.64 87.97" fill="none" stroke="#D0D0D0" stroke-width="3.77" stroke-linecap="square"/>
+    <path d="M36.84 201.21 L245.52 34.94" fill="none" stroke="#D0D0D0" stroke-width="4.31" stroke-linecap="square"/>
+    <path d="M202.56 138.94 L202.56 138.94" fill="none" stroke="#D0D0D0" stroke-width="4.36" stroke-linecap="square"/>
+    <path d="M138.48 196.07 L240.56 191.70" fill="none" stroke="#D0D0D0" stroke-width="4.40" stroke-linecap="square"/>
+  </g>
+  <g clip-path="url(#s216-tile)" id="s216-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · C Warped cage</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">变形网格笼</text></svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-tilt · 细等宽横栅</title>
+  <!-- 等宽细栅 ~3px；工业刻度感，远看仍接近纯墨底 -->
+  <defs>
+    <clipPath id="a_fine_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#a_fine_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="3.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="9.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="15.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="21.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="27.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="33.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="39.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="45.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="51.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="57.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="63.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="69.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="75.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="81.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="87.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="93.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="99.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="105.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="111.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="117.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="123.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="129.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="135.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="141.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="147.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="153.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="159.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="165.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="171.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="177.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="183.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="189.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="195.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="201.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="207.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="213.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="219.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="225.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="231.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="237.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="243.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="249.00" width="256" height="3.00" fill="#1C1C1C"/>
+    <rect y="255.00" width="256" height="1.00" fill="#1C1C1C"/>
+  </g>
+  <g clip-path="url(#a_fine_equal)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

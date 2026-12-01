@@ -1,0 +1,385 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="726" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="666" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">H-tilt · 右上角辐射角宽渐变</title>
+  <!-- 从右上角向外散射，角宽粗→细，和青标叠压方向对冲 -->
+  <defs>
+    <clipPath id="c0-radial_f_tr_burst"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#c0-radial_f_tr_burst)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L206.28 776.96 L102.85 761.04 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L2.38 731.75 L-86.34 693.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-169.77 644.29 L-240.66 590.79 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-305.17 529.76 L-357.72 468.27 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-403.78 401.78 L-439.38 338.09 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-469.03 271.43 L-490.24 209.95 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-506.39 146.95 L-516.30 90.71 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-522.18 33.91 L-523.99 -15.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-522.77 -64.40 L-519.42 -105.52 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-513.95 -146.40 L-508.00 -179.18 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-500.70 -211.69 L-494.22 -236.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-486.97 -260.56 L-481.54 -277.15 Z"/>
+  </g>
+  <g clip-path="url(#c0-radial_f_tr_burst)" id="c0-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">H-tilt · 右上角辐射角宽渐变</title>
+  <!-- 从右上角向外散射，角宽粗→细，和青标叠压方向对冲 -->
+  <defs>
+    <clipPath id="s064-radial_f_tr_burst"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s064-radial_f_tr_burst)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L206.28 776.96 L102.85 761.04 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L2.38 731.75 L-86.34 693.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-169.77 644.29 L-240.66 590.79 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-305.17 529.76 L-357.72 468.27 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-403.78 401.78 L-439.38 338.09 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-469.03 271.43 L-490.24 209.95 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-506.39 146.95 L-516.30 90.71 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-522.18 33.91 L-523.99 -15.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-522.77 -64.40 L-519.42 -105.52 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-513.95 -146.40 L-508.00 -179.18 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-500.70 -211.69 L-494.22 -236.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-486.97 -260.56 L-481.54 -277.15 Z"/>
+  </g>
+  <g clip-path="url(#s064-radial_f_tr_burst)" id="s064-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">H-tilt · 右上角辐射角宽渐变</title>
+  <!-- 从右上角向外散射，角宽粗→细，和青标叠压方向对冲 -->
+  <defs>
+    <clipPath id="s032-radial_f_tr_burst"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s032-radial_f_tr_burst)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L206.28 776.96 L102.85 761.04 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L2.38 731.75 L-86.34 693.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-169.77 644.29 L-240.66 590.79 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-305.17 529.76 L-357.72 468.27 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-403.78 401.78 L-439.38 338.09 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-469.03 271.43 L-490.24 209.95 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-506.39 146.95 L-516.30 90.71 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-522.18 33.91 L-523.99 -15.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-522.77 -64.40 L-519.42 -105.52 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-513.95 -146.40 L-508.00 -179.18 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-500.70 -211.69 L-494.22 -236.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-486.97 -260.56 L-481.54 -277.15 Z"/>
+  </g>
+  <g clip-path="url(#s032-radial_f_tr_burst)" id="s032-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">H-tilt · 右上角辐射角宽渐变</title>
+  <!-- 从右上角向外散射，角宽粗→细，和青标叠压方向对冲 -->
+  <defs>
+    <clipPath id="s016-radial_f_tr_burst"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s016-radial_f_tr_burst)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L206.28 776.96 L102.85 761.04 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L2.38 731.75 L-86.34 693.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-169.77 644.29 L-240.66 590.79 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-305.17 529.76 L-357.72 468.27 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-403.78 401.78 L-439.38 338.09 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-469.03 271.43 L-490.24 209.95 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-506.39 146.95 L-516.30 90.71 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-522.18 33.91 L-523.99 -15.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-522.77 -64.40 L-519.42 -105.52 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-513.95 -146.40 L-508.00 -179.18 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-500.70 -211.69 L-494.22 -236.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-486.97 -260.56 L-481.54 -277.15 Z"/>
+  </g>
+  <g clip-path="url(#s016-radial_f_tr_burst)" id="s016-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · F TR thick→thin</text><text x="90.0" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">原版角宽粗→细</text><rect x="814" y="150" width="726" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="844" y="190" width="666" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">ui-ux-next-kit 标志 · 右上角径向栅（角宽反转）</title>
+  <!-- H-v3a3 + F TR corner 扫角不变；角宽 Thin→thick（粗细反转） -->
+  <defs>
+    <clipPath id="c1-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#c1-tile)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L186.75 1000.10 L164.52 997.91 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L142.34 995.24 L110.20 990.49 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L78.22 984.72 L36.56 975.61 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-4.69 964.78 L-55.08 949.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-104.58 930.65 L-162.28 905.47 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-218.31 876.79 L-281.03 839.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-340.91 797.31 L-405.26 744.50 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-465.10 686.64 L-526.40 616.18 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-581.02 540.43 L-633.24 451.03 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-676.15 356.81 L-712.05 248.95 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-735.77 137.78 L-747.42 14.52 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-744.10 -109.25 L-723.73 -241.63 Z"/>
+  </g>
+  <g clip-path="url(#c1-tile)" id="c1-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="844" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">ui-ux-next-kit 标志 · 右上角径向栅（角宽反转）</title>
+  <!-- H-v3a3 + F TR corner 扫角不变；角宽 Thin→thick（粗细反转） -->
+  <defs>
+    <clipPath id="s164-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s164-tile)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L186.75 1000.10 L164.52 997.91 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L142.34 995.24 L110.20 990.49 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L78.22 984.72 L36.56 975.61 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-4.69 964.78 L-55.08 949.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-104.58 930.65 L-162.28 905.47 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-218.31 876.79 L-281.03 839.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-340.91 797.31 L-405.26 744.50 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-465.10 686.64 L-526.40 616.18 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-581.02 540.43 L-633.24 451.03 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-676.15 356.81 L-712.05 248.95 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-735.77 137.78 L-747.42 14.52 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-744.10 -109.25 L-723.73 -241.63 Z"/>
+  </g>
+  <g clip-path="url(#s164-tile)" id="s164-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="876" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="934" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">ui-ux-next-kit 标志 · 右上角径向栅（角宽反转）</title>
+  <!-- H-v3a3 + F TR corner 扫角不变；角宽 Thin→thick（粗细反转） -->
+  <defs>
+    <clipPath id="s132-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s132-tile)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L186.75 1000.10 L164.52 997.91 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L142.34 995.24 L110.20 990.49 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L78.22 984.72 L36.56 975.61 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-4.69 964.78 L-55.08 949.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-104.58 930.65 L-162.28 905.47 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-218.31 876.79 L-281.03 839.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-340.91 797.31 L-405.26 744.50 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-465.10 686.64 L-526.40 616.18 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-581.02 540.43 L-633.24 451.03 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-676.15 356.81 L-712.05 248.95 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-735.77 137.78 L-747.42 14.52 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-744.10 -109.25 L-723.73 -241.63 Z"/>
+  </g>
+  <g clip-path="url(#s132-tile)" id="s132-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="950" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="992" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">ui-ux-next-kit 标志 · 右上角径向栅（角宽反转）</title>
+  <!-- H-v3a3 + F TR corner 扫角不变；角宽 Thin→thick（粗细反转） -->
+  <defs>
+    <clipPath id="s116-tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#s116-tile)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L186.75 1000.10 L164.52 997.91 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L142.34 995.24 L110.20 990.49 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L78.22 984.72 L36.56 975.61 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-4.69 964.78 L-55.08 949.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-104.58 930.65 L-162.28 905.47 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-218.31 876.79 L-281.03 839.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-340.91 797.31 L-405.26 744.50 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-465.10 686.64 L-526.40 616.18 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-581.02 540.43 L-633.24 451.03 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-676.15 356.81 L-712.05 248.95 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-735.77 137.78 L-747.42 14.52 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-744.10 -109.25 L-723.73 -241.63 Z"/>
+  </g>
+  <g clip-path="url(#s116-tile)" id="s116-symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1000" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="844.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · F TR thin→thick</text><text x="844.0" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="844.0" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">同扫角·角宽细→粗</text></svg>

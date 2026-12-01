@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">D · Twin Weave — dense abstract</title>
+  <!-- 竖带交汇处断开；浅青横带通栏上压 = 真交织；竖带保留咬合台阶 -->
+  <defs>
+    <clipPath id="outer"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0F766E"/>
+  <g clip-path="url(#outer)">
+    <rect x="12" y="12" width="232" height="232" rx="36" fill="#FFFFFF"/>
+
+    <!-- Vertical deep TOP (step right) -->
+    <path fill="#0F766E" d="M108 12 H164 V68 H188 V96 H164 V108 H108 V96 H84 V68 H108 Z"/>
+    <!-- Vertical deep BOTTOM (step left) -->
+    <path fill="#0F766E" d="M108 148 H164 V160 H188 V188 H164 V244 H108 V188 H84 V160 H108 Z"/>
+
+    <!-- Horizontal bright full-bleed overpass -->
+    <rect x="12" y="108" width="232" height="40" fill="#14B8A6"/>
+  </g>
+</svg>

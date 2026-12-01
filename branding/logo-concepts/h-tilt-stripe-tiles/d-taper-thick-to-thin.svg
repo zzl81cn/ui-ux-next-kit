@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-tilt · 上粗下细渐变栅</title>
+  <!-- 条带由上至下变细；重力/淡出，上半更有材质 -->
+  <defs>
+    <clipPath id="d_taper_thick_to_thin"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#d_taper_thick_to_thin)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="15.52" fill="#262626"/>
+    <rect y="31.03" width="256" height="14.53" fill="#262626"/>
+    <rect y="60.10" width="256" height="13.55" fill="#262626"/>
+    <rect y="87.21" width="256" height="12.57" fill="#262626"/>
+    <rect y="112.36" width="256" height="11.59" fill="#262626"/>
+    <rect y="135.54" width="256" height="10.61" fill="#262626"/>
+    <rect y="156.77" width="256" height="9.63" fill="#262626"/>
+    <rect y="176.04" width="256" height="8.65" fill="#262626"/>
+    <rect y="193.34" width="256" height="7.67" fill="#262626"/>
+    <rect y="208.69" width="256" height="6.69" fill="#262626"/>
+    <rect y="222.07" width="256" height="5.71" fill="#262626"/>
+    <rect y="233.49" width="256" height="4.73" fill="#262626"/>
+    <rect y="242.96" width="256" height="3.75" fill="#262626"/>
+    <rect y="250.46" width="256" height="2.77" fill="#262626"/>
+  </g>
+  <g clip-path="url(#d_taper_thick_to_thin)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

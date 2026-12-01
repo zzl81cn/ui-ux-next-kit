@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">C · Offset Twins — abstract from M3</title>
+  <!-- 双圆角柱错位：最抽象；模块感来自位置关系，无连续 S 折线 -->
+  <defs>
+    <clipPath id="outer"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0F766E"/>
+  <g clip-path="url(#outer)">
+    <!-- Left pillar (slightly larger, sits lower) -->
+    <rect x="28" y="56" width="88" height="172" rx="28" fill="#FFFFFF"/>
+    <!-- Right pillar (narrower, sits higher) -->
+    <rect x="140" y="28" width="80" height="172" rx="28" fill="#FFFFFF"/>
+  </g>
+</svg>

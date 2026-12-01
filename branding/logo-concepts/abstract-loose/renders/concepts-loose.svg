@@ -1,0 +1,417 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c0-title">G · Drift Ribbons — loose abstract</title>
+  <!-- 两条不等宽软带斜交；深带在交点断开，浅带压上 —— 无外框、无台阶齿 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="c0-symbol">
+    <!-- Deep ribbon under, split for weave (~ -22°) -->
+    <g transform="rotate(-22 128 140)">
+      <rect x="28" y="118" width="78" height="48" rx="24" fill="#0F766E"/>
+      <rect x="150" y="118" width="78" height="48" rx="24" fill="#0F766E"/>
+    </g>
+    <!-- Bright ribbon over (~ +34°), longer & thinner -->
+    <g transform="rotate(34 120 120)">
+      <rect x="18" y="108" width="210" height="40" rx="20" fill="#14B8A6"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s064-title">G · Drift Ribbons — loose abstract</title>
+  <!-- 两条不等宽软带斜交；深带在交点断开，浅带压上 —— 无外框、无台阶齿 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s064-symbol">
+    <!-- Deep ribbon under, split for weave (~ -22°) -->
+    <g transform="rotate(-22 128 140)">
+      <rect x="28" y="118" width="78" height="48" rx="24" fill="#0F766E"/>
+      <rect x="150" y="118" width="78" height="48" rx="24" fill="#0F766E"/>
+    </g>
+    <!-- Bright ribbon over (~ +34°), longer & thinner -->
+    <g transform="rotate(34 120 120)">
+      <rect x="18" y="108" width="210" height="40" rx="20" fill="#14B8A6"/>
+    </g>
+  </g>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s032-title">G · Drift Ribbons — loose abstract</title>
+  <!-- 两条不等宽软带斜交；深带在交点断开，浅带压上 —— 无外框、无台阶齿 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s032-symbol">
+    <!-- Deep ribbon under, split for weave (~ -22°) -->
+    <g transform="rotate(-22 128 140)">
+      <rect x="28" y="118" width="78" height="48" rx="24" fill="#0F766E"/>
+      <rect x="150" y="118" width="78" height="48" rx="24" fill="#0F766E"/>
+    </g>
+    <!-- Bright ribbon over (~ +34°), longer & thinner -->
+    <g transform="rotate(34 120 120)">
+      <rect x="18" y="108" width="210" height="40" rx="20" fill="#14B8A6"/>
+    </g>
+  </g>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s016-title">G · Drift Ribbons — loose abstract</title>
+  <!-- 两条不等宽软带斜交；深带在交点断开，浅带压上 —— 无外框、无台阶齿 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s016-symbol">
+    <!-- Deep ribbon under, split for weave (~ -22°) -->
+    <g transform="rotate(-22 128 140)">
+      <rect x="28" y="118" width="78" height="48" rx="24" fill="#0F766E"/>
+      <rect x="150" y="118" width="78" height="48" rx="24" fill="#0F766E"/>
+    </g>
+    <!-- Bright ribbon over (~ +34°), longer & thinner -->
+    <g transform="rotate(34 120 120)">
+      <rect x="18" y="108" width="210" height="40" rx="20" fill="#14B8A6"/>
+    </g>
+  </g>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · G · Drift Ribbons</text><text x="90.0" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="90.0" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">斜交软带，交点真穿压</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c1-title">H · Tilt Stack — loose abstract</title>
+  <!-- 三块软板：角度、大小、圆角全不一致；中空口偏开，拒绝十字/靶心 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="c1-symbol">
+    <!-- Back deep — larger, -16°, open on right like a C -->
+    <g transform="translate(8 48) rotate(-16 100 90)">
+      <path fill="#0F766E" d="
+        M20 20
+        H160 A36 36 0 0 1 196 56
+        V140 A36 36 0 0 1 160 176
+        H48 A28 28 0 0 1 20 148
+        V56 A36 36 0 0 1 56 20
+        H20 Z
+        M72 64
+        H140 A18 18 0 0 1 158 82
+        V118 A18 18 0 0 1 140 136
+        H88 A12 12 0 0 1 76 124
+        V82 A18 18 0 0 1 94 64
+        H72 Z" fill-rule="evenodd"/>
+    </g>
+    <!-- Mid bright — smaller, +14°, solid soft plate -->
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#14B8A6"/>
+    </g>
+    <!-- Front white — smallest, -6°, ovalish window offset -->
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s164-title">H · Tilt Stack — loose abstract</title>
+  <!-- 三块软板：角度、大小、圆角全不一致；中空口偏开，拒绝十字/靶心 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s164-symbol">
+    <!-- Back deep — larger, -16°, open on right like a C -->
+    <g transform="translate(8 48) rotate(-16 100 90)">
+      <path fill="#0F766E" d="
+        M20 20
+        H160 A36 36 0 0 1 196 56
+        V140 A36 36 0 0 1 160 176
+        H48 A28 28 0 0 1 20 148
+        V56 A36 36 0 0 1 56 20
+        H20 Z
+        M72 64
+        H140 A18 18 0 0 1 158 82
+        V118 A18 18 0 0 1 140 136
+        H88 A12 12 0 0 1 76 124
+        V82 A18 18 0 0 1 94 64
+        H72 Z" fill-rule="evenodd"/>
+    </g>
+    <!-- Mid bright — smaller, +14°, solid soft plate -->
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#14B8A6"/>
+    </g>
+    <!-- Front white — smallest, -6°, ovalish window offset -->
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s132-title">H · Tilt Stack — loose abstract</title>
+  <!-- 三块软板：角度、大小、圆角全不一致；中空口偏开，拒绝十字/靶心 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s132-symbol">
+    <!-- Back deep — larger, -16°, open on right like a C -->
+    <g transform="translate(8 48) rotate(-16 100 90)">
+      <path fill="#0F766E" d="
+        M20 20
+        H160 A36 36 0 0 1 196 56
+        V140 A36 36 0 0 1 160 176
+        H48 A28 28 0 0 1 20 148
+        V56 A36 36 0 0 1 56 20
+        H20 Z
+        M72 64
+        H140 A18 18 0 0 1 158 82
+        V118 A18 18 0 0 1 140 136
+        H88 A12 12 0 0 1 76 124
+        V82 A18 18 0 0 1 94 64
+        H72 Z" fill-rule="evenodd"/>
+    </g>
+    <!-- Mid bright — smaller, +14°, solid soft plate -->
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#14B8A6"/>
+    </g>
+    <!-- Front white — smallest, -6°, ovalish window offset -->
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s116-title">H · Tilt Stack — loose abstract</title>
+  <!-- 三块软板：角度、大小、圆角全不一致；中空口偏开，拒绝十字/靶心 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s116-symbol">
+    <!-- Back deep — larger, -16°, open on right like a C -->
+    <g transform="translate(8 48) rotate(-16 100 90)">
+      <path fill="#0F766E" d="
+        M20 20
+        H160 A36 36 0 0 1 196 56
+        V140 A36 36 0 0 1 160 176
+        H48 A28 28 0 0 1 20 148
+        V56 A36 36 0 0 1 56 20
+        H20 Z
+        M72 64
+        H140 A18 18 0 0 1 158 82
+        V118 A18 18 0 0 1 140 136
+        H88 A12 12 0 0 1 76 124
+        V82 A18 18 0 0 1 94 64
+        H72 Z" fill-rule="evenodd"/>
+    </g>
+    <!-- Mid bright — smaller, +14°, solid soft plate -->
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#14B8A6"/>
+    </g>
+    <!-- Front white — smallest, -6°, ovalish window offset -->
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · H · Tilt Stack</text><text x="592.6666666666667" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">微旋错位叠板，开口不对称</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <title id="c2-title">I · Hook Drift — loose abstract</title>
+  <!-- 深软钩 + 浅软舌斜咬合；轮廓全是大圆角，像随手扣上，不走网格 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="c2-symbol">
+    <!-- Deep soft hook — opens up-right, body leans -->
+    <path fill="#0F766E" d="
+      M36 72
+      C36 40 64 20 100 24
+      H168
+      C196 24 216 48 212 76
+      V120
+      C210 140 192 152 172 148
+      H128
+      C116 146 110 136 112 124
+      V108
+      C114 96 124 90 136 92
+      H168
+      C176 94 180 102 178 110
+      V118
+      H210
+      V96
+      C214 52 182 28 140 28
+      H96
+      C56 24 28 52 28 88
+      V176
+      C28 212 56 236 96 236
+      H168
+      C200 238 224 214 224 180
+      V156
+      H192
+      V176
+      C190 196 174 208 156 206
+      H104
+      C80 204 64 186 64 164
+      V72
+      H36 Z"/>
+    <!-- Bright tongue sliding in at a different lean -->
+    <g transform="rotate(18 160 100)">
+      <path fill="#14B8A6" d="
+        M96 48
+        H188
+        A40 40 0 0 1 228 88
+        V148
+        A28 28 0 0 1 200 176
+        H140
+        V144
+        H184
+        A12 12 0 0 0 196 132
+        V100
+        A12 12 0 0 0 184 88
+        H96
+        V48 Z"/>
+    </g>
+  </g>
+</svg>
+</g><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <title id="s264-title">I · Hook Drift — loose abstract</title>
+  <!-- 深软钩 + 浅软舌斜咬合；轮廓全是大圆角，像随手扣上，不走网格 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s264-symbol">
+    <!-- Deep soft hook — opens up-right, body leans -->
+    <path fill="#0F766E" d="
+      M36 72
+      C36 40 64 20 100 24
+      H168
+      C196 24 216 48 212 76
+      V120
+      C210 140 192 152 172 148
+      H128
+      C116 146 110 136 112 124
+      V108
+      C114 96 124 90 136 92
+      H168
+      C176 94 180 102 178 110
+      V118
+      H210
+      V96
+      C214 52 182 28 140 28
+      H96
+      C56 24 28 52 28 88
+      V176
+      C28 212 56 236 96 236
+      H168
+      C200 238 224 214 224 180
+      V156
+      H192
+      V176
+      C190 196 174 208 156 206
+      H104
+      C80 204 64 186 64 164
+      V72
+      H36 Z"/>
+    <!-- Bright tongue sliding in at a different lean -->
+    <g transform="rotate(18 160 100)">
+      <path fill="#14B8A6" d="
+        M96 48
+        H188
+        A40 40 0 0 1 228 88
+        V148
+        A28 28 0 0 1 200 176
+        H140
+        V144
+        H184
+        A12 12 0 0 0 196 132
+        V100
+        A12 12 0 0 0 184 88
+        H96
+        V48 Z"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <title id="s232-title">I · Hook Drift — loose abstract</title>
+  <!-- 深软钩 + 浅软舌斜咬合；轮廓全是大圆角，像随手扣上，不走网格 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s232-symbol">
+    <!-- Deep soft hook — opens up-right, body leans -->
+    <path fill="#0F766E" d="
+      M36 72
+      C36 40 64 20 100 24
+      H168
+      C196 24 216 48 212 76
+      V120
+      C210 140 192 152 172 148
+      H128
+      C116 146 110 136 112 124
+      V108
+      C114 96 124 90 136 92
+      H168
+      C176 94 180 102 178 110
+      V118
+      H210
+      V96
+      C214 52 182 28 140 28
+      H96
+      C56 24 28 52 28 88
+      V176
+      C28 212 56 236 96 236
+      H168
+      C200 238 224 214 224 180
+      V156
+      H192
+      V176
+      C190 196 174 208 156 206
+      H104
+      C80 204 64 186 64 164
+      V72
+      H36 Z"/>
+    <!-- Bright tongue sliding in at a different lean -->
+    <g transform="rotate(18 160 100)">
+      <path fill="#14B8A6" d="
+        M96 48
+        H188
+        A40 40 0 0 1 228 88
+        V148
+        A28 28 0 0 1 200 176
+        H140
+        V144
+        H184
+        A12 12 0 0 0 196 132
+        V100
+        A12 12 0 0 0 184 88
+        H96
+        V48 Z"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <title id="s216-title">I · Hook Drift — loose abstract</title>
+  <!-- 深软钩 + 浅软舌斜咬合；轮廓全是大圆角，像随手扣上，不走网格 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="s216-symbol">
+    <!-- Deep soft hook — opens up-right, body leans -->
+    <path fill="#0F766E" d="
+      M36 72
+      C36 40 64 20 100 24
+      H168
+      C196 24 216 48 212 76
+      V120
+      C210 140 192 152 172 148
+      H128
+      C116 146 110 136 112 124
+      V108
+      C114 96 124 90 136 92
+      H168
+      C176 94 180 102 178 110
+      V118
+      H210
+      V96
+      C214 52 182 28 140 28
+      H96
+      C56 24 28 52 28 88
+      V176
+      C28 212 56 236 96 236
+      H168
+      C200 238 224 214 224 180
+      V156
+      H192
+      V176
+      C190 196 174 208 156 206
+      H104
+      C80 204 64 186 64 164
+      V72
+      H36 Z"/>
+    <!-- Bright tongue sliding in at a different lean -->
+    <g transform="rotate(18 160 100)">
+      <path fill="#14B8A6" d="
+        M96 48
+        H188
+        A40 40 0 0 1 228 88
+        V148
+        A28 28 0 0 1 200 176
+        H140
+        V144
+        H184
+        A12 12 0 0 0 196 132
+        V100
+        A12 12 0 0 0 184 88
+        H96
+        V48 Z"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · I · Hook Drift</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">软钩×斜舌，去网格</text></svg>

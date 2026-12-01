@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-tilt · F×D 右上角外等角</title>
+  <!-- F 原点 (276,-20) + D 等角全圆（可见区呈从右上散开） -->
+  <defs>
+    <clipPath id="tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-236.00 -906.81 L-74.23 -982.25 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L98.18 -1028.44 L276.00 -1044.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L453.82 -1028.44 L626.23 -982.25 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L788.00 -906.81 L934.21 -804.43 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L1060.43 -678.21 L1162.81 -532.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L1238.25 -370.23 L1284.44 -197.82 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L1300.00 -20.00 L1284.44 157.82 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L1238.25 330.23 L1162.81 492.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L1060.43 638.21 L934.21 764.43 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L788.00 866.81 L626.23 942.25 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L453.82 988.44 L276.00 1004.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L98.18 988.44 L-74.23 942.25 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-236.00 866.81 L-382.21 764.43 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-508.43 638.21 L-610.81 492.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-686.25 330.23 L-732.44 157.82 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-748.00 -20.00 L-732.44 -197.82 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-686.25 -370.23 L-610.81 -532.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-508.43 -678.21 L-382.21 -804.43 Z"/>
+  </g>
+  <g clip-path="url(#tile)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

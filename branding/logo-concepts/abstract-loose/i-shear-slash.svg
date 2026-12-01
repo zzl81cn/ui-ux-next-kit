@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">I · Hook Drift — loose abstract</title>
+  <!-- 深软钩 + 浅软舌斜咬合；轮廓全是大圆角，像随手扣上，不走网格 -->
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g id="symbol">
+    <!-- Deep soft hook — opens up-right, body leans -->
+    <path fill="#0F766E" d="
+      M36 72
+      C36 40 64 20 100 24
+      H168
+      C196 24 216 48 212 76
+      V120
+      C210 140 192 152 172 148
+      H128
+      C116 146 110 136 112 124
+      V108
+      C114 96 124 90 136 92
+      H168
+      C176 94 180 102 178 110
+      V118
+      H210
+      V96
+      C214 52 182 28 140 28
+      H96
+      C56 24 28 52 28 88
+      V176
+      C28 212 56 236 96 236
+      H168
+      C200 238 224 214 224 180
+      V156
+      H192
+      V176
+      C190 196 174 208 156 206
+      H104
+      C80 204 64 186 64 164
+      V72
+      H36 Z"/>
+    <!-- Bright tongue sliding in at a different lean -->
+    <g transform="rotate(18 160 100)">
+      <path fill="#14B8A6" d="
+        M96 48
+        H188
+        A40 40 0 0 1 228 88
+        V148
+        A28 28 0 0 1 200 176
+        H140
+        V144
+        H184
+        A12 12 0 0 0 196 132
+        V100
+        A12 12 0 0 0 184 88
+        H96
+        V48 Z"/>
+    </g>
+  </g>
+</svg>

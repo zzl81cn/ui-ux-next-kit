@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-v2c · Tilt Stack — BL flush crop</title>
+  <!-- 贴边到「啃」左下：深板外轮廓压到 x=0 / y=256 边缘 -->
+  <defs>
+    <clipPath id="frame"><rect width="256" height="256"/></clipPath>
+  </defs>
+  <rect width="256" height="256" fill="#0D0D0D"/>
+  <g clip-path="url(#frame)">
+    <g transform="translate(0 256) scale(1.72) translate(0 -256) translate(-18 22)">
+      <g id="symbol">
+        <g transform="translate(8 48) rotate(-16 100 90)">
+          <path fill="#0F766E" fill-rule="evenodd" d="
+            M20 20
+            H160 A36 36 0 0 1 196 56
+            V140 A36 36 0 0 1 160 176
+            H48 A28 28 0 0 1 20 148
+            V56 A36 36 0 0 1 56 20
+            H20 Z
+            M72 64
+            H140 A18 18 0 0 1 158 82
+            V118 A18 18 0 0 1 140 136
+            H88 A12 12 0 0 1 76 124
+            V82 A18 18 0 0 1 94 64
+            H72 Z"/>
+        </g>
+        <g transform="translate(88 8) rotate(14 70 70)">
+          <rect x="0" y="0" width="148" height="148" rx="48" fill="#14B8A6"/>
+        </g>
+        <g transform="translate(118 44) rotate(-6 50 50)">
+          <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+          <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

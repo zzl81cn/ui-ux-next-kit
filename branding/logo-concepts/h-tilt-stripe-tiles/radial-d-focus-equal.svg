@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-tilt · 左下焦点等角辐射</title>
+  <!-- 焦点在板内左下（符号重心附近），等角黑白射线铺满 -->
+  <defs>
+    <clipPath id="radial_d_focus_equal"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#radial_d_focus_equal)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-360.00 -482.82 L-233.62 -541.75 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-98.92 -577.85 L40.00 -590.00 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L178.92 -577.85 L313.62 -541.75 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L440.00 -482.82 L554.23 -402.84 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L652.84 -304.23 L732.82 -190.00 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L791.75 -63.62 L827.85 71.08 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L840.00 210.00 L827.85 348.92 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L791.75 483.62 L732.82 610.00 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L652.84 724.23 L554.23 822.84 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L440.00 902.82 L313.62 961.75 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L178.92 997.85 L40.00 1010.00 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-98.92 997.85 L-233.62 961.75 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-360.00 902.82 L-474.23 822.84 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-572.84 724.23 L-652.82 610.00 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-711.75 483.62 L-747.85 348.92 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-760.00 210.00 L-747.85 71.08 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-711.75 -63.62 L-652.82 -190.00 Z"/>
+    <path fill="#FFFFFF" d="M40.00 210.00 L-572.84 -304.23 L-474.23 -402.84 Z"/>
+  </g>
+  <g clip-path="url(#radial_d_focus_equal)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">H-tilt · 黑白上细下粗</title>
+  <!-- 黑白交替，条带上细下粗 -->
+  <defs>
+    <clipPath id="bw_e_taper_thin_thick"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#bw_e_taper_thin_thick)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <rect y="0.00" width="256" height="3.05" fill="#FFFFFF"/>
+    <rect y="3.05" width="256" height="3.05" fill="#0D0D0D"/>
+    <rect y="6.10" width="256" height="4.43" fill="#FFFFFF"/>
+    <rect y="10.53" width="256" height="4.43" fill="#0D0D0D"/>
+    <rect y="14.96" width="256" height="5.82" fill="#FFFFFF"/>
+    <rect y="20.78" width="256" height="5.82" fill="#0D0D0D"/>
+    <rect y="26.60" width="256" height="7.20" fill="#FFFFFF"/>
+    <rect y="33.80" width="256" height="7.20" fill="#0D0D0D"/>
+    <rect y="41.00" width="256" height="8.59" fill="#FFFFFF"/>
+    <rect y="49.59" width="256" height="8.59" fill="#0D0D0D"/>
+    <rect y="58.18" width="256" height="9.97" fill="#FFFFFF"/>
+    <rect y="68.16" width="256" height="9.97" fill="#0D0D0D"/>
+    <rect y="78.13" width="256" height="11.36" fill="#FFFFFF"/>
+    <rect y="89.49" width="256" height="11.36" fill="#0D0D0D"/>
+    <rect y="100.85" width="256" height="12.74" fill="#FFFFFF"/>
+    <rect y="113.59" width="256" height="12.74" fill="#0D0D0D"/>
+    <rect y="126.34" width="256" height="14.13" fill="#FFFFFF"/>
+    <rect y="140.47" width="256" height="14.13" fill="#0D0D0D"/>
+    <rect y="154.60" width="256" height="15.52" fill="#FFFFFF"/>
+    <rect y="170.11" width="256" height="15.52" fill="#0D0D0D"/>
+    <rect y="185.63" width="256" height="16.90" fill="#FFFFFF"/>
+    <rect y="202.53" width="256" height="16.90" fill="#0D0D0D"/>
+    <rect y="219.43" width="256" height="18.29" fill="#FFFFFF"/>
+    <rect y="237.71" width="256" height="18.29" fill="#0D0D0D"/>
+  </g>
+  <g clip-path="url(#bw_e_taper_thin_thick)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

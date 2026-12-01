@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">B · Soft Slash — abstract from M3</title>
+  <!-- 斜向粗带切开白板：去字母感，保留「切开 / 套件接缝」 -->
+  <defs>
+    <clipPath id="outer"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0F766E"/>
+  <g clip-path="url(#outer)">
+    <rect x="12" y="12" width="232" height="232" rx="36" fill="#FFFFFF"/>
+    <!-- Thick soft slash: parallelogram band, ~56 wide -->
+    <path fill="#0F766E" d="M148 12 H204 L108 244 H52 Z"/>
+  </g>
+</svg>

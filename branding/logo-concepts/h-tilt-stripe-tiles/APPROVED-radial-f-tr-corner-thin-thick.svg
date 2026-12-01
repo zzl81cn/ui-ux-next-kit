@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">ui-ux-next-kit 标志 · 右上角径向栅（角宽反转）</title>
+  <!-- H-v3a3 + F TR corner 扫角不变；角宽 Thin→thick（粗细反转） -->
+  <defs>
+    <clipPath id="tile"><rect width="256" height="256" rx="48"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#0D0D0D"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L186.75 1000.10 L164.52 997.91 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L142.34 995.24 L110.20 990.49 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L78.22 984.72 L36.56 975.61 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-4.69 964.78 L-55.08 949.00 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-104.58 930.65 L-162.28 905.47 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-218.31 876.79 L-281.03 839.24 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-340.91 797.31 L-405.26 744.50 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-465.10 686.64 L-526.40 616.18 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-581.02 540.43 L-633.24 451.03 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-676.15 356.81 L-712.05 248.95 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-735.77 137.78 L-747.42 14.52 Z"/>
+    <path fill="#FFFFFF" d="M276.00 -20.00 L-744.10 -109.25 L-723.73 -241.63 Z"/>
+  </g>
+  <g clip-path="url(#tile)" id="symbol">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#14B8A6" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#2DD4BF"/>
+    </g>
+    <g transform="translate(118 44) rotate(-6 50 50)">
+      <rect x="0" y="0" width="108" height="108" rx="36" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="54" rx="28" ry="34" fill="#0F766E"/>
+    </g>
+  </g>
+</svg>

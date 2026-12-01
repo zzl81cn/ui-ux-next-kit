@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#111827"/>
+  <image href="APPROVED-hybrid-a-curve-strong.png" x="64" y="40" width="256" height="256"/>
+  <text x="360" y="170" font-family="system-ui" font-size="18" fill="#F9FAFB">dark board</text>
+  <text x="360" y="198" font-family="system-ui" font-size="14" fill="#9CA3AF">rays should show page dark</text>
+</svg>

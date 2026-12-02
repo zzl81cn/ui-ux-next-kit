@@ -1141,6 +1141,7 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 | 位置 | 页头右侧用右下；表头标题用正下 |
 | 最宽 | 440px |
 | 内容 | 第一行加粗标题，换行后是正文。多段正文用换行分开 |
+| 组件 | 白底卡片浮层一律用 antd `Popover`（浅色白底、深色随容器底色，支持悬停与点击）；不要用黑底 `Tooltip` 冒充说明卡片 |
 | 不放 | 按钮、表单、链接以外的交互 |
 
 同一页有多种状态时，浮层内容跟着变（例如两个页签各一份说明），图标不变。
@@ -1167,6 +1168,7 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 - [ ] 打水漂：页面出现 1.6s 后开始扫光；淡入：约 0.4s 后开始。每轮约 1.1s 扫完、再静 3.1s；默认 3 轮后停；`persistent` 才一直循环
 - [ ] **否定：扫光高光只出现在蓝色信息圆内部**；不得出现在圆外、不得与图标错位平移、不得整块高光条在圆旁单独滑动（「扫光和图标分家」即失败）
 - [ ] 悬停暂停并出浮层；浮层最宽 440px，第一行加粗标题
+- [ ] 说明浮层是白底 `Popover` 卡片（深色主题随容器底色），不是黑底 `Tooltip`
 - [ ] 开启系统「减弱动效」后不弹、不出涟漪、不扫光
 - [ ] 浏览器 Performance 里只看到合成层 `transform` / `opacity` 动画，没有逐帧 Layout / Paint
 
@@ -1556,7 +1558,24 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 
 当前用户是顶栏最右侧的一颗芯片，和主题图标分开。点它（不是悬停）从芯片右下拉出菜单。深浅色不进这个菜单。芯片高 40px，内边距 `0 12px 0 6px`，内部间距 8px，圆角 10，边框 1px 次要色，底 `colorFillQuaternary`。悬停底改成 `colorFillTertiary`，背景过渡 0.2s。头像 28px 圆，底 `#1f2329`，白色人像。名称字重 600，优先显示名，没有则登录名。有角色才出现实心主色标签、白字。箭头 12px，三级文字色，朝下。菜单第一项不可点：有登录名时是「显示名（登录名）」；然后齿轮「个人设置」（`#/account/settings`）、锁「修改密码」（`#/account/settings?open=password`，进页后切到安全设置里的改密表单，不用弹层）；分隔线；「退出登录」，退出后替换到 `#/login`。
 
-浅色侧栏底白。菜单字色 `rgba(0,0,0,0.75)`。菜单项高 40px，图标和文字间距 8px。子菜单比顶层再缩进一档，左内边距 40px，折叠箭头对齐在右缘 16px。选中项两边都是白字、主色底 `#3b82f6`、投影 `0 6px 16px` 主色 42%。不再用 `#dbeafe`，深色也不用白 4%。不加指示条。当前页在某个分组里时：分组展开，标题是主色字、主色 18% 的底，子项仍是实心主色；分组收起，标题接过实心主色。外链新开窗口。顶栏右侧的通知、主题和用户芯片在同一条垂直中线上。用户芯片自己有悬停底，外面不再套一层。
+浅色侧栏底白。菜单字色 `rgba(0,0,0,0.75)`。菜单项高 40px，图标和文字间距 8px。**逐级缩进**：一级（根菜单项）左内边距 24px（含图标位）；二级左内边距 40px；**三级及以下每深一级再加 16px**（三级 56px，四级 72px，以此类推）。折叠箭头对齐在右缘 16px。选中项两边都是白字、主色底 `#3b82f6`、投影 `0 6px 16px` 主色 42%。不再用 `#dbeafe`，深色也不用白 4%。不加指示条。当前页在某个分组里时：分组展开，标题是主色字、主色 18% 的底，子项仍是实心主色；分组收起，标题接过实心主色。外链新开窗口。顶栏右侧的通知、主题和用户芯片在同一条垂直中线上。用户芯片自己有悬停底，外面不再套一层。
+
+**侧栏多级缩进的实现要点（已知坑）：** 缩进必须用**从根菜单逐层限定**的选择器写，不能用 `.ant-menu-inline > .ant-menu-sub > …` 或 `.ant-pro-sider .ant-menu-sub .ant-menu-item` 这类通配写法：antd 的每一层子菜单 `.ant-menu-sub` 都带 `.ant-menu-inline` 类，二级规则会命中三级，把三级盖成 40px。推荐写法：
+
+```css
+/* 二级：只在根菜单下的第一层子菜单 */
+.ant-pro-sider .ant-menu-root > .ant-menu-submenu > .ant-menu-sub > .ant-menu-item,
+.ant-pro-sider .ant-menu-root > .ant-menu-submenu > .ant-menu-sub > .ant-menu-submenu > .ant-menu-submenu-title {
+  padding-inline-start: 40px !important;
+}
+/* 三级：根 → 二级分组 → 三级分组 */
+.ant-pro-sider .ant-menu-root > .ant-menu-submenu > .ant-menu-sub > .ant-menu-submenu > .ant-menu-sub > .ant-menu-item,
+.ant-pro-sider .ant-menu-root > .ant-menu-submenu > .ant-menu-sub > .ant-menu-submenu > .ant-menu-sub > .ant-menu-submenu > .ant-menu-submenu-title {
+  padding-inline-start: 56px !important;
+}
+```
+
+四级及以下按同样的方式再加一段 `> .ant-menu-submenu > .ant-menu-sub` 并把 `padding-inline-start` 加 16px。不要用 `:not()` 或 `:nth-child` 去区分层级。
 
 内容区四周内边距 16px。这一圈是内容区到侧栏、顶栏和视口右缘的全部距离。ProLayout 内容区默认还有上下 32px、左右 40px，要清成 0，不要和这 16px 叠在一起。页头标题条隐藏（页名已经在面包屑里）。
 
@@ -1603,10 +1622,14 @@ antd `Breadcrumb` 可点段的悬停底是 `colorBgTextHover`，盒子高度约�
 - 不要把用户头像放进侧栏，也不要用悬停打开用户菜单。桌面就是顶栏这颗芯片，点击下拉。
 - 不要把桌面顶栏涂成实色白或实色黑。浅色必须是 72% 白加 `blur(8px)`，深色必须是 `rgba(31,31,31,0.6)` 加同一档模糊；内容区要从栏下滚过。
 - 不要让主滚动区里的吸顶条用 `top: 0` 贴到视口顶（会钻进磨砂栏底下）；要加 `--console-header-h`。
+- 不要用 `.ant-menu-inline > .ant-menu-sub > …` 或 `.ant-pro-sider .ant-menu-sub .ant-menu-item` 写侧栏子菜单缩进：antd 每层 `.ant-menu-sub` 都带 `.ant-menu-inline`，会把三级及以下菜单盖回 40px；必须从 `.ant-menu-root` 逐层限定。
 
 ### 验收
 
 - [ ] 侧栏 220px，顶栏固定，没有页脚。深色画布是一整块黑。选中菜单两边都是白字、主色底、主色投影，不是 `#dbeafe`，也不是白 4%。分组展开时标题是主色浅底，收起时标题是实心主色
+- [ ] 侧栏三级菜单（如「内容管理 → 关于来酷 → 公司简介」）比二级再缩进 16px，与二级的文字起点不重叠
+- [ ] 二级、三级菜单项的选中底、悬停底、图标位置一致，不因层级不同错位
+- [ ] 收起侧栏后不残留缩进（只在展开态生效）
 - [ ] 桌面顶栏浅色是 `rgba(255,255,255,0.72)`、深色是 `rgba(31,31,31,0.6)`，两边都 `blur(8px)`，并带 `--console-elevation-header` 阴影。内容从栏下滚过时能看到朦胧；主区 `padding-top` 是 `56px + 16px`。手机壳顶栏仍是实色，不做磨砂
 - [ ] 没有上传 Logo 时是高 28px 的默认 Logo。用户芯片在顶栏最右，高 40px，头像 28px、底 `#1f2329`。点击从右下拉出「显示名（登录名）」（不可点）、「个人设置」、「修改密码」、分隔线、「退出登录」。悬停只变浅底，不打开菜单。深浅色不在这个菜单里
 - [ ] 顶栏铃铛点击弹出消息通知面板（见「消息通知」），带未读角标。只有图标、点了没反应算没做
@@ -1746,6 +1769,42 @@ antd `Breadcrumb` 可点段的悬停底是 `colorBgTextHover`，盒子高度约�
 5. 日志框：恒为深色底，12px 等宽，行高 18px，圆角 6，内边距 `8px 10px`。
 
 执行详情（760px）「应用日志」页签里的运行日志是同一个组件、同一套面板，只是没有「运行日志」下拉，只有两个字段：窄于 768px 时两列（末列按内容宽），收起露出「筛选」，「只看告警 / 失败」收进「展开」。
+
+### 详情抽屉 · 顶部结果区「随滚连续收缩固钉」（Collapsible Sticky Result Header）
+
+#### 适用场景
+- Drawer / Modal 顶部为完整状态结果卡（如 Ant Design `<Result />`：图标 + 主标题 + 副标题 + 状态标签），下方为可滚动的明细列表/时间线（如构建日志、任务执行记录、审批流）。
+- 仅在终态（成功 / 失败）启用收缩；进行中 / 等待态保持展开。
+
+#### 核心设计原则（为什么不能用 `class` 切换 + `position: sticky`）
+1. **禁止在单一滚动容器内做高度收缩**：头部在滚动容器内收缩会改变 `scrollTop`，极易在阈值附近触发来回抖动（scroll-height feedback loop）。
+2. **禁止切换离散布局属性**：把 `display: block` 切到 `display: flex` 或把次要信息切成 `position: absolute` 无法 CSS 插值，视觉会生硬跳帧。
+3. **禁止滚动时 `setState`**：高频 `onScroll` 触发 React 重渲染会掉帧。
+4. **滚动行程必须大于等于收缩高度差**：若头部收掉 `ΔH`（如 `188px → 44px`，`ΔH = 144px`），而映射到 `0..1` 的滚动距离 `D < ΔH`，内容区会被叠加拽起 `(ΔH + D) / D` 倍速，导致小幅滚动就猛地跳过前几条内容。要求 `D >= ΔH`（推荐 `1.15x ~ 1.3x ΔH`，如 `ΔH = 144px` 时取 `D = 180px`）。
+
+#### 标准结构
+抽屉 body 拆为上下两段固定 flex 容器：
+- `.drawer-body`：`display: flex; flex-direction: column; overflow: hidden; padding: 0;`
+- **上段（头部结果区，固定不滚）**：`flex-shrink: 0; position: relative; overflow: hidden;`，内部叠加两层：
+  - **展开层（full）**：完整 `<Result />`（大图标、主标题、副标题、标签）。
+  - **收缩层（mini）**：`position: absolute; inset: 0; pointer-events: none;`，仅保留小图标 + 主标题单行居中。
+- **下段（明细滚动区，独立滚动）**：`flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable;`
+
+#### 驱动方式（60/120fps 无感随滚）
+- 在下段滚动容器的 `onScroll` 中，通过 `requestAnimationFrame` 将 `scrollTop` 线性归一化为 `--p = clamp(0, scrollTop / D, 1)`，直接写入上段容器的 CSS 变量 `el.style.setProperty("--p", p.toFixed(4))`（零 React 重渲染）。
+- 所有视觉变化由 `--p` 连续插值：
+  - 容器高度：`height: calc(H_full - ΔH * var(--p))`
+  - 底部阴影：`box-shadow: 0 4px 12px rgba(..., calc(0.06 * var(--p)))`
+  - 展开层退场：`opacity: clamp(0, calc(1 - var(--p) * 1.45), 1)` + 轻微上移微缩 `transform: translateY(calc(-12px * var(--p))) scale(calc(1 - 0.08 * var(--p)))`
+  - 收缩层进场：`opacity: clamp(0, calc((var(--p) - 0.35) * 1.65), 1)` + 轻微上滑 `transform: translateY(calc(10px * (1 - var(--p))))`
+- 切换记录或重新打开抽屉时，将 `--p` 重置为 `0`。
+
+#### 验收清单
+- [ ] 滚轮/触控板慢滚时，展开层与单行固钉按进度丝滑交接，无跳帧、无抖动。
+- [ ] 小幅滚动时下方列表不突跳、不被固钉突然遮挡（确认 `D >= ΔH`）。
+- [ ] 反向滚回顶部（`scrollTop === 0`）完整恢复展开态。
+- [ ] 暗色主题下背景色（`--ant-color-bg-elevated`）与底阴影对比自然。
+- [ ] 异步加载长日志撑出滚动条时，因 `scrollbar-gutter: stable`，内容无横向偏移。
 
 ### 整页详情
 

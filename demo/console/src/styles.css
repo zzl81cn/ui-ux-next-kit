@@ -892,8 +892,16 @@ html[data-console-theme="dark"] .ant-pro-sider .ant-menu-submenu-title {
   margin-inline-end: 0 !important;
 }
 
-.ant-pro-sider .ant-menu-sub .ant-menu-item {
+/* 二级：只在根菜单下的第一层子菜单 */
+.ant-pro-sider .ant-menu-root > .ant-menu-submenu > .ant-menu-sub > .ant-menu-item,
+.ant-pro-sider .ant-menu-root > .ant-menu-submenu > .ant-menu-sub > .ant-menu-submenu > .ant-menu-submenu-title {
   padding-inline-start: 40px !important;
+}
+
+/* 三级：根 → 二级分组 → 三级分组 */
+.ant-pro-sider .ant-menu-root > .ant-menu-submenu > .ant-menu-sub > .ant-menu-submenu > .ant-menu-sub > .ant-menu-item,
+.ant-pro-sider .ant-menu-root > .ant-menu-submenu > .ant-menu-sub > .ant-menu-submenu > .ant-menu-sub > .ant-menu-submenu > .ant-menu-submenu-title {
+  padding-inline-start: 56px !important;
 }
 
 .ant-pro-sider .ant-menu-submenu-arrow {

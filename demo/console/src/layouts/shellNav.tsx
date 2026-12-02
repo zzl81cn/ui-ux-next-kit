@@ -3,11 +3,15 @@ import {
   AppstoreOutlined,
   AuditOutlined,
   BarChartOutlined,
+  BookOutlined,
+  BranchesOutlined,
   DashboardOutlined,
   DatabaseOutlined,
   DesktopOutlined,
   FieldTimeOutlined,
   FileSearchOutlined,
+  RestOutlined,
+  UploadOutlined,
   FundOutlined,
   HistoryOutlined,
   IdcardOutlined,
@@ -48,6 +52,10 @@ export const SHELL_ICONS: Record<string, ReactNode> = {
   apartment: <ApartmentOutlined />,
   "file-search": <FileSearchOutlined />,
   audit: <AuditOutlined />,
+  upload: <UploadOutlined />,
+  book: <BookOutlined />,
+  branches: <BranchesOutlined />,
+  rest: <RestOutlined />,
 };
 
 export const THEME_OPTIONS: { value: ThemeMode; label: string; icon: ReactNode }[] = [

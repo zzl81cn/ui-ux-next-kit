@@ -2,7 +2,7 @@ import { LeftOutlined, MenuOutlined, UserOutlined } from "@ant-design/icons";
 import { Avatar } from "antd";
 import { Collapse, ConfigProvider, Popup, SafeArea } from "antd-mobile";
 import zhCN from "antd-mobile/es/locales/zh-CN";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { PRODUCT_LOGO } from "../brand";
 import { BrandHomeLink } from "../components/BrandHomeLink";
@@ -15,6 +15,45 @@ import { usePageSlideDirection } from "./pageMotion";
 import { resolveCrumbs, SHELL_ICONS, THEME_OPTIONS } from "./shellNav";
 import "antd-mobile/es/global/global.css";
 
+/** 子树里是否有当前路径。目录自己的 path 只是 redirect 用的，不代表页面，所以只看叶子 */
+function subtreeHasPath(node: MenuNode, pathname: string): boolean {
+  if (node.children?.length) return node.children.some((child) => subtreeHasPath(child, pathname));
+  return pathname === node.path || pathname.startsWith(`${node.path}/`);
+}
+
+/**
+ * 手机端多级菜单（与桌面侧栏同层级）：叶子是按钮；目录是可收起的分组，嵌套目录（如「图表 → 折线图 → 预测趋势」）
+ * 继续展开成子分组，不能当成叶子只渲染一个按钮。depth 1 是一级目录下的项（44px 缩进），depth 2 及以下再缩进一档。
+ */
+function renderChildren(children: MenuNode[], depth: number, pathname: string, onNavigate: (path: string) => void): ReactNode {
+  return children.map((child) => {
+    if (child.children?.length) {
+      return (
+        <Collapse
+          key={child.path}
+          className="mobile-shell__nav-sub"
+          defaultActiveKey={subtreeHasPath(child, pathname) ? [child.path] : []}
+        >
+          <Collapse.Panel key={child.path} title={<span className="mobile-shell__nav-subgroup">{child.name}</span>}>
+            {renderChildren(child.children, depth + 1, pathname, onNavigate)}
+          </Collapse.Panel>
+        </Collapse>
+      );
+    }
+    const active = pathname === child.path;
+    return (
+      <button
+        key={child.path}
+        type="button"
+        className={["mobile-shell__nav-child", depth > 1 ? "is-deep" : "", active ? "is-active" : ""].filter(Boolean).join(" ")}
+        onClick={() => onNavigate(child.redirect || child.path)}
+      >
+        {child.name}
+      </button>
+    );
+  });
+}
+
 function MenuTree({
   nodes,
   pathname,
@@ -24,15 +63,10 @@ function MenuTree({
   pathname: string;
   onNavigate: (path: string) => void;
 }) {
-  const defaultOpen = useMemo(() => {
-    const open: string[] = [];
-    for (const node of nodes) {
-      if (node.children?.some((child) => pathname === child.path || pathname.startsWith(`${child.path}/`))) {
-        open.push(node.path);
-      }
-    }
-    return open;
-  }, [nodes, pathname]);
+  const defaultOpen = useMemo(
+    () => nodes.filter((node) => node.children?.length && subtreeHasPath(node, pathname)).map((node) => node.path),
+    [nodes, pathname],
+  );
 
   const groups = nodes.filter((node) => node.children?.length);
   const leaves = nodes.filter((node) => !node.children?.length);
@@ -65,19 +99,7 @@ function MenuTree({
                 </span>
               }
             >
-              {node.children!.map((child) => {
-                const active = pathname === child.path;
-                return (
-                  <button
-                    key={child.path}
-                    type="button"
-                    className={["mobile-shell__nav-child", active ? "is-active" : ""].filter(Boolean).join(" ")}
-                    onClick={() => onNavigate(child.redirect || child.path)}
-                  >
-                    {child.name}
-                  </button>
-                );
-              })}
+              {renderChildren(node.children!, 1, pathname, onNavigate)}
             </Collapse.Panel>
           ))}
         </Collapse>

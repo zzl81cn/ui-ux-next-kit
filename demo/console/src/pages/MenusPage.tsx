@@ -4,10 +4,14 @@ import {
   AppstoreOutlined,
   AuditOutlined,
   BarChartOutlined,
+  BookOutlined,
+  BranchesOutlined,
   DashboardOutlined,
   DatabaseOutlined,
   FieldTimeOutlined,
   FileSearchOutlined,
+  RestOutlined,
+  UploadOutlined,
   FundOutlined,
   HistoryOutlined,
   IdcardOutlined,
@@ -68,6 +72,10 @@ const ICONS: Record<string, ReactNode> = {
   apartment: <ApartmentOutlined />,
   "file-search": <FileSearchOutlined />,
   audit: <AuditOutlined />,
+  upload: <UploadOutlined />,
+  book: <BookOutlined />,
+  branches: <BranchesOutlined />,
+  rest: <RestOutlined />,
 };
 
 const TYPE_LABEL: Record<MenuType, string> = { dir: "目录", menu: "菜单", link: "链接" };

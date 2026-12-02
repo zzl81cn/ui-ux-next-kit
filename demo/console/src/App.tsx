@@ -13,6 +13,10 @@ import { ChartsLinePage } from "./pages/ChartsLinePage";
 import { ChartsMixPage } from "./pages/ChartsMixPage";
 import { ChartsTimelinePage } from "./pages/ChartsTimelinePage";
 import { DepartmentsPage } from "./pages/DepartmentsPage";
+import { DictionariesPage } from "./pages/DictionariesPage";
+import { ImportsPage } from "./pages/ImportsPage";
+import { TrashPage } from "./pages/TrashPage";
+import { WorkflowBuilderPage } from "./pages/WorkflowBuilderPage";
 import { JobsPage } from "./pages/JobsPage";
 import { LoginPage } from "./pages/LoginPage";
 import { MenusPage } from "./pages/MenusPage";
@@ -42,8 +46,13 @@ export function App() {
               <Route path="/data/products" element={<ProductsPage />} />
               <Route path="/data/schemes" element={<SchemesPage />} />
               <Route path="/data/schemes/:id" element={<SchemeDetailPage />} />
+              <Route path="/data/imports" element={<ImportsPage />} />
+              <Route path="/data/dictionaries" element={<DictionariesPage />} />
+              <Route path="/data/trash" element={<TrashPage />} />
+              <Route path="/data/workflow" element={<WorkflowBuilderPage />} />
               <Route path="/charts" element={<Navigate to="/charts/keyboard" replace />} />
               <Route path="/charts/keyboard" element={<ChartsKeyboardPage />} />
+              <Route path="/charts/line-group" element={<Navigate to="/charts/line" replace />} />
               <Route path="/charts/line" element={<ChartsLinePage />} />
               <Route path="/charts/forecast" element={<ChartsForecastPage />} />
               <Route path="/charts/mix" element={<ChartsMixPage />} />

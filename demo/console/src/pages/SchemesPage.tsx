@@ -126,7 +126,8 @@ export function SchemesPage() {
     },
     {
       title: "操作",
-      width: 200,
+      width: 240,
+      fixed: "right",
       search: false,
       valueType: "option",
       render: (_, record) => (
@@ -210,7 +211,7 @@ export function SchemesPage() {
           showQuickJumper: true,
           showTotal: (total, range) => `显示第 ${range[0]} 到第 ${range[1]} 条记录，共 ${total} 条记录`,
         }}
-        scroll={{ y: scrollY }}
+        scroll={{ x: "max-content", y: scrollY }}
         options={{ density: true, fullScreen: false, setting: true, reload: () => message.success("已刷新") }}
         locale={{
           emptyText: (

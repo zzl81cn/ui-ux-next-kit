@@ -1,5 +1,5 @@
 import { InfoCircleFilled } from "@ant-design/icons";
-import { Tooltip } from "antd";
+import { Popover, Tooltip } from "antd";
 import { useCallback, type CSSProperties, type ReactNode } from "react";
 
 /** 同页多枚说明图标的默认错峰间隔 */
@@ -13,6 +13,7 @@ export const PAGE_HELP_TIP_ENTER_END_MS = 150 + 1100;
  * 默认进场打水漂（从图标所在的那半边飞入，只播一次），再开始扫光；默认扫 3 轮后停下，persistent 才一直循环。
  * `enter="fade"`：只淡入、无打水漂/涟漪（工具栏等次要说明；同页有概览数字补间时用它，少抢主线程）。
  * 扫光必须在 `.page-help-tip__icon` 圆内（`overflow: hidden`），不能挂在外框上，否则会和图标分家。
+ * 浮层默认是白底 `Popover` 卡片（悬停或点击）；`variant="tooltip"` 才用黑底 `Tooltip`，仅作备选。
  * 报错、警告、随数据变化或带操作的提示不要收进来，仍用 Alert。
  */
 export function PageHelpTip({
@@ -23,6 +24,7 @@ export function PageHelpTip({
   enter = "skip",
   enterDelayMs,
   queueIndex,
+  variant = "popover",
 }: {
   title: string;
   children: ReactNode;
@@ -34,6 +36,8 @@ export function PageHelpTip({
   enterDelayMs?: number;
   /** 队列下标；延迟 = index × PAGE_HELP_TIP_STAGGER_MS（默认 100ms） */
   queueIndex?: number;
+  /** popover=白底卡片（默认）；tooltip=黑底提示（备选） */
+  variant?: "popover" | "tooltip";
 }) {
   /**
    * 进场方向：图标中心在视口左半边 → 从左侧飞入；右半边 → 从右侧飞入。
@@ -61,22 +65,37 @@ export function PageHelpTip({
     .filter(Boolean)
     .join(" ");
 
-  return (
-    <Tooltip
-      placement={placement}
-      styles={{ container: { maxWidth: 440 } }}
-      title={
-        <div className="page-help-tip__body">
-          <b>{title}</b>
-          <div>{children}</div>
-        </div>
-      }
-    >
-      <span ref={placeRef} className={className} style={style} role="img" aria-label={title}>
-        <span className="page-help-tip__icon">
-          <InfoCircleFilled />
-        </span>
+  const body = (
+    <div className="page-help-tip__body">
+      <b>{title}</b>
+      <div>{children}</div>
+    </div>
+  );
+
+  const trigger = (
+    <span ref={placeRef} className={className} style={style} role="img" aria-label={title}>
+      <span className="page-help-tip__icon">
+        <InfoCircleFilled />
       </span>
-    </Tooltip>
+    </span>
+  );
+
+  if (variant === "tooltip") {
+    return (
+      <Tooltip placement={placement} styles={{ container: { maxWidth: 440 } }} title={body}>
+        {trigger}
+      </Tooltip>
+    );
+  }
+
+  return (
+    <Popover
+      placement={placement}
+      trigger={["hover", "click"]}
+      styles={{ container: { maxWidth: 440 } }}
+      content={body}
+    >
+      {trigger}
+    </Popover>
   );
 }

@@ -1,11 +1,12 @@
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
-import { Alert, DatePicker, Descriptions, Drawer, Empty, Popconfirm, Space, Tabs, Tag, Typography, message } from "antd";
+import { Alert, DatePicker, Empty, Popconfirm, Space, Tabs, Tag, Typography, message } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
 import { useCallback, useMemo, useState, type HTMLAttributes } from "react";
 import { useSearchParams } from "react-router-dom";
 import { DashAppliedFilters, type DashAppliedFilterItem } from "../components/DashAppliedFilters";
 import { DashFilterField, DashFilterPanel, FilterInput, FilterSelect } from "../components/DashFilterPanel";
 import { DashQuickFilter, type DashQuickFilterValue } from "../components/DashQuickFilter";
+import { ExecutionDetailDrawer } from "../components/ExecutionDetailDrawer";
 import { ResizableTh } from "../components/ResizableTh";
 import {
   listExecutionQuickFilterGroups,
@@ -541,27 +542,12 @@ function ApiExecutions() {
           ),
         }}
       />
-      <Drawer title={detail ? `执行详情 · 派单 #${detail.id}` : ""} size={760} open={detail != null} onClose={() => setDetail(null)} destroyOnHidden>
-        {detail ? (
-          <Descriptions
-            column={1}
-            size="small"
-            bordered
-            items={[
-              { key: "title", label: "应用名称", children: detail.title },
-              { key: "queue", label: "队列项", children: detail.queue_name },
-              { key: "mis", label: "MIS_ID", children: detail.mis_task_id ?? "—" },
-              { key: "robot", label: "执行机器人", children: detail.robot_name ?? detail.robot_id ?? "—" },
-              { key: "status", label: "执行结果", children: <Tag color={STATUS[detail.status].color}>{STATUS[detail.status].text}</Tag> },
-              { key: "created", label: "触发时间", children: fmtTime(detail.created_at) },
-              { key: "started", label: "执行时间", children: fmtTime(detail.started_at) },
-              { key: "finished", label: "结束时间", children: fmtTime(detail.finished_at) },
-              { key: "span", label: "执行时长", children: fmtSpan(detail.started_at, detail.finished_at) },
-              { key: "params", label: "请求参数", children: detail.queue_info ?? "—" },
-            ]}
-          />
-        ) : null}
-      </Drawer>
+      <ExecutionDetailDrawer
+        detail={detail}
+        onClose={() => setDetail(null)}
+        fmtTime={fmtTime}
+        fmtSpan={fmtSpan}
+      />
     </div>
   );
 }

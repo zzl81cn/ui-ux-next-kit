@@ -212,7 +212,6 @@ export function CategoriesPage() {
             getKey={(node) => node.id}
             getChildren={(node) => node.children}
             onExpand={setExpanded}
-            stickyLevel1={false}
             draggable={!filtering}
             canDrop={(dragId, targetId) => {
               const drag = findCategory(tree, dragId);

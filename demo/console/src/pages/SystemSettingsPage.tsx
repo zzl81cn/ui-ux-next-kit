@@ -1,7 +1,7 @@
-import { UploadOutlined } from "@ant-design/icons";
-import { Alert, Button, Descriptions, Form, Input, InputNumber, Modal, Popconfirm, Radio, Select, Switch, Tabs, Typography, message } from "antd";
+import { DeleteOutlined, EditOutlined, EyeOutlined, UploadOutlined } from "@ant-design/icons";
+import { Alert, Button, Descriptions, Form, Image, Input, InputNumber, Modal, Popconfirm, Radio, Select, Switch, Tabs, Typography, message } from "antd";
 import dayjs from "dayjs";
-import { useEffect, useState, type DragEvent } from "react";
+import { useEffect, useRef, useState, type DragEvent } from "react";
 import { PRODUCT_NAME } from "../brand";
 import {
   issuePublishToken,
@@ -62,10 +62,22 @@ function UploadSlot({
   const stored =
     slot === "logo" ? brand.logo_url : slot === "logo_dark" ? brand.logo_dark_url : slot === "logo_collapsed" ? brand.logo_collapsed_url : brand.favicon_url;
   const preview = stored || (slot === "logo_dark" ? svgForDark(brand.logo_url) : null);
+  const canRestore = Boolean(stored && stored !== seedBrandSlot(slot));
   const [over, setOver] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   function take(file: File | undefined) {
     if (file) readFile(file, slot);
+  }
+
+  function restoreDefault() {
+    try {
+      saveBrandSlot(slot, seedBrandSlot(slot));
+      message.success("已恢复默认");
+    } catch {
+      message.error("恢复失败");
+    }
   }
 
   function onDrop(event: DragEvent) {
@@ -78,13 +90,13 @@ function UploadSlot({
     <div className="brand-upload">
       <span className="brand-upload__label">{label}</span>
       <label
-        className={["brand-upload__drop", compact ? "is-compact" : "", dark ? "is-dark" : "", over ? "is-over" : ""].filter(Boolean).join(" ")}
+        className={["brand-upload__drop", compact ? "is-compact" : "", dark ? "is-dark" : "", over ? "is-over" : "", preview ? "is-filled" : ""].filter(Boolean).join(" ")}
         aria-label="点击或拖拽图片上传"
         tabIndex={0}
         onKeyDown={(event) => {
           if (event.key !== "Enter" && event.key !== " ") return;
           event.preventDefault();
-          event.currentTarget.querySelector("input")?.click();
+          inputRef.current?.click();
         }}
         onDragOver={(event) => {
           event.preventDefault();
@@ -94,6 +106,7 @@ function UploadSlot({
         onDrop={onDrop}
       >
         <input
+          ref={inputRef}
           type="file"
           accept={ACCEPT}
           hidden
@@ -106,27 +119,53 @@ function UploadSlot({
           <>
             <img src={preview} alt="" />
             {stored ? <span className="brand-upload__status">正式使用中</span> : <span className="brand-upload__status is-auto">自动预览</span>}
+            <div className="brand-upload__actions" onClick={(event) => { event.preventDefault(); event.stopPropagation(); }}>
+              <EyeOutlined
+                title="查看大图"
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  setPreviewOpen(true);
+                }}
+              />
+              <EditOutlined
+                title="重新上传"
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  inputRef.current?.click();
+                }}
+              />
+              {canRestore ? (
+                <DeleteOutlined
+                  title="恢复默认"
+                  className="brand-upload__delete"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    restoreDefault();
+                  }}
+                />
+              ) : null}
+            </div>
           </>
         ) : (
           <span>{over ? (compact ? "松开上传" : "松开即上传") : "拖拽图片到这里，或点击选择"}</span>
         )}
       </label>
+      {preview ? (
+        <Image
+          style={{ display: "none" }}
+          src={preview}
+          preview={{ open: previewOpen, onOpenChange: setPreviewOpen }}
+        />
+      ) : null}
       <div style={{ marginTop: 8 }}>
-        <Button icon={<UploadOutlined />} onClick={(event) => (event.currentTarget.parentElement?.parentElement?.querySelector("input") as HTMLInputElement | null)?.click()}>
+        <Button icon={<UploadOutlined />} onClick={() => inputRef.current?.click()}>
           {stored ? "更换" : "上传"}
         </Button>
-        {stored && stored !== seedBrandSlot(slot) ? (
-          <Button
-            style={{ marginLeft: 8 }}
-            onClick={() => {
-              try {
-                saveBrandSlot(slot, seedBrandSlot(slot));
-                message.success("已恢复默认");
-              } catch {
-                message.error("恢复失败");
-              }
-            }}
-          >
+        {canRestore ? (
+          <Button style={{ marginLeft: 8 }} onClick={restoreDefault}>
             恢复默认
           </Button>
         ) : null}

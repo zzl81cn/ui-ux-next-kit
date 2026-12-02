@@ -2,6 +2,8 @@
 
 Cursor Agent Skill。同事打开本文件。Cursor 读 `SKILL.md`。写界面时的尺寸、文案、顺序和时长以 `references/public-components.md` 为准。
 
+**快速开始：** 对 Agent 说「按 ui-ux-next-kit 做一次 UI/UX 审计」即可开始审计，还原页面说法见下面 [怎么用](#怎么用先看这一节)。
+
 品牌定稿 **Tilt Stack H-v3a3**（错位微旋软板叠压）+ 现行 tile 底板 **hybrid-a-curve-strong**（右上焦点等角强弧栅）。主资源在 [`branding/logo-kit-h-tilt/masters/`](branding/logo-kit-h-tilt/masters/)，四槽与用法见 [`branding/logo-kit-h-tilt/`](branding/logo-kit-h-tilt/)，细则 [`GUIDELINES.md`](branding/logo-kit-h-tilt/GUIDELINES.md)。`demo/console` 默认 Logo / Favicon 已换用。旧 **M3** 套件仍留在 [`branding/logo-kit/`](branding/logo-kit/) 备查。
 
 ## 品牌标识
@@ -24,13 +26,27 @@ Cursor Agent Skill。同事打开本文件。Cursor 读 `SKILL.md`。写界面�
 
 `demo/console` 是按本规范做的演示（浅色主题，1440×900）。
 
-在线体验：<https://zzl81cn.github.io/ui-ux-next-kit/>（账号 `demo`，密码已预填，验证码照图填；登录后进「数据统计」）。
+在线演示：<https://zzl81cn.github.io/ui-ux-next-kit/>（账号 `demo`，密码已预填，验证码照图填；登录后进「数据统计」）。
 
-契约自 0.0.5 起，登录页是极光画布（五层加两颗漂浮光球）、渐变标题、彩色验证码和跟随指针的光晕，数据统计在「当前任务」下面多一张「执行时间轴」。下面两张截图和 `demo/console` 已按这一版重做。在线演示要等 `main` 推送后由 Pages 重新部署才会更新。
+演示当前包含：极光登录页、数据统计（含「当前任务」与「执行时间轴」）、执行记录详情抽屉（顶部结果区随滚收缩，见下面「执行详情抽屉」）、图表（演示）、系统配置里的品牌标识与品牌链接。下面两张截图是较早的版本，界面以在线演示和 `demo/console` 源码为准。在线演示要等 `main` 推送后由 Pages 重新部署才会更新。
 
 | 登录页 | 数据统计 |
 | --- | --- |
 | ![登录页](https://raw.githubusercontent.com/zzl81cn/ui-ux-next-kit/main/docs/images/login.png) | ![数据统计](https://raw.githubusercontent.com/zzl81cn/ui-ux-next-kit/main/docs/images/stats.png) |
+
+## 怎么用（先看这一节）
+
+装到业务项目后，在 Cursor 里对 Agent 说下面任一句即可触发：
+
+| 你想做的 | 对 Agent 说 |
+| --- | --- |
+| 做一次 UI/UX 审计（只读，不改代码） | 「按 ui-ux-next-kit 做一次 UI/UX 审计」 |
+| 按规范还原某一页 | 「按 ui-ux-next-kit 还原 XX 页，先读 `references/public-components.md` 里对应的节和验收清单」 |
+| 查样式污染 / 硬编码色 / `.ant-*` 全局覆盖 | 「用 ui-ux-next-kit 检查样式污染」 |
+
+**注意：** 只说「开始审查」不一定会触发，请带上 **ui-ux-next-kit** 或 **UI/UX 审计** 关键词。
+
+审计只写一份报告 `YYYYMMDD-[项目名]UI-UX审计报告.md` 到项目根目录，不改产品代码、不提交、不开 PR、不装依赖。
 
 ## 先看这里
 
@@ -76,7 +92,7 @@ UI、UX 规范未尽事宜，严格按照 antd 的规范实现。
 cd demo/console && pnpm install && pnpm dev
 ```
 
-打开 `http://127.0.0.1:5174/#/login`。账号密码任意非空，验证码看图片上的字符。演示里的产品名是「管理控制台」，Logo 和 favicon 是套件自带的默认图。系统能力与移动端适配见下面「系统特性」。
+打开 `http://127.0.0.1:5174/#/login`。账号密码任意非空，验证码看图片上的字符。演示里的站点名是「管理控制台」，站点角标默认是 `dev`，Logo 和 favicon 是套件自带的默认图。系统能力与移动端适配见下面「系统特性」。
 
 ## 系统特性
 
@@ -86,7 +102,8 @@ cd demo/console && pnpm install && pnpm dev
 
 - **混合布局**：侧栏 220px、顶栏磨砂固定；侧栏可收起，收起用收缩 Logo（不改断点与收起宽度去迁就面包屑）。
 - **面包屑**：默认在顶部导航；系统配置「界面布局」可切到内容区。站点级服务端配置（一般仅超管可改），不是个人本机偏好。只改挂载位置，不绑架侧栏几何。顶栏里用 flex 垂直居中、行高 22px，**不要**用 56px `line-height` 撑高（否则悬停灰底会飘在文字上方）。
-- **品牌**：导航 / 深色 / 收缩 Logo、Favicon 预置为「正式使用中」；深色 SVG 可自动适配。
+- **品牌**：导航 / 深色 / 收缩 Logo、Favicon 预置为「正式使用中」；深色 SVG 可自动适配。站点角标默认 `dev`，可在系统配置里改或留空。
+- **品牌链接**：顶栏 Logo 和站点名整块是超链接，默认回首页；可在系统配置「品牌链接」改成站内路径或外链。
 
 ### 手机壳（antd-mobile）
 
@@ -114,11 +131,24 @@ cd demo/console && pnpm install && pnpm dev
 - **当前任务**：身份区与计数条分层排版（少堆彩色 Tag）；卡头与正文间距不依赖「演示状态」条。
 - **演示状态**条仅演示有；正式环境去掉也不影响排版。
 
+### 执行详情抽屉
+
+执行记录点一行打开右侧 760px 抽屉（窄屏是底部弹层，见「执行记录（窄屏）」）。
+
+- **顶部结果区随滚收缩**：头部是 antd `Result`（图标 + 主标题 + 副标题 + 状态标签），下方滚动时连续收缩成单行固钉（小图标 + 主标题）。**所有执行状态都启用**，按状态给示例内容：成功、失败、已停止、停止中、执行中、等待领取，每种有对应的结果卡、说明条和步骤时间线。
+- **不抖**：滚动区定高，头部绝对定位覆在上方，滚到底部不会因为收缩来回拉扯。
+- **进度折叠条**：顶部下面是「执行进度」，单色斜纹条（与数据统计一次成功率同规格，斜纹向右流），可点击收起 / 展开。
+- **页签**：「应用日志」（筛选面板 + 深色日志框，可搜关键字、只看告警 / 失败，复制、下载全文）、「执行步骤」（时间线）、「基本信息」（三列信息格 + 请求参数分区）。
+- **进场**：先结果区（图标 → 标题 → 副标题 → 标签），再依次是进度条、说明条、页签和里面的条目（多元素队列）；切页签时不再排队，直接出现。减弱动效时直接出现。
+- 规范见 `references/public-components.md` 的「详情」→「执行详情」与「详情抽屉 · 顶部结果区随滚连续收缩固钉」。
+
 ### 图表（演示）
 
 - 侧栏一级 **图表**（演示数据与文案自有，不复用公开示例原文）：
   - **键盘图**（`#/charts/keyboard`）：双轴柱 + 色带；入场 / 交互对齐「每日操作量」。
-  - **折线图**（`#/charts/line`）：近两小时派单量三线平滑面积；主题色、tooltip 跟手、重播 / 减少动效。
+  - **折线图**（二级目录）：
+    - **折线图**（`#/charts/line`）：近两小时派单量三线平滑面积；主题色、tooltip 跟手、重播 / 减少动效。
+    - **预测趋势**（`#/charts/forecast`）：历史 / 切分日 / 预测三段，带波动区间与滑块控制，可单图或双图对比；规范见 `references/forecast-trend-spec.md`。
   - **混合图**（`#/charts/mix`）：全年计划 / 手动堆叠柱 + 合计折线，带底部 dataZoom。
   - **各任务用时占比**（`#/charts/duration`）、**执行时间轴**（`#/charts/timeline`）：与数据统计页同一组件。
 
@@ -197,9 +227,9 @@ cp .cursor/skills/ui-ux-next-kit/templates/cursor-rules/*.mdc .cursor/rules/
 
 这样做不只是方便团队在多项目里复用同一套规则，也契合现代 **Agentic Engineering**（AI 辅助工程）的趋势——把审计基准、扫描脚本和防翻车修复 Prompt 沉淀成工程资产，而不是散落在对话里的一次性提示词。
 
-命名里的 **Next** 表示面向现代栈。落地范本是参考控制台（`apps/console`：React 19 + Ant Design 6 + ProLayout），不是每个新项目再选一套「也是 React」。灵感来自开源 Agent Skill 形态（如 [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)），但本仓库聚焦 **审计 → 报告 → 修复分组 → 规则沉淀**，而不是设计灵感库。本仓库是模板，规范里不写具体公司或产品名。
+命名里的 **Next** 表示面向现代栈。落地范本是参考控制台（React 19 + Ant Design 6 + ProLayout，细则见 `references/exemplar-rpa-console.md`，演示实现在 `demo/console`），不是每个新项目再选一套「也是 React」。灵感来自开源 Agent Skill 形态（如 [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)），但本仓库聚焦 **审计 → 报告 → 修复分组 → 规则沉淀**，而不是设计灵感库。本仓库是模板，规范里不写具体公司或产品名。
 
-曾用名 / 备选：`ui-ux-next-audit`（仍可作为触发别名）、`next-ui-governor`、`nextgen-ui-audit`、`ui-next-guard`。现统一为 **`ui-ux-next-kit`**。
+旧名 `ui-ux-next-audit` 仍可作为触发别名。
 
 ## 功能
 
@@ -233,11 +263,13 @@ ui-ux-next-kit/                   # 仓库目录（Skill 名：ui-ux-next-kit）
 │   ├── exemplar-rpa-console.md   # 参考控制台范本与不要原样抄的部分
 │   ├── exemplar-rpa-architecture.md # 可选：同仓、前后端分离
 │   ├── exemplar-deploy.md        # 默认发版：Jenkins 构建，Docker 上线
-│   ├── public-components.md      # 界面契约（快捷/字段/已应用筛选、满高表、部门树、登录、看板、壳、设置、详情、手机壳）
+│   ├── public-components.md      # 界面契约（快捷/字段/已应用筛选、满高表、部门树、登录、看板、壳、设置、详情、手机壳、图表）
+│   ├── forecast-trend-spec.md    # 预测趋势折线规格（切分日、单图 / 双图、波动区间）
 │   ├── a11y-wcag.md              # 控制台 WCAG 2.2 AA 子集（审计/还原必过）
 │   ├── figma-handoff.md          # Figma 若是 Arco：手绘规格 + antd v6，不硬套
 │   ├── audit-dimensions.md       # A–I 维度判定与红线
 │   └── rules-sediment.md         # 规则沉淀说明
+├── examples/                     # 示例页（admin-home、site-home：tokens + MASTER.md + 页面）
 ├── demo/
 │   └── console/                  # 按规范跑起来的前端演示（Pages 静态；seed/生成器 + 本机存储，不上库）
 ├── scripts/                      # 静态检索引擎
@@ -258,7 +290,7 @@ ui-ux-next-kit/                   # 仓库目录（Skill 名：ui-ux-next-kit）
         └── P-H-globals.md
 ```
 
-安装、还原和演示见上面「先看这里」。旧名 `ui-ux-next-audit` 仍可作为触发别名。
+安装、还原和演示见上面「先看这里」。
 
 手动扫描（在目标项目根）：
 

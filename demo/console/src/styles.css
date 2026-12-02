@@ -1837,19 +1837,32 @@ html[data-console-theme="dark"] .console-executions-pane > .console-pro-table > 
 }
 
 .stats-hello {
-  position: relative;
+  --sh-p: 0;
+  position: sticky;
+  top: 0;
+  z-index: 18;
+  box-sizing: border-box;
+  height: calc(118px - 64px * var(--sh-p));
+  margin-bottom: calc(64px * var(--sh-p));
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 16px;
+  gap: calc(16px - 4px * var(--sh-p));
   align-items: center;
-  padding: 22px 24px;
-  border-radius: 14px;
+  padding: calc(20px - 10px * var(--sh-p)) calc(24px - 8px * var(--sh-p));
+  border-radius: calc(14px - 2px * var(--sh-p));
+  border: 1px solid color-mix(in srgb, var(--ant-color-border-secondary, rgba(15, 23, 42, 0.08)) calc(var(--sh-p) * 100%), transparent);
   background:
     radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, #4c3fd4 16%, transparent) 0%, transparent 55%),
     radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, #ff6b1a 14%, transparent) 0%, transparent 50%),
     radial-gradient(80% 100% at 80% 100%, color-mix(in srgb, #e8437a 12%, transparent) 0%, transparent 55%),
     var(--ant-color-bg-container, #fff);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.stats-hello.is-stuck {
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 10px 28px rgba(15, 23, 42, 0.12);
 }
 
 html[data-console-theme="dark"] .stats-hello {
@@ -1861,9 +1874,27 @@ html[data-console-theme="dark"] .stats-hello {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 28px rgba(0, 0, 0, 0.32);
 }
 
+html[data-console-theme="dark"] .stats-hello.is-stuck {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 10px 30px rgba(0, 0, 0, 0.52);
+}
+
+.stats-hello__copy {
+  min-width: 0;
+}
+
 .stats-hello h1 {
-  margin: 4px 0;
-  font-size: 22px;
+  margin: calc(4px * (1 - var(--sh-p))) 0;
+  font-size: calc(22px - 7px * var(--sh-p));
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stats-hello__sub {
+  max-height: calc(24px * (1 - var(--sh-p)));
+  opacity: max(0, calc(1 - var(--sh-p) * 1.45));
+  overflow: hidden;
 }
 
 .stats-date,
@@ -3075,6 +3106,9 @@ html[data-console-theme="dark"] .rate-row:hover .rate-detail {
 
 @media (max-width: 767.98px) {
   .stats-hello {
+    top: 0;
+    height: auto;
+    margin-bottom: 0;
     grid-template-columns: 1fr;
     padding: 16px;
   }

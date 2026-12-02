@@ -36,9 +36,11 @@ type DurationRingProps = {
   enter: boolean;
   /** card：数据统计卡内 168px；page：图表页铺满可用高度 */
   layout?: "card" | "page";
+  /** 由外部卡片标题栏触发重播时传入；传入后隐藏组件内部的「重播」按钮 */
+  replayKey?: number;
 };
 
-export function DurationRing({ enter, layout = "card" }: DurationRingProps) {
+export function DurationRing({ enter, layout = "card", replayKey }: DurationRingProps) {
   const { dark } = useThemeMode();
   const hostRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<echarts.ECharts | null>(null);
@@ -47,6 +49,11 @@ export function DurationRing({ enter, layout = "card" }: DurationRingProps) {
   const enterOnce = useRef(enter && !reduce);
   // 评审用：重播入场。产品里只播一次
   const [replay, setReplay] = useState(0);
+  const prevReplayKey = useRef(replayKey);
+  if (replayKey !== undefined && replayKey !== prevReplayKey.current) {
+    prevReplayKey.current = replayKey;
+    enterOnce.current = !reduce;
+  }
   const page = layout === "page";
   function playAgain() {
     enterOnce.current = !reduce;
@@ -138,7 +145,7 @@ export function DurationRing({ enter, layout = "card" }: DurationRingProps) {
       chart.dispose();
       chartRef.current = null;
     };
-  }, [dark, total, replay, page]);
+  }, [dark, total, replay, replayKey, page]);
 
   return (
     <div className={["stats-share", page ? "stats-share--page" : ""].filter(Boolean).join(" ")}>
@@ -162,9 +169,11 @@ export function DurationRing({ enter, layout = "card" }: DurationRingProps) {
           </li>
         ))}
       </ul>
-      <Button className="stats-ring-replay" size="small" type="link" onClick={playAgain}>
-        重播
-      </Button>
+      {replayKey === undefined ? (
+        <Button className="stats-ring-replay" size="small" type="link" onClick={playAgain}>
+          重播
+        </Button>
+      ) : null}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { InfoCircleOutlined, QuestionCircleOutlined } from "@ant-design/icons";
 import { Alert, Button, Card, DatePicker, Drawer, Popconfirm, Radio, Select, Spin, Tooltip, Typography } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { DurationRing } from "../charts/DurationRing";
 import { TrendChart } from "../charts/TrendChart";
@@ -261,6 +261,36 @@ export function StatsPage() {
     day: "numeric",
   }).format(now);
 
+  const helloRef = useRef<HTMLElement>(null);
+  const [helloProgress, setHelloProgress] = useState(0);
+  const [ringReplay, setRingReplay] = useState(0);
+
+  useEffect(() => {
+    const el = helloRef.current;
+    if (!el) return;
+    const scroller = (el.closest(".console-main-content") as HTMLElement | null) ?? window;
+    const DIST = 64; // 与 ΔH = 118 - 54 = 64px 严格 1:1，配合 margin-bottom 补偿保持 16px 视觉间距恒定
+    let raf = 0;
+
+    const sync = () => {
+      raf = 0;
+      const top = scroller === window ? window.scrollY : (scroller as HTMLElement).scrollTop;
+      const next = Math.max(0, Math.min(1, top / DIST));
+      setHelloProgress((prev) => (Math.abs(prev - next) < 0.005 ? prev : next));
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(sync);
+    };
+
+    sync();
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      scroller.removeEventListener("scroll", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <div className={enter && grown ? "stats-page is-enter" : "stats-page"}>
       {params.get("api") === "down" ? (
@@ -272,12 +302,16 @@ export function StatsPage() {
           description="请求 http://127.0.0.1:8080/api/stats 失败。请先在后端目录启动服务，再刷新页面。"
         />
       ) : null}
-      <section className="stats-hello">
+      <section
+        ref={helloRef}
+        className={["stats-hello", helloProgress > 0.04 ? "is-stuck" : ""].filter(Boolean).join(" ")}
+        style={{ "--sh-p": helloProgress } as CSSProperties}
+      >
         {refreshing ? <Spin className="stats-refresh" size="small" /> : null}
-        <div>
-          <p className="stats-date">{label}</p>
+        <div className="stats-hello__copy">
+          <p className="stats-date stats-hello__sub">{label}</p>
           <h1>{greeting(now)}，业务系统概况</h1>
-          <p>不含影子、重试和跳过。</p>
+          <p className="stats-hello__sub">不含影子、重试和跳过。</p>
         </div>
         <div className="stats-window">
           <Button className="stats-guide" onClick={() => setOpen(true)}>
@@ -487,10 +521,15 @@ export function StatsPage() {
             </article>
           ) : null}
           <article className="stats-card">
-            <h2>各任务用时占比</h2>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+              <h2 style={{ margin: 0 }}>各任务用时占比</h2>
+              <Button size="small" type="link" style={{ paddingInline: 0 }} onClick={() => setRingReplay((n) => n + 1)}>
+                重播
+              </Button>
+            </div>
             {grown ? (
               <div className="stats-share-host">
-                <DurationRing enter={enter} />
+                <DurationRing enter={enter} replayKey={ringReplay} />
               </div>
             ) : (
               <SkelBody height={168} lines={4} />

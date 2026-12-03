@@ -348,10 +348,11 @@ export function StatsPage() {
           description="请求 http://127.0.0.1:8080/api/stats 失败。请先在后端目录启动服务，再刷新页面。"
         />
       ) : null}
-      <section
-        ref={helloRef}
-        className={["stats-hello", helloCollapsible ? "is-collapsible" : ""].filter(Boolean).join(" ")}
-      >
+      <div className={["stats-hello-sticky", helloCollapsible ? "is-collapsible" : ""].filter(Boolean).join(" ")}>
+        <section
+          ref={helloRef}
+          className={["stats-hello", helloCollapsible ? "is-collapsible" : ""].filter(Boolean).join(" ")}
+        >
         {refreshing ? <Spin className="stats-refresh" size="small" /> : null}
         <div className="stats-hello__copy">
           <p className="stats-date stats-hello__sub">{label}</p>
@@ -386,7 +387,8 @@ export function StatsPage() {
             }}
           />
         </div>
-      </section>
+        </section>
+      </div>
       <div className="stats-grid" ref={gridRef}>
         <article className="stats-card stats-current-card">
           <div className="stats-current__head">

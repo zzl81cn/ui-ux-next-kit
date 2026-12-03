@@ -1256,7 +1256,7 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
   - 内边距从 `20px 24px` 连续缩至 `10px 16px`，圆角从 `14px` 缩至 `12px`，主标题字号从 `22px` 缩至 `15px`（单行省略）。
   - 顶部日期眉题与底部说明行随进度淡出并收起（`max-height: calc(24px * (1 - t))`，`opacity: max(0, 1 - t * 1.45)`），右侧全局表单控件始终保持可见与可交互。
   - 吸顶后（`t > 0.04`，`.is-stuck`）加上浅色/深色细描边与向下负扩展柔影（浅色 `0 1px 0 rgba(15,23,42,0.06), 0 8px 18px -6px rgba(15,23,42,0.14)`，深色 `0 1px 0 rgba(255,255,255,0.08) inset, 0 10px 20px -6px rgba(0,0,0,0.5)`）。
-  - 吸顶时用 `::before` 在卡片顶边上方补一条 `16px` 高的页面底色遮罩条（`var(--ant-color-bg-layout)`），防止下方卡片滚过顶缝时从圆角上方漏出。
+  - 吸顶时由外包容器 `.stats-hello-sticky`（`position: sticky; top: 0; z-index: 18`）的 `::before`（`z-index: 0; top: -16px; height: 30px`）在卡片背后垫一层页面底色遮罩（`var(--ant-color-bg-layout)`），卡片本体 `.stats-hello` 置 `z-index: 1`，既彻底盖住顶缝与左上/右上圆角外侧三角区，又绝不遮挡卡片自身的渐变背景。
 - **渲染性能与防阴影裁切**：
   - 滚动监听用 `{ passive: true }` + `requestAnimationFrame`，直接通过 `el.style.setProperty("--sh-p", ...)` 和 `el.classList.toggle("is-stuck", ...)` 驱动样式，**禁止在每帧调用 React `setState`**，保证滚动期间零组件重渲染。
   - 横向防溢出放在带 `16px` 内边距的外层滚动容器（`.console-main-content` 的 `overflow-x: hidden; overflow-y: auto`），**不要**在紧贴卡片边缘的 `.console-page-stage` 上设 `overflow-x: clip`，以免左右阴影被硬切。

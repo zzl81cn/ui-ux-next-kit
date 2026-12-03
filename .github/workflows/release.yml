@@ -21,7 +21,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
 
       - name: Create GitHub Release
@@ -30,4 +30,6 @@ jobs:
           generate_release_notes: true
 
       - name: Publish to npmjs (Trusted Publisher OIDC)
-        run: npm publish --provenance --access public
+        run: |
+          npm --version
+          npm publish --provenance --access public

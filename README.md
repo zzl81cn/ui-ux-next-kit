@@ -248,6 +248,17 @@ Agent 读入本 Skill 的 `SKILL.md` 后，按四步执行（用户只需说「�
 3. **结构化报告**：严格按 `templates/report-template.md` 输出，划分 High / Medium / Low，并给出置信度；报告落在**被审计项目根目录**。
 4. **拆解修复分组 (P1–Pn)**：按「能一起改、能一起验」打包独立修复 Prompt，套用 `templates/fix-prompts/` 中的防翻车底线。
 
+## 演进愿景与生态借鉴
+
+`ui-ux-next-kit` 当前已具备企业级控制台界面契约（`references/public-components.md`）、可运行演示（`demo/console`）与基础静态扫描脚本（`scripts/`）。面向下一阶段，我们吸收社区优秀 AI UI Skill 的核心思路，持续向以下四个方向演进：
+
+| 演进方向 | 借鉴参考 | 在 `ui-ux-next-kit` 中的落地愿景 |
+| --- | --- | --- |
+| **可检索的设计知识与模板库** | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（[官网](https://uupm.cc/)） | 将配色、字阶、图表类型、高频后台/官网页面模板结构化为可检索知识库，让 Agent 按业务场景一键匹配方案，不再凭空猜测样式。 |
+| **确定性 UI 质检与 CI 门禁** | [Taste Skill / UI Craft](https://github.com/educlopez/ui-craft)（[官网](https://skills.smoothui.dev/)） | 在现有 `scripts/check-*.sh` 基础上，把审美判断与红线沉淀为可量化的确定性检测规则与设计评分，支持接入 CI 流水线按阈值阻断构建。 |
+| **多方案对比与截图闭环迭代** | [oil-ui](https://github.com/oil-oil/oil-ui)（[官网](https://ui.oiloil.org)） | 突破单一静态模板上限，支持针对关键页面先生成多方向方案横向选型，再基于真实渲染截图持续迭代打磨细节。 |
+| **完整的设计词汇表与上线级交付** | [Impeccable](https://github.com/pbakaus/impeccable)（[官网](https://impeccable.style)） | 持续扩充设计系统词汇表、动效物理与交互契约，让 AI 无论从零搭建还是存量重构，都能全程严守项目设计体系、直达可上线交付水准。 |
+
 ## 目录
 
 标准开源 Skill 布局（可发布到 GitHub，经 Git Submodule、软链或复制到 `.cursor/skills` 一键加载）：
@@ -306,4 +317,4 @@ bash /path/to/ui-ux-next-kit/scripts/run-all.sh
 
 ## License
 
-MIT · `0.0.14`
+MIT · `0.0.16`

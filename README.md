@@ -258,6 +258,18 @@ Agent 读入本 Skill 的 `SKILL.md` 后，按四步执行（用户只需说「�
 | **确定性 UI 质检与 CI 门禁** | [Taste Skill / UI Craft](https://github.com/educlopez/ui-craft)（[官网](https://skills.smoothui.dev/)） | 在现有 `scripts/check-*.sh` 基础上，把审美判断与红线沉淀为可量化的确定性检测规则与设计评分，支持接入 CI 流水线按阈值阻断构建。 |
 | **多方案对比与截图闭环迭代** | [oil-ui](https://github.com/oil-oil/oil-ui)（[官网](https://ui.oiloil.org)） | 突破单一静态模板上限，支持针对关键页面先生成多方向方案横向选型，再基于真实渲染截图持续迭代打磨细节。 |
 | **完整的设计词汇表与上线级交付** | [Impeccable](https://github.com/pbakaus/impeccable)（[官网](https://impeccable.style)） | 持续扩充设计系统词汇表、动效物理与交互契约，让 AI 无论从零搭建还是存量重构，都能全程严守项目设计体系、直达可上线交付水准。 |
+| **平台原生能力与现代 Web 最佳实践** | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance)（Google Chrome / Edge / Firefox / MDN 共同维护，[文档](https://developer.chrome.com/docs/modern-web-guidance)，Apache-2.0） | 把浏览器原生能力（如 Popover、Dialog、`:has()`、容器查询、Scroll-driven 动画、`scheduler.yield`、`:user-invalid` 等）作为 UI 实现的首选依据：先检索再写代码，优先原生 API 而非堆叠库与 polyfill。 |
+
+### 融合计划：Modern Web Guidance
+
+Modern Web Guidance 的 `skills/modern-web-guidance/guides/` 共 214 篇指南，按 `ui-behaviors`（40）、`ui-components`（23）、`css`（18）、`performance`（29）、`accessibility`（4）、`forms`（19）、`visual-design`（22）等分类，配套 `search` / `retrieve` 两个 CLI 命令。我们的融合分三步推进：
+
+1. **先在本规范中引用（当前）**：在 `references/public-components.md` 相关章节（弹层、表单、看板、动效、问候卡固钉等）标注可检索的 guide ID，实现时先用 `npx -y modern-web-guidance@latest search "<query>"` 查原生方案，再落地。
+2. **接入 Agent 流程（下一版）**：在 `SKILL.md` 的「还原 / 审计」流程里加入「先检索 Modern Web Guidance、再写代码」一步，并在审计报告中标注用到的 guide ID。
+3. **沉淀为本仓库自检项（之后）**：把 guide 中可机械判定的反模式（如用 JS 实现原生 Popover、可检测的 legacy 写法）转为 `scripts/check-*.sh` 的确定性规则。
+
+**许可与署名**：Modern Web Guidance 为 Apache-2.0，`ui-ux-next-kit` 为 MIT。本仓库**不复制**其 guides 正文，只通过官方 CLI 按需检索引用，并在使用处注明来源；若日后要把其内容打包进 npm 包，需先保留 Apache-2.0 许可文本与 NOTICE。
+
 
 ## 目录
 

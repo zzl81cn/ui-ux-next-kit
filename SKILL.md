@@ -18,11 +18,13 @@ description: >-
 用户要还原、对齐、实现某一页时：
 
 1. 先读 `references/public-components.md` 里对应的节，再读该节验收清单。尺寸、文案、顺序、时长以这份为准。
-2. 解剖表里的每一块都要出现。同一处写了多件事要一起做。
-3. 组件默认值不要盖过契约里的数字。对不上就改实现，不要改契约。
-4. 交卷时每条验收写「做到了」或「做不到」。做不到要写出缺的那个数字。
-5. 没写到的交互按 antd 6。实现时同步过 `references/a11y-wcag.md` 与本页相关的条（图标钮名、焦点、键盘、对比、减少动效）；能改的当场改，不要等专项审计。
-6. 改本仓库 `demo/console` 时遵守 README「仓库与演示边界」：**Skill 为主、demo 为辅**；Pages 静态托管；数据用 seed/生成器 + 本机存储；不上数据库、不上常驻 API。执行详情抽屉宽 760、运行日志抽屉宽 960，以 `public-components.md` 与 demo 实现为准。
+2. **先检索、再写代码**：要写 HTML / CSS / 客户端 JS 交互（弹层、下拉、表格、吸顶、滚动动效、表单校验、暗色等）前，按 `references/modern-web-guidance.md` 跑 `npx -y modern-web-guidance@latest search "<2–5 词通用 UI 能力>"`，对得上的 ID 再 `retrieve`；检索结果与契约冲突以契约为准。只写通用能力词，不带产品名、路由或组件名。
+3. 解剖表里的每一块都要出现。同一处写了多件事要一起做。
+4. 组件默认值不要盖过契约里的数字。对不上就改实现，不要改契约。
+5. 交卷时每条验收写「做到了」或「做不到」。做不到要写出缺的那个数字。
+6. 没写到的交互按 antd 6。实现时同步过 `references/a11y-wcag.md` 与本页相关的条（图标钮名、焦点、键盘、对比、减少动效）；能改的当场改，不要等专项审计。
+7. 改本仓库 `demo/console` 时遵守 README「仓库与演示边界」：**Skill 为主、demo 为辅**；Pages 静态托管；数据用 seed/生成器 + 本机存储；不上数据库、不上常驻 API。执行详情抽屉宽 760、运行日志抽屉宽 960，以 `public-components.md` 与 demo 实现为准。
+8. 实现确实用了某个 guide 时，交付说明里加一行署名：「实现参考了 Modern Web Guidance（guide: `<id>`）」。
 
 对前端项目做只读 UI/UX 审计时才走下面的流程：定基准 → 按 A–I 维度扫描 → 落盘结构化报告 → 拆修复分组 Prompt → 给出规则沉淀建议。
 
@@ -72,6 +74,8 @@ bash <skill-root>/scripts/run-all.sh
 ```
 
 或分别运行 `check-tokens.sh`、`check-globals.sh`、`check-a11y.sh`。脚本输出是**线索**，需人工复核后再写入报告。排除 Token 定义文件、第三方与构建产物。
+
+**原生方案对照（每次审计必做）**：对 B、C、D、E、G 维里涉及交互控件或布局的发现，按 `references/modern-web-guidance.md` 第 2 节选 query，`search` → `retrieve`（只读，不写项目）。把用到的 guide ID 写进该条的「原生方案参考」行；检索不到就写「无」，并记入报告「覆盖说明」。
 
 **G 可访问性（每次审计必做）**：按 `references/a11y-wcag.md` 子集给结论；`check-a11y.sh` 命中映射到准则 ID（P/O/U/R）；修复话术用该文件「建议话术」。不是完整 WCAG 合规声明。
 

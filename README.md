@@ -265,8 +265,8 @@ Agent 读入本 Skill 的 `SKILL.md` 后，按四步执行（用户只需说「�
 Modern Web Guidance 的 `skills/modern-web-guidance/guides/` 共 214 篇指南，按 `ui-behaviors`（40）、`ui-components`（23）、`css`（18）、`performance`（29）、`accessibility`（4）、`forms`（19）、`visual-design`（22）等分类，配套 `search` / `retrieve` 两个 CLI 命令。我们的融合分三步推进：
 
 1. **先在本规范中引用（当前）**：在 `references/public-components.md` 相关章节（弹层、表单、看板、动效、问候卡固钉等）标注可检索的 guide ID，实现时先用 `npx -y modern-web-guidance@latest search "<query>"` 查原生方案，再落地。
-2. **接入 Agent 流程（下一版）**：在 `SKILL.md` 的「还原 / 审计」流程里加入「先检索 Modern Web Guidance、再写代码」一步，并在审计报告中标注用到的 guide ID。
-3. **沉淀为本仓库自检项（之后）**：把 guide 中可机械判定的反模式（如用 JS 实现原生 Popover、可检测的 legacy 写法）转为 `scripts/check-*.sh` 的确定性规则。
+2. **接入 Agent 流程（已完成）**：`SKILL.md` 的「还原 / 审计」流程已加入「先检索、再写代码」，检索口径与场景对照见 `references/modern-web-guidance.md`；审计报告模板新增「原生方案参考」与「已 retrieve 的 guide ID」。
+3. **沉淀为本仓库自检项（待办）**：把 guide 中可机械判定的反模式（如用 JS 实现原生 Popover、可检测的 legacy 写法）转为 `scripts/check-*.sh` 的确定性规则。
 
 **许可与署名**：Modern Web Guidance 为 Apache-2.0，`ui-ux-next-kit` 为 MIT。本仓库**不复制**其 guides 正文，只通过官方 CLI 按需检索引用，并在使用处注明来源；若日后要把其内容打包进 npm 包，需先保留 Apache-2.0 许可文本与 NOTICE。
 
@@ -290,6 +290,7 @@ ui-ux-next-kit/                   # 仓库目录（Skill 名：ui-ux-next-kit）
 │   ├── forecast-trend-spec.md    # 预测趋势折线规格（切分日、单图 / 双图、波动区间）
 │   ├── a11y-wcag.md              # 控制台 WCAG 2.2 AA 子集（审计/还原必过）
 │   ├── figma-handoff.md          # Figma 若是 Arco：手绘规格 + antd v6，不硬套
+│   ├── modern-web-guidance.md    # Modern Web Guidance 检索口径、场景 query 对照、报告 guide ID 标注
 │   ├── audit-dimensions.md       # A–I 维度判定与红线
 │   └── rules-sediment.md         # 规则沉淀说明
 ├── examples/                     # 示例页（admin-home、site-home：tokens + MASTER.md + 页面）

@@ -1,7 +1,7 @@
 import { InfoCircleOutlined, QuestionCircleOutlined } from "@ant-design/icons";
 import { Alert, Button, Card, DatePicker, Drawer, Popconfirm, Radio, Select, Spin, Tooltip, Typography } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { DurationRing } from "../charts/DurationRing";
 import { TrendChart } from "../charts/TrendChart";
@@ -262,30 +262,76 @@ export function StatsPage() {
   }).format(now);
 
   const helloRef = useRef<HTMLElement>(null);
-  const [helloProgress, setHelloProgress] = useState(0);
+  const [helloCollapsible, setHelloCollapsible] = useState(true);
   const [ringReplay, setRingReplay] = useState(0);
 
   useEffect(() => {
     const el = helloRef.current;
     if (!el) return;
     const scroller = (el.closest(".console-main-content") as HTMLElement | null) ?? window;
-    const DIST = 64; // 与 ΔH = 118 - 54 = 64px 严格 1:1，配合 margin-bottom 补偿保持 16px 视觉间距恒定
+    const H1 = 54;
+    let dist = 64;
+    let lastP = -1;
     let raf = 0;
+
+    const applyProgress = (p: number) => {
+      if (Math.abs(p - lastP) < 0.002) return;
+      lastP = p;
+      el.style.setProperty("--sh-p", String(p));
+      el.classList.toggle("is-stuck", dist > 0 && p > 0.04);
+    };
+
+    const measure = () => {
+      const wideEnough = el.clientWidth >= 680;
+      if (!wideEnough) {
+        dist = 0;
+        setHelloCollapsible(false);
+        el.style.removeProperty("--sh-h0");
+        el.style.removeProperty("--sh-delta");
+        applyProgress(0);
+        return;
+      }
+      setHelloCollapsible(true);
+      const prevH = el.style.height;
+      const prevMb = el.style.marginBottom;
+      const prevP = el.style.getPropertyValue("--sh-p");
+      el.style.setProperty("--sh-p", "0");
+      el.style.height = "auto";
+      el.style.marginBottom = "0px";
+      const h0 = Math.max(H1 + 24, Math.round(el.getBoundingClientRect().height));
+      el.style.height = prevH;
+      el.style.marginBottom = prevMb;
+      if (prevP) el.style.setProperty("--sh-p", prevP);
+      dist = Math.max(1, h0 - H1);
+      el.style.setProperty("--sh-h0", `${h0}px`);
+      el.style.setProperty("--sh-delta", `${dist}px`);
+    };
 
     const sync = () => {
       raf = 0;
+      if (dist <= 0) {
+        applyProgress(0);
+        return;
+      }
       const top = scroller === window ? window.scrollY : (scroller as HTMLElement).scrollTop;
-      const next = Math.max(0, Math.min(1, top / DIST));
-      setHelloProgress((prev) => (Math.abs(prev - next) < 0.005 ? prev : next));
+      applyProgress(Math.max(0, Math.min(1, top / dist)));
     };
 
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(sync);
     };
 
+    measure();
     sync();
+
+    const ro = new ResizeObserver(() => {
+      measure();
+      sync();
+    });
+    ro.observe(el);
     scroller.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      ro.disconnect();
       scroller.removeEventListener("scroll", onScroll);
       if (raf) window.cancelAnimationFrame(raf);
     };
@@ -304,8 +350,7 @@ export function StatsPage() {
       ) : null}
       <section
         ref={helloRef}
-        className={["stats-hello", helloProgress > 0.04 ? "is-stuck" : ""].filter(Boolean).join(" ")}
-        style={{ "--sh-p": helloProgress } as CSSProperties}
+        className={["stats-hello", helloCollapsible ? "is-collapsible" : ""].filter(Boolean).join(" ")}
       >
         {refreshing ? <Spin className="stats-refresh" size="small" /> : null}
         <div className="stats-hello__copy">

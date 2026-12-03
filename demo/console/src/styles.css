@@ -1109,7 +1109,8 @@ html[data-console-theme="dark"] .console-login-feishu:hover {
   flex: 1;
   min-height: 0;
   padding: 16px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .console-main-content.is-lock {
@@ -1838,13 +1839,11 @@ html[data-console-theme="dark"] .console-executions-pane > .console-pro-table > 
 
 .stats-hello {
   --sh-p: 0;
-  position: sticky;
-  top: 0;
+  --sh-h0: 118px;
+  --sh-delta: 64px;
+  position: relative;
   z-index: 18;
   box-sizing: border-box;
-  height: calc(118px - 64px * var(--sh-p));
-  margin-bottom: calc(64px * var(--sh-p));
-  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: calc(16px - 4px * var(--sh-p));
@@ -1861,8 +1860,31 @@ html[data-console-theme="dark"] .console-executions-pane > .console-pro-table > 
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+.stats-hello.is-collapsible {
+  position: sticky;
+  top: 0;
+  height: calc(var(--sh-h0) - var(--sh-delta) * var(--sh-p));
+  margin-bottom: calc(var(--sh-delta) * var(--sh-p));
+}
+
+/* 吸顶时用页面底色遮住卡片顶部与顶栏之间的缝隙，防止下方卡片从顶缝漏出 */
+.stats-hello.is-stuck::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: -17px;
+  height: 16px;
+  background: var(--ant-color-bg-layout, #f5f5f5);
+  pointer-events: none;
+}
+
+html[data-console-theme="dark"] .stats-hello.is-stuck::before {
+  background: var(--ant-color-bg-layout, #000);
+}
+
 .stats-hello.is-stuck {
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 10px 28px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 8px 18px -6px rgba(15, 23, 42, 0.14);
 }
 
 html[data-console-theme="dark"] .stats-hello {
@@ -1875,7 +1897,7 @@ html[data-console-theme="dark"] .stats-hello {
 }
 
 html[data-console-theme="dark"] .stats-hello.is-stuck {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 10px 30px rgba(0, 0, 0, 0.52);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 10px 20px -6px rgba(0, 0, 0, 0.5);
 }
 
 .stats-hello__copy {
@@ -3626,7 +3648,6 @@ html[data-console-theme="dark"] .dept-tree-summary__pill--node {
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  overflow-x: clip;
 }
 
 .console-page-motion {

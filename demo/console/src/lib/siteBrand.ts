@@ -36,7 +36,7 @@ const SEED_BRAND: Brand = {
   logo_collapsed_url: PRODUCT_LOGO_COLLAPSED,
   favicon_url: PRODUCT_FAVICON,
   site_name: "",
-  site_tag: "dev",
+  site_tag: __KIT_VERSION__,
   logo_alt: PRODUCT_NAME,
   home_url: "",
 };

@@ -19,6 +19,8 @@ export function LoginPage() {
   const [form] = Form.useForm<{ username: string; password: string; captcha_code: string }>();
   const [captcha, setCaptcha] = useState<{ captcha_id: string; image: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  /** 极光画布延后挂载：先让登录卡可点，再在空闲时挂特效，避免移动端开页假死 */
+  const [fxReady, setFxReady] = useState(false);
   const captchaInputRef = useRef<InputRef>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
@@ -44,6 +46,34 @@ export function LoginPage() {
     reloadCaptcha();
     if (loadCaptchaSettings().enabled) captchaInputRef.current?.focus();
   }, [reloadCaptcha]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    let raf2 = 0;
+    const arm = () => {
+      if (!cancelled) setFxReady(true);
+    };
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        if (typeof window.requestIdleCallback === "function") {
+          idleId = window.requestIdleCallback(arm, { timeout: 280 });
+        } else {
+          timeoutId = window.setTimeout(arm, 48);
+        }
+      });
+    });
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      if (idleId != null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId != null) window.clearTimeout(timeoutId);
+    };
+  }, []);
 
   useEffect(
     () => () => {
@@ -127,27 +157,29 @@ export function LoginPage() {
   }
 
   return (
-    <div className="console-login">
-      <div className="console-login__canvas" aria-hidden="true">
-        {/* 三团大晕：位置固定，青 / 紫 / 蓝三色在三个位置上轮转互换 */}
-        <span className="console-login__wash console-login__wash--bl">
-          <i className="console-login__tone console-login__tone--teal" />
-          <i className="console-login__tone console-login__tone--violet" />
-          <i className="console-login__tone console-login__tone--blue" />
-        </span>
-        <span className="console-login__wash console-login__wash--right">
-          <i className="console-login__tone console-login__tone--teal" />
-          <i className="console-login__tone console-login__tone--violet" />
-          <i className="console-login__tone console-login__tone--blue" />
-        </span>
-        <span className="console-login__wash console-login__wash--top">
-          <i className="console-login__tone console-login__tone--teal" />
-          <i className="console-login__tone console-login__tone--violet" />
-          <i className="console-login__tone console-login__tone--blue" />
-        </span>
-        <span className="console-login__orb console-login__orb--a" />
-        <span className="console-login__orb console-login__orb--b" />
-      </div>
+    <div className={fxReady ? "console-login is-fx-ready" : "console-login"}>
+      {fxReady ? (
+        <div className="console-login__canvas" aria-hidden="true">
+          {/* 三团大晕：位置固定，青 / 紫 / 蓝三色在三个位置上轮转互换 */}
+          <span className="console-login__wash console-login__wash--bl">
+            <i className="console-login__tone console-login__tone--teal" />
+            <i className="console-login__tone console-login__tone--violet" />
+            <i className="console-login__tone console-login__tone--blue" />
+          </span>
+          <span className="console-login__wash console-login__wash--right">
+            <i className="console-login__tone console-login__tone--teal" />
+            <i className="console-login__tone console-login__tone--violet" />
+            <i className="console-login__tone console-login__tone--blue" />
+          </span>
+          <span className="console-login__wash console-login__wash--top">
+            <i className="console-login__tone console-login__tone--teal" />
+            <i className="console-login__tone console-login__tone--violet" />
+            <i className="console-login__tone console-login__tone--blue" />
+          </span>
+          <span className="console-login__orb console-login__orb--a" />
+          <span className="console-login__orb console-login__orb--b" />
+        </div>
+      ) : null}
       <div className="console-login-card" ref={cardRef} onMouseMove={trackPointer} onMouseLeave={leavePointer}>
         {brand.logo_url ? (
           <img src={brand.logo_url} alt={brand.site_name || PRODUCT_NAME} style={{ height: 40, width: "auto" }} />

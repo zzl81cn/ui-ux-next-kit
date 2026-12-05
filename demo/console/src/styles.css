@@ -54,12 +54,18 @@ html[data-console-theme="dark"] .console-login {
   background: linear-gradient(180deg, #0e1118, #131a2b);
 }
 
-/* 极光画布：大晕 + 点阵 + 光球，在底色之上、卡片之下，不接指针 */
+/* 极光画布：大晕 + 点阵 + 光球，在底色之上、卡片之下，不接指针；延后挂载后淡入 */
 .console-login__canvas {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  opacity: 0;
+}
+
+.console-login.is-fx-ready .console-login__canvas {
+  opacity: 1;
+  transition: opacity 0.45s ease;
 }
 
 /*
@@ -130,12 +136,11 @@ html[data-console-theme="dark"] .console-login__canvas::before {
   background-image: radial-gradient(circle, rgb(147 180 255 / 28%) 1px, transparent 1px);
 }
 
-/* 光球：亮度对齐线上旧版（蓝 26% / 紫 22%）；蓝↔紫此消彼长互换，漂移不变 */
+/* 光球：用径向渐变软边（不用 filter:blur，避免移动端合成假死）；蓝↔紫此消彼长，漂移只动 transform */
 .console-login__orb {
   position: absolute;
   z-index: 1;
   border-radius: 50%;
-  filter: blur(72px);
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-direction: alternate;
@@ -145,7 +150,7 @@ html[data-console-theme="dark"] .console-login__canvas::before {
 .console-login__orb::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -18%;
   border-radius: inherit;
   animation-duration: 20s;
   animation-timing-function: ease-in-out;
@@ -163,12 +168,12 @@ html[data-console-theme="dark"] .console-login__canvas::before {
 }
 
 .console-login__orb--a::before {
-  background: rgb(22 93 255 / 26%);
+  background: radial-gradient(circle at 50% 50%, rgb(22 93 255 / 42%) 0%, rgb(22 93 255 / 18%) 38%, transparent 70%);
   animation-name: console-login-orb-tone-out;
 }
 
 .console-login__orb--a::after {
-  background: rgb(222 104 255 / 22%);
+  background: radial-gradient(circle at 50% 50%, rgb(222 104 255 / 36%) 0%, rgb(222 104 255 / 14%) 38%, transparent 70%);
   opacity: 0;
   animation-name: console-login-orb-tone-in;
 }
@@ -183,32 +188,32 @@ html[data-console-theme="dark"] .console-login__canvas::before {
 }
 
 .console-login__orb--b::before {
-  background: rgb(222 104 255 / 22%);
+  background: radial-gradient(circle at 50% 50%, rgb(222 104 255 / 36%) 0%, rgb(222 104 255 / 14%) 38%, transparent 70%);
   animation-name: console-login-orb-tone-out;
   animation-delay: -10s;
 }
 
 .console-login__orb--b::after {
-  background: rgb(22 93 255 / 26%);
+  background: radial-gradient(circle at 50% 50%, rgb(22 93 255 / 42%) 0%, rgb(22 93 255 / 18%) 38%, transparent 70%);
   opacity: 0;
   animation-name: console-login-orb-tone-in;
   animation-delay: -10s;
 }
 
 html[data-console-theme="dark"] .console-login__orb--a::before {
-  background: rgb(22 93 255 / 30%);
+  background: radial-gradient(circle at 50% 50%, rgb(22 93 255 / 48%) 0%, rgb(22 93 255 / 20%) 38%, transparent 70%);
 }
 
 html[data-console-theme="dark"] .console-login__orb--a::after {
-  background: rgb(222 104 255 / 18%);
+  background: radial-gradient(circle at 50% 50%, rgb(222 104 255 / 30%) 0%, rgb(222 104 255 / 12%) 38%, transparent 70%);
 }
 
 html[data-console-theme="dark"] .console-login__orb--b::before {
-  background: rgb(222 104 255 / 18%);
+  background: radial-gradient(circle at 50% 50%, rgb(222 104 255 / 30%) 0%, rgb(222 104 255 / 12%) 38%, transparent 70%);
 }
 
 html[data-console-theme="dark"] .console-login__orb--b::after {
-  background: rgb(22 93 255 / 30%);
+  background: radial-gradient(circle at 50% 50%, rgb(22 93 255 / 48%) 0%, rgb(22 93 255 / 20%) 38%, transparent 70%);
 }
 
 @keyframes console-login-orb-a {
@@ -338,6 +343,56 @@ html[data-console-theme="dark"] .console-login-title__text {
 
   .console-login__orb::after {
     opacity: 0;
+  }
+
+  .console-login.is-fx-ready .console-login__canvas {
+    transition: none;
+  }
+}
+
+/*
+ * 窄屏 / 触屏粗指针：静帧极光 + 关掉 backdrop-filter。
+ * 构图与减弱动效相同，卡片改用不透明实底，避免毛玻璃每帧重采样导致开页假死。
+ */
+@media (max-width: 767.98px), ((hover: none) and (pointer: coarse)) {
+  .console-login__tone,
+  .console-login__orb,
+  .console-login__orb::before,
+  .console-login__orb::after,
+  .console-login-title__text {
+    animation: none;
+  }
+
+  .console-login__tone {
+    opacity: 0;
+  }
+
+  .console-login__wash--bl .console-login__tone--teal,
+  .console-login__wash--right .console-login__tone--violet,
+  .console-login__wash--top .console-login__tone--blue {
+    opacity: 1;
+  }
+
+  .console-login__orb::before {
+    opacity: 1;
+  }
+
+  .console-login__orb::after {
+    opacity: 0;
+  }
+
+  .console-login-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(255 255 255 / 94%);
+  }
+
+  html[data-console-theme="dark"] .console-login-card {
+    background: rgb(31 31 31 / 92%);
+  }
+
+  .console-login.is-fx-ready .console-login__canvas {
+    transition: none;
   }
 }
 

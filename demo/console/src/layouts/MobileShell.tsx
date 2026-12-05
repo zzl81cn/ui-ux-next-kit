@@ -174,18 +174,26 @@ export function MobileShell() {
     <div className="mobile-shell">
       <SafeArea position="top" />
       <header className="mobile-shell__bar">
-        <div className="mobile-shell__leading">
-          {isDetail ? (
+        {isDetail ? (
+          <div className="mobile-shell__leading">
             <button type="button" className="mobile-shell__back" aria-label="返回" onClick={back}>
               <LeftOutlined />
             </button>
-          ) : (
-            <BrandHomeLink brand={brand} className="mobile-shell__brand-link">
-              <MobileLogo src={logoSrc} fallback={brand.logo_url} alt={brandTitle(brand)} />
-            </BrandHomeLink>
-          )}
-        </div>
-        <h1 className="mobile-shell__title">{title}</h1>
+          </div>
+        ) : null}
+        {/* 列表页与桌面一致：Logo + 站名 + 角标；详情页：页名 + 角标 */}
+        {isDetail ? (
+          <div className="mobile-shell__title-wrap">
+            <h1 className="mobile-shell__title">{title}</h1>
+            {brand.site_tag ? <span className="console-brand-tag">{brand.site_tag}</span> : null}
+          </div>
+        ) : (
+          <BrandHomeLink brand={brand} className="mobile-shell__brand-link mobile-shell__brand-lockup">
+            <MobileLogo src={logoSrc} fallback={brand.logo_url} alt={brandTitle(brand)} />
+            <span className="mobile-shell__site-name">{brandTitle(brand)}</span>
+            {brand.site_tag ? <span className="console-brand-tag">{brand.site_tag}</span> : null}
+          </BrandHomeLink>
+        )}
         <div className="mobile-shell__actions">
           <NotificationBell mobile />
           <button type="button" className="mobile-shell__account" aria-label="菜单与账号" onClick={() => setMenuOpen(true)}>
@@ -194,7 +202,6 @@ export function MobileShell() {
           </button>
         </div>
       </header>
-      {brand.site_tag ? <div className="mobile-shell__site-tag">{brand.site_tag}</div> : null}
       <main className="mobile-shell__content">
         <div key={pageMotion.key} className={`mobile-shell__page is-${pageMotion.direction}`}>
           <Outlet />

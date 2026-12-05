@@ -3237,13 +3237,42 @@ html[data-console-theme="dark"] .rate-row:hover .rate-detail {
   }
 }
 
+/* 手机壳：问候卡同样随滚收缩固钉；横排标题 + 窗口控件，收缩时藏副文案与「口径说明」 */
 @media (max-width: 767.98px) {
   .stats-hello {
     top: 0;
-    height: auto;
-    margin-bottom: 0;
-    grid-template-columns: 1fr;
-    padding: 16px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: calc(12px - 4px * var(--sh-p));
+    padding: calc(14px - 6px * var(--sh-p)) calc(14px - 2px * var(--sh-p));
+    align-items: center;
+  }
+
+  .stats-hello h1 {
+    font-size: calc(18px - 3px * var(--sh-p));
+  }
+
+  .stats-hello.is-collapsible .stats-guide {
+    max-width: calc(88px * max(0, calc(1 - var(--sh-p) * 1.35)));
+    margin-inline: 0;
+    padding-inline: calc(15px * max(0, calc(1 - var(--sh-p) * 1.35)));
+    opacity: max(0, calc(1 - var(--sh-p) * 1.35));
+    overflow: hidden;
+    pointer-events: auto;
+    border-width: calc(1px * max(0, calc(1 - var(--sh-p) * 1.35)));
+  }
+
+  .stats-hello.is-collapsible.is-stuck .stats-guide {
+    pointer-events: none;
+  }
+
+  .stats-hello-sticky.is-collapsible {
+    /* 贴着手机壳内容区顶；顶栏在滚动容器外 */
+    top: 0;
+  }
+
+  .stats-hello-sticky:has(.stats-hello.is-stuck)::before {
+    top: -12px;
+    height: 24px;
   }
 }
 

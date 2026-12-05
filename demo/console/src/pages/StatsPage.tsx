@@ -268,8 +268,13 @@ export function StatsPage() {
   useEffect(() => {
     const el = helloRef.current;
     if (!el) return;
-    const scroller = (el.closest(".console-main-content") as HTMLElement | null) ?? window;
-    const H1 = 54;
+    const scroller =
+      (el.closest(".mobile-shell__content") as HTMLElement | null) ??
+      (el.closest(".console-main-content") as HTMLElement | null) ??
+      window;
+    const mobile = scroller !== window && (scroller as HTMLElement).classList.contains("mobile-shell__content");
+    /** 手机壳收缩条略高，放下 7 天 / 30 天按钮 */
+    const H1 = mobile ? 56 : 54;
     let dist = 64;
     let lastP = -1;
     let raf = 0;
@@ -282,15 +287,6 @@ export function StatsPage() {
     };
 
     const measure = () => {
-      const wideEnough = el.clientWidth >= 680;
-      if (!wideEnough) {
-        dist = 0;
-        setHelloCollapsible(false);
-        el.style.removeProperty("--sh-h0");
-        el.style.removeProperty("--sh-delta");
-        applyProgress(0);
-        return;
-      }
       setHelloCollapsible(true);
       const prevH = el.style.height;
       const prevMb = el.style.marginBottom;
@@ -302,6 +298,7 @@ export function StatsPage() {
       el.style.height = prevH;
       el.style.marginBottom = prevMb;
       if (prevP) el.style.setProperty("--sh-p", prevP);
+      else el.style.removeProperty("--sh-p");
       dist = Math.max(1, h0 - H1);
       el.style.setProperty("--sh-h0", `${h0}px`);
       el.style.setProperty("--sh-delta", `${dist}px`);

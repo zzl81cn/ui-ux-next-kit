@@ -2180,8 +2180,33 @@ html[data-console-theme="dark"] .activity-board {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* 竖排后日历拉满：等分大格，可点可认（对齐 antd-mobile 月历触控密度） */
   .activity-cal {
-    justify-self: start;
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+    --cal-gap: 8px;
+    --cal-font: 15px;
+    --cal-radius: 10px;
+    --cal-hover-scale: 1.12;
+    --cal-bit-w: 6px;
+    --cal-bit-h: 4px;
+    padding: 12px 10px;
+  }
+
+  /* cqw 相对 .activity-cal 容器，供碎片落点使用 */
+  .activity-cal .activity-day {
+    --cal-cell: calc((100cqw - 20px - 6 * var(--cal-gap)) / 7);
+  }
+
+  .activity-cal-head,
+  .activity-cal-row {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    column-gap: var(--cal-gap);
+  }
+
+  .activity-day .anticon {
+    font-size: 16px;
   }
 }
 
@@ -2269,19 +2294,6 @@ html[data-console-theme="dark"] .activity-cal {
   border-color: rgba(255, 255, 255, 0.08);
 }
 
-/* 活动板变窄（上下排）或手机壳：紧凑档，悬停略收 */
-@container activity-board (max-width: 419.98px) {
-  .activity-cal {
-    --cal-cell: 20px;
-    --cal-gap: 6px;
-    --cal-font: 10px;
-    --cal-radius: 6px;
-    --cal-hover-scale: 1.2;
-    --cal-bit-w: 5px;
-    --cal-bit-h: 3px;
-  }
-}
-
 .activity-cal-grid {
   display: flex;
   flex-direction: column;
@@ -2303,33 +2315,6 @@ html[data-console-theme="dark"] .activity-cal {
   color: var(--ant-color-text-tertiary);
   font-size: var(--cal-font);
   text-align: center;
-}
-
-/* 日历被 max-width 挤扁：再收一档（改子孙，因容器自身不能查自己改自己） */
-@container activity-cal (max-width: 199.98px) {
-  .activity-cal-head,
-  .activity-cal-row {
-    grid-template-columns: repeat(7, minmax(0, 18px));
-    column-gap: 4px;
-  }
-
-  .activity-cal-grid {
-    gap: 4px;
-  }
-
-  .activity-cal-head,
-  .activity-day,
-  .activity-day-num {
-    font-size: 9px;
-  }
-
-  .activity-day {
-    border-radius: 6px;
-    --cal-hover-scale: 1.15;
-    --cal-cell: 18px;
-    --cal-bit-w: 4px;
-    --cal-bit-h: 3px;
-  }
 }
 
 .activity-day {
@@ -2661,14 +2646,30 @@ html[data-console-theme="dark"] .activity-log__item {
   }
 
   .activity-cal {
-    justify-self: start;
-    --cal-cell: 20px;
-    --cal-gap: 6px;
-    --cal-font: 10px;
-    --cal-radius: 6px;
-    --cal-hover-scale: 1.2;
-    --cal-bit-w: 5px;
-    --cal-bit-h: 3px;
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+    --cal-gap: 8px;
+    --cal-font: 15px;
+    --cal-radius: 10px;
+    --cal-hover-scale: 1.12;
+    --cal-bit-w: 6px;
+    --cal-bit-h: 4px;
+    padding: 12px 10px;
+  }
+
+  .activity-cal .activity-day {
+    --cal-cell: calc((100cqw - 20px - 6 * var(--cal-gap)) / 7);
+  }
+
+  .activity-cal-head,
+  .activity-cal-row {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    column-gap: var(--cal-gap);
+  }
+
+  .activity-day .anticon {
+    font-size: 16px;
   }
 
   .activity-log__side {

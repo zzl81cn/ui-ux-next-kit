@@ -6,9 +6,11 @@ import { useMemo, useState, type HTMLAttributes } from "react";
 import { DashFilterField, DashFilterPanel, FilterInput, FilterSelect } from "../components/DashFilterPanel";
 import { ResizableTh } from "../components/ResizableTh";
 import { useTableScrollY } from "../hooks/useTableScrollY";
+import { useNarrow } from "../layouts/useNarrow";
 import { useTableDensity } from "../lib/tableDensity";
 import { LOG_ROWS, LOG_TABS, type LogRow } from "../mock/logs";
 import { useThemeMode } from "../theme/ThemeRoot";
+import { SystemLogsMobile } from "./logs/SystemLogsMobile";
 import { showTotal } from "./listFormat";
 
 type Draft = {
@@ -50,6 +52,7 @@ async function copyText(text: string) {
 }
 
 export function SystemLogsPage() {
+  const mobile = useNarrow();
   const [tab, setTab] = useState<(typeof LOG_TABS)[number]>("全部类型");
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [applied, setApplied] = useState<Draft>(emptyDraft);
@@ -86,6 +89,8 @@ export function SystemLogsPage() {
       return (x < y ? -1 : 1) * sign;
     });
   }, [applied, tab, sort]);
+
+  if (mobile) return <SystemLogsMobile />;
 
   const widthOf = (key: ColKey) => widths[key] ?? COLUMN_WIDTH[key];
   const resize = (key: ColKey) => (next: number) => setWidths((prev) => ({ ...prev, [key]: next }));
@@ -185,6 +190,7 @@ export function SystemLogsPage() {
           </DashFilterField>
           <DashFilterField label="时间范围">
             <DatePicker.RangePicker
+              className="dash-filter-range"
               allowClear={false}
               value={draft.range}
               onChange={(value) => {
@@ -251,7 +257,7 @@ function LogDrawer({ row, dark, onClose }: { row: LogRow | null; dark: boolean; 
   const color = row?.success === false ? "#ff4d4f" : "#52c41a";
   const fields = row
     ? [
-        ["时间", dayjs(row.at).toDate().toLocaleString("zh-CN", { hour12: false })],
+        ["时间", dayjs(row.at).format("YYYY-MM-DD HH:mm:ss")],
         ["操作者", row.actor],
         ["动作", row.action || "—"],
         ["动作键", row.actionKey],

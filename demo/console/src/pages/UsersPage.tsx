@@ -1,9 +1,14 @@
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
-import { App, Button, Drawer, Form, Input, Select, Space, Switch, Tag, Tooltip, Typography, type FormInstance } from "antd";
+import { App, Button, DatePicker, Drawer, Form, Input, Select, Space, Switch, Tag, Tooltip, Typography, type FormInstance } from "antd";
+import dayjs, { type Dayjs } from "dayjs";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DashFilterField, DashFilterPanel, FilterInput, FilterSelect } from "../components/DashFilterPanel";
 import { useTableScrollY } from "../hooks/useTableScrollY";
+import { useNarrow } from "../layouts/useNarrow";
 import { useTableDensity } from "../lib/tableDensity";
+import { UsersMobile } from "./users/UsersMobile";
+
+type DateRange = [Dayjs, Dayjs] | null;
 
 type RoleId = "viewer" | "operator" | "developer" | "admin";
 
@@ -74,8 +79,24 @@ const INITIAL_ROWS: UserRow[] = [
   },
 ];
 
-type Filters = { username: string; display_name: string; email: string; role: string; is_active: boolean | undefined };
-const EMPTY: Filters = { username: "", display_name: "", email: "", role: "", is_active: undefined };
+type Filters = {
+  username: string;
+  display_name: string;
+  email: string;
+  role: string;
+  is_active: boolean | undefined;
+  created_range: DateRange;
+  updated_range: DateRange;
+};
+const EMPTY: Filters = {
+  username: "",
+  display_name: "",
+  email: "",
+  role: "",
+  is_active: undefined,
+  created_range: null,
+  updated_range: null,
+};
 
 type Mode = "create" | "edit" | "view";
 type Session = { mode: Mode; row: UserRow | null };
@@ -123,11 +144,17 @@ function passwordRules(required: boolean) {
   ];
 }
 
-const fmtTime = (iso?: string | null) => (iso ? new Date(iso).toLocaleString("zh-CN", { hour12: false }) : "—");
+const fmtTime = (iso?: string | null) => (iso ? dayjs(iso).format("YYYY-MM-DD HH:mm:ss") : "—");
 
 function matches(value: string, query: string) {
   const needle = query.trim().toLowerCase();
   return !needle || value.toLowerCase().includes(needle);
+}
+
+function inDayRange(iso: string, range: DateRange) {
+  if (!range) return true;
+  const when = dayjs(iso);
+  return !when.isBefore(range[0].startOf("day")) && !when.isAfter(range[1].endOf("day"));
 }
 
 function draftOf(session: Session): FormValues {
@@ -139,6 +166,7 @@ function draftOf(session: Session): FormValues {
 }
 
 export function UsersPage() {
+  const mobile = useNarrow();
   const { message, modal } = App.useApp();
   const [rows, setRows] = useState<UserRow[]>(INITIAL_ROWS);
   const [draft, setDraft] = useState<Filters>(EMPTY);
@@ -272,6 +300,18 @@ export function UsersPage() {
         },
       },
       {
+        title: "创建时间",
+        dataIndex: "created_at",
+        width: 170,
+        render: (_, row) => fmtTime(row.created_at),
+      },
+      {
+        title: "修改时间",
+        dataIndex: "updated_at",
+        width: 170,
+        render: (_, row) => fmtTime(row.updated_at),
+      },
+      {
         title: "操作",
         width: 168,
         fixed: "right",
@@ -297,14 +337,24 @@ export function UsersPage() {
     [session],
   );
 
+  if (mobile) return <UsersMobile />;
+
   const filtering =
-    applied.username.trim() !== "" || applied.display_name.trim() !== "" || applied.email.trim() !== "" || applied.role !== "" || applied.is_active !== undefined;
+    applied.username.trim() !== "" ||
+    applied.display_name.trim() !== "" ||
+    applied.email.trim() !== "" ||
+    applied.role !== "" ||
+    applied.is_active !== undefined ||
+    applied.created_range != null ||
+    applied.updated_range != null;
   const filtered = rows.filter((row) => {
     if (!matches(row.username, applied.username)) return false;
     if (!matches(row.display_name, applied.display_name)) return false;
     if (!matches(row.email, applied.email)) return false;
     if (applied.role && row.role !== applied.role) return false;
     if (applied.is_active !== undefined && row.is_active !== applied.is_active) return false;
+    if (!inDayRange(row.created_at, applied.created_range)) return false;
+    if (!inDayRange(row.updated_at, applied.updated_range)) return false;
     return true;
   });
   const search = () => setApplied(draft);
@@ -350,6 +400,28 @@ export function UsersPage() {
             onChange={(value) => setDraft((prev) => ({ ...prev, is_active: typeof value === "boolean" ? value : undefined }))}
           />
         </DashFilterField>
+        <DashFilterField label="创建时间">
+          <DatePicker.RangePicker
+            className="dash-filter-range"
+            value={draft.created_range}
+            onChange={(value) => {
+              const start = value?.[0];
+              const end = value?.[1];
+              setDraft((prev) => ({ ...prev, created_range: start && end ? [start, end] : null }));
+            }}
+          />
+        </DashFilterField>
+        <DashFilterField label="修改时间">
+          <DatePicker.RangePicker
+            className="dash-filter-range"
+            value={draft.updated_range}
+            onChange={(value) => {
+              const start = value?.[0];
+              const end = value?.[1];
+              setDraft((prev) => ({ ...prev, updated_range: start && end ? [start, end] : null }));
+            }}
+          />
+        </DashFilterField>
       </DashFilterPanel>
       <ProTable<UserRow>
         className="console-pro-table"
@@ -368,7 +440,7 @@ export function UsersPage() {
         size={density.size}
         onSizeChange={density.onSizeChange}
         tableLayout="fixed"
-        scroll={{ x: 938, y: scrollY }}
+        scroll={{ x: 1278, y: scrollY }}
         pagination={false}
         locale={{ emptyText: filtering ? "没有符合条件的用户。清空筛选或换条件再试。" : "还没有控制台用户。点「新建用户」添加账号。" }}
       />
@@ -458,7 +530,7 @@ function UserAccountForm({ form, session }: { form: FormInstance<FormValues>; se
           <Form.Item label="创建时间">
             <Input value={fmtTime(row.created_at)} />
           </Form.Item>
-          <Form.Item label="更新时间">
+          <Form.Item label="修改时间">
             <Input value={fmtTime(row.updated_at)} />
           </Form.Item>
         </>

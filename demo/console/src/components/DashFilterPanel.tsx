@@ -1,6 +1,7 @@
 import { DownOutlined } from "@ant-design/icons";
 import { Button, Input, Select } from "antd";
 import { FILTER_EXPANDED_KEY, loadFilterExpanded, saveFilterExpanded } from "../lib/filterExpanded";
+import { emitFilterSlide } from "../lib/filterSlide";
 import {
   Children,
   Fragment,
@@ -80,11 +81,14 @@ export function DashFilterPanel({
   const [morePhase, setMorePhase] = useState<"closed" | "open" | "closing">(() => (loadFilterExpanded(defaultExpanded) ? "open" : "closed"));
   const touched = useRef(false);
   const [sliding, setSliding] = useState(false);
+  const slidingRef = useRef(false);
 
   useLayoutEffect(() => {
     const el = rootRef.current;
     if (!el) return;
     const apply = (width: number) => {
+      // 高度动画期间出现滚动条会改可用宽；中途重算列数会打断滑动，卡一下
+      if (slidingRef.current) return;
       const next = Math.max(0, Math.round(width));
       setContainerWidth((prev) => (prev === next ? prev : next));
     };
@@ -94,6 +98,14 @@ export function DashFilterPanel({
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  useLayoutEffect(() => {
+    if (sliding) return;
+    const el = rootRef.current;
+    if (!el) return;
+    const next = Math.max(0, Math.round(el.getBoundingClientRect().width));
+    setContainerWidth((prev) => (prev === next ? prev : next));
+  }, [sliding]);
 
   // 多标签页同步：只影响还没手动切换过本面板的实例
   useEffect(() => {
@@ -116,6 +128,12 @@ export function DashFilterPanel({
   const prefersReducedMotion = () =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const setSlide = (next: boolean) => {
+    slidingRef.current = next;
+    setSliding(next);
+    emitFilterSlide(next);
+  };
+
   const toggleMore = () => {
     const el = bodyRef.current;
     if (!el) return;
@@ -124,7 +142,7 @@ export function DashFilterPanel({
     if (prefersReducedMotion()) {
       el.style.height = "";
       el.style.overflow = "";
-      setSliding(false);
+      setSlide(false);
       setMorePhase(morePhase === "open" ? "closed" : "open");
       return;
     }
@@ -138,7 +156,7 @@ export function DashFilterPanel({
     el.style.height = `${current}px`;
     if (morePhase === "closed" || morePhase === "closing") setMorePhase("open");
     else setMorePhase("closing");
-    setSliding(true);
+    setSlide(true);
   };
 
   useLayoutEffect(() => {
@@ -180,7 +198,7 @@ export function DashFilterPanel({
       actionsRef.current.style.transform = "";
       actionsRef.current.style.transition = "";
     }
-    setSliding(false);
+    setSlide(false);
   };
 
   const onBodyTransitionEnd = (event: TransitionEvent<HTMLDivElement>) => {
@@ -206,7 +224,7 @@ export function DashFilterPanel({
         actionsRef.current.style.transform = "";
         actionsRef.current.style.transition = "";
       }
-      setSliding(false);
+      setSlide(false);
     }, Math.max(0, 560 - elapsed - 40));
     return () => window.clearTimeout(timer);
   }, [sliding, morePhase]);

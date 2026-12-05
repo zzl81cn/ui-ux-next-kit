@@ -1,6 +1,7 @@
 import { DownOutlined } from "@ant-design/icons";
 import { Button, Tag } from "antd";
 import { useEffect, useLayoutEffect, useRef, useState, type TransitionEvent } from "react";
+import { emitFilterSlide } from "../lib/filterSlide";
 
 /** 展开态；兼容旧键 `console-tag-filter-expanded`。 */
 const QUICK_FILTER_EXPANDED_KEY = "console-quick-filter-expanded";
@@ -90,6 +91,7 @@ export function DashQuickFilter({
     setExpanded(next);
     saveExpanded(next);
     setSliding(true);
+    emitFilterSlide(true);
     requestAnimationFrame(() => {
       el.style.height = "auto";
       const target = el.scrollHeight;
@@ -103,6 +105,7 @@ export function DashQuickFilter({
     if (event.target !== event.currentTarget || event.propertyName !== "height") return;
     event.currentTarget.style.height = "auto";
     setSliding(false);
+    emitFilterSlide(false);
   }
 
   function toggle(groupKey: string, tag: string) {

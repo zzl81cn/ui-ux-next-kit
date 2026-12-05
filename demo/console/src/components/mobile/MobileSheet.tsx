@@ -1,6 +1,6 @@
 import { CloseOutlined } from "@ant-design/icons";
 import { Popup } from "antd-mobile";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /** antd-mobile 弹层挂进手机壳，才能吃到 `--ant-*` 变量。 */
 export function mobilePopupContainer(): HTMLElement {
@@ -17,6 +17,8 @@ export function MobileSheet({
   extra,
   onClose,
   fit,
+  footer,
+  height,
   children,
 }: {
   open: boolean;
@@ -24,15 +26,32 @@ export function MobileSheet({
   extra?: ReactNode;
   onClose: () => void;
   fit?: boolean;
+  /** 贴底操作区（筛选「重置/查询」、表单「保存」），不随正文滚 */
+  footer?: ReactNode;
+  /** 默认 min(92dvh, 900px)；短表单可传更小 */
+  height?: string | number;
   children: ReactNode;
 }) {
+  const resolvedHeight = fit
+    ? undefined
+    : typeof height === "number"
+      ? `${height}px`
+      : (height ?? "min(92dvh, 900px)");
+
+  const bodyStyle: CSSProperties | undefined = resolvedHeight
+    ? { height: resolvedHeight }
+    : undefined;
+
   return (
     <Popup
       visible={open}
       onMaskClick={onClose}
       onClose={onClose}
       position="bottom"
-      bodyClassName={fit ? "m-sheet m-sheet--fit" : "m-sheet"}
+      bodyClassName={["m-sheet", fit ? "m-sheet--fit" : "", footer ? "m-sheet--footer" : ""]
+        .filter(Boolean)
+        .join(" ")}
+      bodyStyle={bodyStyle}
       getContainer={mobilePopupContainer}
       destroyOnClose
     >
@@ -44,6 +63,7 @@ export function MobileSheet({
         </button>
       </div>
       <div className="m-sheet-body">{children}</div>
+      {footer ? <div className="m-sheet-footer">{footer}</div> : null}
     </Popup>
   );
 }

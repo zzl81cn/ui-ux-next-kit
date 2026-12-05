@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { onFilterSlide } from "../lib/filterSlide";
 
 const BOTTOM = 24;
 const PAGINATION = 42;
@@ -10,7 +11,10 @@ export function useTableScrollY() {
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root) return;
+    // 筛选展开/收起滑动时先别改表高：否则 filter 长高 → 表体变矮 → ResizeObserver → 再 setScrollY，动画全程卡
+    let filterSliding = false;
     const measure = () => {
+      if (filterSliding) return;
       const top = root.getBoundingClientRect().top;
       const filter = root.querySelector(".dash-filter")?.getBoundingClientRect().height ?? 0;
       // 下钻提示条在筛选卡上面，同样占一截高度，加上它和下面一张卡的 16px 间距
@@ -23,12 +27,17 @@ export function useTableScrollY() {
       if (body) observer.observe(body);
     };
     const observer = new ResizeObserver(measure);
+    const stopSlide = onFilterSlide((sliding) => {
+      filterSliding = sliding;
+      if (!sliding) measure();
+    });
     measure();
     observer.observe(root);
     window.addEventListener("resize", measure);
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", measure);
+      stopSlide();
     };
   }, []);
 

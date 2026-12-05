@@ -10,14 +10,15 @@ import { AUDIT_LOG_PATH, ADVANCED_PATH, QUEUE_PATH, RECORDS_PATH, WORKERS_PATH }
 
 const WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"];
 
+/** 碎片落点相对 `--cal-cell`（宽档 24px 时约等于原 -22/-30 等绝对像素） */
 const SPLASH_BITS = [
-  { x: "-22px", y: "-30px", r: "-28deg", c: "#c4b5fd" },
-  { x: "2px", y: "-38px", r: "12deg", c: "#f9a8d4" },
-  { x: "24px", y: "-26px", r: "36deg", c: "#fde68a" },
-  { x: "-28px", y: "-8px", r: "-8deg", c: "#fff" },
-  { x: "26px", y: "-6px", r: "20deg", c: "#a78bfa" },
-  { x: "-10px", y: "-40px", r: "-16deg", c: "#fbcfe8" },
-  { x: "14px", y: "-34px", r: "8deg", c: "#ddd6fe" },
+  { x: -0.92, y: -1.25, r: "-28deg", c: "#c4b5fd" },
+  { x: 0.08, y: -1.58, r: "12deg", c: "#f9a8d4" },
+  { x: 1, y: -1.08, r: "36deg", c: "#fde68a" },
+  { x: -1.17, y: -0.33, r: "-8deg", c: "#fff" },
+  { x: 1.08, y: -0.25, r: "20deg", c: "#a78bfa" },
+  { x: -0.42, y: -1.67, r: "-16deg", c: "#fbcfe8" },
+  { x: 0.58, y: -1.42, r: "8deg", c: "#ddd6fe" },
 ] as const;
 
 type Day = { date: string; count: number };
@@ -86,7 +87,15 @@ function DayBurst({ day }: { day: string }) {
           <span
             key={index}
             className="activity-day-bit"
-            style={{ "--x": bit.x, "--y": bit.y, "--r": bit.r, "--c": bit.c, "--d": `${index * 16}ms` } as CSSProperties}
+            style={
+              {
+                "--x": `calc(var(--cal-cell) * ${bit.x})`,
+                "--y": `calc(var(--cal-cell) * ${bit.y})`,
+                "--r": bit.r,
+                "--c": bit.c,
+                "--d": `${index * 16}ms`,
+              } as CSSProperties
+            }
           />
         ))}
       </span>

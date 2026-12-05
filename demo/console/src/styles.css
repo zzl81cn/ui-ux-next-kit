@@ -4611,12 +4611,18 @@ html[data-console-theme="dark"] .log-drawer__status {
 
 .notice-panel__list {
   max-height: 440px;
-  padding: 4px 0;
+  padding: 10px 12px 12px;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--ant-color-fill-quaternary, rgba(0, 0, 0, 0.02));
 }
 
 .notice-panel.is-mobile .notice-panel__list {
   max-height: none;
+  padding: 12px;
+  gap: 10px;
 }
 
 .notice-item {
@@ -4625,22 +4631,57 @@ html[data-console-theme="dark"] .log-drawer__status {
   align-items: flex-start;
   box-sizing: border-box;
   width: 100%;
-  padding: 10px 16px;
+  padding: 12px 14px;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  background: transparent;
-  border: 0;
+  background: var(--ant-color-bg-container, #fff);
+  border: 1px solid var(--ant-color-border-secondary, rgba(15, 23, 32, 0.06));
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .notice-item:hover {
-  background: var(--ant-color-fill-tertiary, rgba(0, 0, 0, 0.04));
+  background: var(--ant-color-bg-container, #fff);
+  border-color: color-mix(in srgb, var(--ant-color-primary, #1677ff) 28%, transparent);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.notice-item.is-unread {
+  border-color: color-mix(in srgb, var(--ant-color-primary, #1677ff) 22%, transparent);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), inset 3px 0 0 var(--ant-color-primary, #1677ff);
+}
+
+.notice-item.is-unread:hover {
+  border-color: color-mix(in srgb, var(--ant-color-primary, #1677ff) 40%, transparent);
+}
+
+html[data-console-theme="dark"] .notice-panel__list {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html[data-console-theme="dark"] .notice-item {
+  background: var(--ant-color-bg-elevated, #1f1f1f);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+html[data-console-theme="dark"] .notice-item:hover {
+  background: var(--ant-color-bg-elevated, #1f1f1f);
+  border-color: color-mix(in srgb, var(--ant-color-primary, #1677ff) 40%, transparent);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+html[data-console-theme="dark"] .notice-item.is-unread {
+  box-shadow: inset 3px 0 0 var(--ant-color-primary, #1677ff);
 }
 
 .notice-panel.is-mobile .notice-item {
   min-height: 44px;
-  padding: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
 }
 
 .notice-item__dot {

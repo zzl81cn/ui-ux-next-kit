@@ -1,10 +1,11 @@
-import { DeleteOutlined, PlusOutlined } from "@ant-design/icons";
+import { CopyOutlined, DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
 import { DragDropContext, Draggable, Droppable, type DropResult } from "@hello-pangea/dnd";
-import { Button, Input, Select, Space, message } from "antd";
+import { Button, Input, Select, Space, Tag, message } from "antd";
 import { useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { DangerConfirm } from "../../components/DangerConfirm";
 import { PmContextBar } from "../../components/PmContextBar";
+import { PmTaskModal, type PmTaskModalMode } from "../../components/PmTaskModal";
 import { orderTasksByIds } from "../../lib/pmBoardOrder";
 import {
   applyBoardDrag,
@@ -12,13 +13,12 @@ import {
   getPmBoardOrderSnapshot,
   getProject,
   getTasksByProject,
-  nextTaskId,
   PM_OWNERS,
+  PM_TASK_PRIORITY_LABEL,
   PM_TASK_STATUS_LABEL,
   removeTask,
   sortPersonOptions,
   subscribePm,
-  upsertTask,
   type PmTask,
   type PmTaskStatus,
 } from "../../mock/pm";
@@ -48,6 +48,12 @@ export function PmBoardPage() {
 
   const [keyword, setKeyword] = useState("");
   const [assignee, setAssignee] = useState<string>("");
+  const [modal, setModal] = useState<{
+    open: boolean;
+    mode: PmTaskModalMode;
+    status: PmTaskStatus;
+    task?: PmTask | null;
+  }>({ open: false, mode: "create", status: "todo", task: null });
 
   const tasks = useMemo(() => {
     if (!projectId) return [];
@@ -125,18 +131,14 @@ export function PmBoardPage() {
     return <Navigate to="/pm/projects" replace />;
   }
 
-  function addTask(status: PmTaskStatus) {
-    const title = window.prompt("任务标题");
-    if (!title?.trim() || !project) return;
-    const task: PmTask = {
-      id: nextTaskId(),
-      projectId: project.id,
-      title: title.trim(),
-      status,
-      assignee: project.owner,
-    };
-    upsertTask(task);
-    message.success("已添加任务");
+  function syncBoardColumnsFromStore() {
+    if (!projectId) return;
+    for (const col of COLUMNS) {
+      const ids = getTasksByProject(projectId)
+        .filter((t) => t.status === col)
+        .map((t) => t.id);
+      ensureBoardColumnOrder(projectId, col, ids);
+    }
   }
 
   return (
@@ -197,7 +199,17 @@ export function PmBoardPage() {
                                 .join(" ")}
                               style={tiltStyle(dragProvided.draggableProps.style, snapshot.isDragging)}
                             >
-                              <div className="pm-task-card__title">{task.title}</div>
+                              <div
+                                className="pm-task-card__title"
+                                style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}
+                              >
+                                <span>{task.title}</span>
+                                {task.priority ? (
+                                  <Tag bordered={false} className="pm-task-card__priority">
+                                    {PM_TASK_PRIORITY_LABEL[task.priority]}
+                                  </Tag>
+                                ) : null}
+                              </div>
                               <div className="pm-task-card__id">{task.id}</div>
                               <div className="pm-task-card__meta">
                                 <span>{task.assignee}</span>
@@ -208,6 +220,33 @@ export function PmBoardPage() {
                                 ) : null}
                               </div>
                               <div className="pm-task-card__actions">
+                                <Button
+                                  type="link"
+                                  size="small"
+                                  icon={<EditOutlined />}
+                                  onMouseDown={(e) => e.stopPropagation()}
+                                  onClick={() =>
+                                    setModal({
+                                      open: true,
+                                      mode: "edit",
+                                      status: task.status,
+                                      task,
+                                    })
+                                  }
+                                >
+                                  编辑
+                                </Button>
+                                <Button
+                                  type="link"
+                                  size="small"
+                                  icon={<CopyOutlined />}
+                                  onMouseDown={(e) => e.stopPropagation()}
+                                  onClick={() =>
+                                    setModal({ open: true, mode: "copy", status: "todo", task })
+                                  }
+                                >
+                                  复制
+                                </Button>
                                 <DangerConfirm
                                   title={`删除任务「${task.title}」？`}
                                   onConfirm={() => {
@@ -235,7 +274,12 @@ export function PmBoardPage() {
                   )}
                 </Droppable>
                 <footer className="pm-board-column__foot">
-                  <Button type="dashed" block icon={<PlusOutlined />} onClick={() => addTask(status)}>
+                  <Button
+                    type="dashed"
+                    block
+                    icon={<PlusOutlined />}
+                    onClick={() => setModal({ open: true, mode: "create", status, task: null })}
+                  >
                     添加任务
                   </Button>
                 </footer>
@@ -244,6 +288,18 @@ export function PmBoardPage() {
           })}
         </div>
       </DragDropContext>
+
+      <PmTaskModal
+        open={modal.open}
+        mode={modal.mode}
+        projectId={project.id}
+        status={modal.status}
+        task={modal.task}
+        onClose={() => setModal((m) => ({ ...m, open: false }))}
+        onDone={() => {
+          syncBoardColumnsFromStore();
+        }}
+      />
     </div>
   );
 }

@@ -9405,22 +9405,26 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 
 .pm-board-column__body {
   flex: 1;
-  min-height: 0;
+  min-height: 120px;
   overflow: auto;
   padding: 0 10px 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  position: relative;
 }
 
 .pm-board-column__empty {
-  margin: 4px 0;
+  position: absolute;
+  inset: 4px 10px 10px;
+  margin: 0;
   padding: 28px 12px;
   border: 1px dashed var(--ant-color-border);
   border-radius: 8px;
   text-align: center;
   color: var(--ant-color-text-tertiary);
   font-size: 12px;
+  pointer-events: none;
 }
 
 .pm-board-column__foot {
@@ -9438,7 +9442,8 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 }
 
 .pm-task-card.is-dragging {
-  opacity: 0.45;
+  box-shadow: var(--console-elevation-2, 0 8px 24px rgba(15, 23, 42, 0.18));
+  opacity: 1;
 }
 
 .pm-task-card__title {

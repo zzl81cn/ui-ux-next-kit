@@ -29,6 +29,7 @@ import {
 } from "@ant-design/icons";
 import type { ReactNode } from "react";
 import type { MenuNode } from "../mock/menus";
+import { getProject } from "../mock/pm";
 import type { ThemeMode } from "../theme/ThemeRoot";
 
 export const SHELL_ICONS: Record<string, ReactNode> = {
@@ -117,7 +118,39 @@ export function crumbsFor(pathname: string, nodes: MenuNode[], trail: { path: st
   return null;
 }
 
-export function resolveCrumbs(pathname: string, menus: MenuNode[]) {
+export type Crumb = { path: string; name: string };
+
+/** 项目管理详情路由（概览 / 看板 / 带 id 的周报）不进侧栏，面包屑手工拼：项目管理 / 项目列表 / 项目名 / 视图 */
+function resolvePmDetailCrumbs(pathname: string, search: string): Crumb[] | null {
+  const viewLabel =
+    pathname === "/pm/board" ? "看板" : pathname === "/pm/overview" ? "项目概览" : pathname === "/pm/weekly" ? "个人周报" : null;
+  if (!viewLabel) return null;
+
+  const id = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("id");
+  // 周报无 id：走侧栏菜单面包屑（项目管理 / 个人周报）
+  if (pathname === "/pm/weekly" && !id) return null;
+
+  const root: Crumb[] = [
+    { path: "/pm", name: "项目管理" },
+    { path: "/pm/projects", name: "项目列表" },
+  ];
+
+  if (!id) {
+    return [...root, { path: pathname, name: viewLabel }];
+  }
+
+  const project = getProject(id);
+  const projectName = project?.name?.trim() || id;
+  const overviewPath = `/pm/overview?id=${encodeURIComponent(id)}`;
+  const viewPath = `${pathname}?id=${encodeURIComponent(id)}`;
+
+  return [...root, { path: overviewPath, name: projectName }, { path: viewPath, name: viewLabel }];
+}
+
+export function resolveCrumbs(pathname: string, menus: MenuNode[], search = "") {
+  const pm = resolvePmDetailCrumbs(pathname, search);
+  if (pm) return pm;
+
   return (
     crumbsFor(pathname, menus) ??
     (pathname === "/account/settings"

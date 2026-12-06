@@ -1,10 +1,12 @@
 import { CopyOutlined, ThunderboltOutlined } from "@ant-design/icons";
-import { Button, Empty, Input, Space, Tag, Typography, message } from "antd";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { Button, Empty, Input, Space, Tag, Typography, message, type InputRef } from "antd";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { PmContextBar } from "../../components/PmContextBar";
+import { PmWeeklyHighlightHelp } from "../../components/PmWeeklyHighlightHelp";
 import {
   getProject,
+  getPmRevision,
   getProjects,
   getWeekly,
   polishWeeklyTexts,
@@ -18,11 +20,12 @@ const { TextArea } = Input;
 export function PmWeeklyPage() {
   const [params, setParams] = useSearchParams();
   const projectId = params.get("id");
-  const revision = useSyncExternalStore(subscribePm, () => JSON.stringify(getWeekly(projectId ?? "") ?? {}));
+  const revision = useSyncExternalStore(subscribePm, getPmRevision);
   void revision;
 
   const project = getProject(projectId);
   const weeklySeed = projectId ? getWeekly(projectId) : null;
+  const progressRef = useRef<InputRef>(null);
 
   const [progressText, setProgressText] = useState("");
   const [planText, setPlanText] = useState("");
@@ -33,6 +36,15 @@ export function PmWeeklyPage() {
     setPlanText(row?.planText ?? "");
   }, [projectId, revision]);
 
+  /** 切换项目后把焦点放到「本周工作进展」 */
+  useEffect(() => {
+    if (!projectId || !project) return;
+    const id = window.requestAnimationFrame(() => {
+      progressRef.current?.focus({ cursor: "end", preventScroll: false });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [projectId, project]);
+
   const sideList = useMemo(() => {
     return getProjects()
       .filter((p) => p.status === "active" || getWeekly(p.id))
@@ -41,6 +53,14 @@ export function PmWeeklyPage() {
         weekly: getWeekly(p.id),
       }));
   }, [revision]);
+
+  /** 侧栏进入（无 id）时默认高亮并选中列表第一项 */
+  useEffect(() => {
+    if (projectId) return;
+    const first = sideList[0]?.project.id;
+    if (!first) return;
+    setParams({ id: first }, { replace: true });
+  }, [projectId, sideList, setParams]);
 
   function selectProject(id: string) {
     setParams({ id });
@@ -91,11 +111,18 @@ export function PmWeeklyPage() {
     }
   }
 
+  const weekLabel = `第 ${weeklySeed?.week ?? 35} 周（${weeklySeed?.rangeLabel ?? "11.30 - 12.6"}）`;
+
   return (
     <div className="console-page pm-page pm-weekly-page">
+      {project ? <PmContextBar project={project} /> : null}
+
       <div className="pm-weekly-layout">
         <aside className="pm-weekly-side" aria-label="本周项目">
-          <div className="pm-weekly-side__title">项目周报提交情况</div>
+          <div className="pm-weekly-side__title">
+            <span>项目周报提交情况</span>
+            <PmWeeklyHighlightHelp />
+          </div>
           <div className="pm-weekly-side__list">
             {sideList.map(({ project: p, weekly }) => {
               const active = p.id === projectId;
@@ -119,7 +146,7 @@ export function PmWeeklyPage() {
           </div>
         </aside>
 
-        <section className="pm-weekly-editor">
+        <section className="pm-weekly-editor" aria-label={project ? weekLabel : "周报编辑"}>
           {!project ? (
             <Empty description="请选择左侧项目，或从列表进入" image={Empty.PRESENTED_IMAGE_SIMPLE}>
               <Link to="/pm/projects">
@@ -128,13 +155,10 @@ export function PmWeeklyPage() {
             </Empty>
           ) : (
             <>
-              <PmContextBar project={project} />
               <div className="pm-weekly-editor__head">
-                <div>
-                  <Typography.Text type="secondary">
-                    第 {weeklySeed?.week ?? 35} 周（{weeklySeed?.rangeLabel ?? "11.30 - 12.6"}）
-                  </Typography.Text>
-                </div>
+                <Typography.Title level={5} className="pm-weekly-editor__week">
+                  {weekLabel}
+                </Typography.Title>
                 <Space wrap>
                   <Button icon={<ThunderboltOutlined />} onClick={polish}>
                     AI 润色
@@ -156,8 +180,12 @@ export function PmWeeklyPage() {
                 </Link>
               </div>
 
-              <label className="pm-weekly-label">一、本周工作进展</label>
+              <label className="pm-weekly-label" htmlFor="pm-weekly-progress">
+                一、本周工作进展
+              </label>
               <TextArea
+                id="pm-weekly-progress"
+                ref={progressRef}
                 className="pm-weekly-textarea"
                 value={progressText}
                 onChange={(e) => setProgressText(e.target.value)}

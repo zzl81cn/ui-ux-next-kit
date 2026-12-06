@@ -1,7 +1,7 @@
 import { DeleteOutlined, PlusOutlined } from "@ant-design/icons";
-import { Button, Empty, Input, Select, Space, message } from "antd";
+import { Button, Input, Select, Space, message } from "antd";
 import { useMemo, useState, useSyncExternalStore, type DragEvent } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { DangerConfirm } from "../../components/DangerConfirm";
 import { PmContextBar } from "../../components/PmContextBar";
 import {
@@ -46,18 +46,8 @@ export function PmBoardPage() {
   }, [projectId, keyword, assignee, revision]);
 
   if (!projectId || !project) {
-    return (
-      <div className="console-page pm-page pm-board-empty">
-        <Empty
-          description="请先从项目列表选择一个项目"
-          image={Empty.PRESENTED_IMAGE_SIMPLE}
-        >
-          <Link to="/pm/projects">
-            <Button type="primary">去项目列表</Button>
-          </Link>
-        </Empty>
-      </div>
-    );
+    // 看板依附项目，不进侧栏；无 id 时回列表（路由仍保留供情境条 / 行内跳转）
+    return <Navigate to="/pm/projects" replace />;
   }
 
   function onDropColumn(status: PmTaskStatus, event: DragEvent) {

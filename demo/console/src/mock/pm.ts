@@ -7,14 +7,19 @@ export type PmHealth = "ok" | "watch";
 export type PmTaskStatus = "todo" | "doing" | "done";
 export type PmQuarter = "Q1" | "Q2" | "Q3" | "Q4";
 
+export type PmFiscalYear = "FY2025" | "FY2026";
+
 export type PmProject = {
   id: string;
   name: string;
   status: PmProjectStatus;
   owner: string;
   creator?: string;
+  fy: PmFiscalYear;
   quarter: PmQuarter;
   source: PmProjectSource;
+  /** 字典 pm_project_type.value */
+  type?: string;
   urgency?: PmUrgency;
   health?: PmHealth;
   progress?: number;
@@ -23,6 +28,9 @@ export type PmProject = {
   tag?: string;
   description?: string;
 };
+
+/** 新建项目表单「创建人」只读展示 */
+export const PM_DEMO_CREATOR = "演示-安然";
 
 export type PmTask = {
   id: string;
@@ -84,7 +92,99 @@ export const PM_HEALTH_LABEL: Record<PmHealth, string> = {
   watch: "需关注",
 };
 
-export const PM_FY_LABEL = "FY2026 2026.4 - 2027.3";
+export const PM_FY_DEFAULT: PmFiscalYear = "FY2026";
+
+/** 财年选项（4 月起始）；示范目前以 FY2026 为主 */
+export const PM_FISCAL_YEARS: Array<{ value: PmFiscalYear; label: string; range: string }> = [
+  { value: "FY2026", label: "FY2026", range: "2026.4 - 2027.3" },
+  { value: "FY2025", label: "FY2025", range: "2025.4 - 2026.3" },
+];
+
+export const PM_QUARTER_ORDER: PmQuarter[] = ["Q1", "Q2", "Q3", "Q4"];
+
+/** 各财年季度的自然月区间文案（展示用） */
+export const PM_QUARTER_RANGE: Record<PmFiscalYear, Record<PmQuarter, string>> = {
+  FY2026: {
+    Q1: "2026.4 - 2026.6",
+    Q2: "2026.7 - 2026.9",
+    Q3: "2026.10 - 2026.12",
+    Q4: "2027.1 - 2027.3",
+  },
+  FY2025: {
+    Q1: "2025.4 - 2025.6",
+    Q2: "2025.7 - 2025.9",
+    Q3: "2025.10 - 2025.12",
+    Q4: "2026.1 - 2026.3",
+  },
+};
+
+/** 演示「当前季」：按今天落在 FY2026 的哪一段（4 月起） */
+export function currentDemoQuarter(now = new Date()): PmQuarter {
+  const m = now.getMonth() + 1;
+  if (m >= 4 && m <= 6) return "Q1";
+  if (m >= 7 && m <= 9) return "Q2";
+  if (m >= 10 && m <= 12) return "Q3";
+  return "Q4";
+}
+
+export type PmGanttScale = "month" | "quarter" | "year";
+
+/** 文案区间「2026.4 - 2026.6」→ ISO 起止（月末取该月最后一天） */
+export function parsePmMonthRangeLabel(label: string): { start: string; end: string } | null {
+  const m = label.match(/^(\d{4})\.(\d{1,2})\s*-\s*(\d{4})\.(\d{1,2})$/);
+  if (!m) return null;
+  const y1 = Number(m[1]);
+  const mo1 = Number(m[2]);
+  const y2 = Number(m[3]);
+  const mo2 = Number(m[4]);
+  const start = `${y1}-${String(mo1).padStart(2, "0")}-01`;
+  const endDay = new Date(y2, mo2, 0).getDate();
+  const end = `${y2}-${String(mo2).padStart(2, "0")}-${String(endDay).padStart(2, "0")}`;
+  return { start, end };
+}
+
+function fiscalYearBounds(fy: PmFiscalYear): { start: string; end: string } {
+  const q1 = parsePmMonthRangeLabel(PM_QUARTER_RANGE[fy].Q1)!;
+  const q4 = parsePmMonthRangeLabel(PM_QUARTER_RANGE[fy].Q4)!;
+  return { start: q1.start, end: q4.end };
+}
+
+/** 进度总览：按财年 + 月/季/财年尺度得到时间窗 */
+export function portfolioGanttWindow(
+  fy: PmFiscalYear,
+  scale: PmGanttScale,
+  now = new Date(),
+): { start: string; end: string; label: string } {
+  const fyBounds = fiscalYearBounds(fy);
+  if (scale === "year") {
+    return { ...fyBounds, label: `${fy} · ${PM_FISCAL_YEARS.find((x) => x.value === fy)?.range ?? ""}` };
+  }
+  if (scale === "quarter") {
+    const q = fy === PM_FY_DEFAULT ? currentDemoQuarter(now) : "Q1";
+    const span = parsePmMonthRangeLabel(PM_QUARTER_RANGE[fy][q])!;
+    return { ...span, label: `${fy} ${q} · ${PM_QUARTER_RANGE[fy][q]}` };
+  }
+  // month：落在财年内的「本月」；若今天不在该财年，用财年首月
+  const y = now.getFullYear();
+  const m = now.getMonth() + 1;
+  const candidateStart = `${y}-${String(m).padStart(2, "0")}-01`;
+  const endDay = new Date(y, m, 0).getDate();
+  const candidateEnd = `${y}-${String(m).padStart(2, "0")}-${String(endDay).padStart(2, "0")}`;
+  if (candidateStart >= fyBounds.start && candidateStart <= fyBounds.end) {
+    return { start: candidateStart, end: candidateEnd, label: `${y}年${m}月` };
+  }
+  const first = parsePmMonthRangeLabel(PM_QUARTER_RANGE[fy].Q1)!;
+  const fyYear = Number(first.start.slice(0, 4));
+  const fyMonth = Number(first.start.slice(5, 7));
+  const firstEndDay = new Date(fyYear, fyMonth, 0).getDate();
+  const firstEnd = `${first.start.slice(0, 7)}-${String(firstEndDay).padStart(2, "0")}`;
+  return { start: first.start, end: firstEnd, label: `${fyYear}年${fyMonth}月（财年首月）` };
+}
+
+export function rangesOverlap(aStart?: string, aEnd?: string, bStart?: string, bEnd?: string) {
+  if (!aStart || !aEnd || !bStart || !bEnd) return false;
+  return aStart <= bEnd && aEnd >= bStart;
+}
 
 export const PM_TASK_STATUS_LABEL: Record<PmTaskStatus, string> = {
   todo: "待办",
@@ -103,10 +203,11 @@ export function sortPersonOptions(names: string[]) {
 export const SEED_PROJECTS: PmProject[] = [
   {
     id: "PRJ-2026-028",
-    name: "FY26Q3-IT运维",
+    name: "演示-运维例行",
     status: "active",
     owner: "演示-安然",
     creator: "演示-安然",
+    fy: "FY2026",
     quarter: "Q3",
     source: "pm",
     urgency: "inu",
@@ -115,14 +216,15 @@ export const SEED_PROJECTS: PmProject[] = [
     start: "2026-10-01",
     end: "2026-12-31",
     tag: "运维",
-    description: "IT 运维与 CMS 分类上架相关事项",
+    description: "例行运维与分类上架相关事项（脱敏示范）",
   },
   {
     id: "PRJ-2026-013",
-    name: "RPA-运维",
+    name: "演示-流程运维",
     status: "active",
     owner: "演示-北辰",
     creator: "演示-北辰",
+    fy: "FY2026",
     quarter: "Q3",
     source: "pm",
     urgency: "iu",
@@ -130,15 +232,16 @@ export const SEED_PROJECTS: PmProject[] = [
     progress: 96,
     start: "2026-10-10",
     end: "2026-12-31",
-    tag: "RPA",
-    description: "记录所有 IT 支持的 RPA 运维项目",
+    tag: "流程",
+    description: "自动化流程运维台账与巡检（脱敏示范）",
   },
   {
     id: "PRJ-2026-639",
-    name: "Agent能力企业级RPA调研",
+    name: "演示-智能编排调研",
     status: "delayed",
     owner: "演示-成渝",
     creator: "演示-成渝",
+    fy: "FY2026",
     quarter: "Q3",
     source: "pm",
     urgency: "inu",
@@ -147,14 +250,15 @@ export const SEED_PROJECTS: PmProject[] = [
     start: "2026-07-01",
     end: "2026-11-30",
     tag: "调研",
-    description: "带 Agent 能力的企业 RPA 调研与原型",
+    description: "智能编排能力调研与原型（脱敏示范）",
   },
   {
     id: "PRJ-2026-005",
-    name: "数据仓库MVP",
+    name: "演示-数仓MVP",
     status: "active",
     owner: "演示-东篱",
     creator: "演示-东篱",
+    fy: "FY2026",
     quarter: "Q3",
     source: "zentao",
     urgency: "niu",
@@ -166,10 +270,11 @@ export const SEED_PROJECTS: PmProject[] = [
   },
   {
     id: "PRJ-2026-041",
-    name: "飞书权限与集成",
+    name: "演示-协作权限集成",
     status: "active",
     owner: "演示-飞白",
     creator: "演示-谷雨",
+    fy: "FY2026",
     quarter: "Q3",
     source: "pm",
     urgency: "iu",
@@ -181,25 +286,27 @@ export const SEED_PROJECTS: PmProject[] = [
   },
   {
     id: "PRJ-2026-102",
-    name: "官网CMS方案层",
+    name: "演示-内容方案层",
     status: "done",
     owner: "演示-谷雨",
     creator: "演示-谷雨",
-    quarter: "Q2",
+    fy: "FY2026",
+    quarter: "Q1",
     source: "pm",
     urgency: "inu",
     health: "ok",
     progress: 100,
     start: "2026-04-01",
     end: "2026-06-30",
-    tag: "CMS",
+    tag: "内容",
   },
   {
     id: "PRJ-2026-201",
-    name: "AI开发运营管理体系",
+    name: "演示-研发运营体系",
     status: "planning",
     owner: "演示-寒山",
     creator: "演示-景行",
+    fy: "FY2026",
     quarter: "Q4",
     source: "pm",
     urgency: "inu",
@@ -207,21 +314,22 @@ export const SEED_PROJECTS: PmProject[] = [
     progress: 0,
     start: "2027-01-01",
     end: "2027-03-31",
-    tag: "AI项目",
+    tag: "体系",
   },
   {
-    id: "PRJ-2026-088",
-    name: "渠道价格工作流",
+    id: "PRJ-2025-088",
+    name: "演示-价格工作流",
     status: "paused",
     owner: "演示-开霁",
     creator: "演示-开霁",
-    quarter: "Q2",
+    fy: "FY2025",
+    quarter: "Q4",
     source: "zentao",
     urgency: "ninu",
     health: "watch",
     progress: 45,
-    start: "2026-05-01",
-    end: "2026-09-30",
+    start: "2026-01-01",
+    end: "2026-03-31",
     tag: "工作流",
   },
 ];
@@ -232,7 +340,7 @@ const SEED_TASKS: PmTask[] = [
   {
     id: "T-20261201-0009",
     projectId: "PRJ-2026-013",
-    title: "RPA-财务-核算下载链路巡检",
+    title: "核算下载链路巡检",
     status: "doing",
     assignee: "演示-北辰",
     start: "2026-12-01",
@@ -241,7 +349,7 @@ const SEED_TASKS: PmTask[] = [
   {
     id: "T-20261201-0010",
     projectId: "PRJ-2026-013",
-    title: "Webhook 入参校验与告警",
+    title: "回调入参校验与告警",
     status: "doing",
     assignee: "演示-北辰",
     start: "2026-12-01",
@@ -250,7 +358,7 @@ const SEED_TASKS: PmTask[] = [
   {
     id: "T-20261120-0001",
     projectId: "PRJ-2026-013",
-    title: "RPA 运行台账周汇总",
+    title: "运行台账周汇总",
     status: "done",
     assignee: "演示-北辰",
     start: "2026-11-20",
@@ -259,7 +367,7 @@ const SEED_TASKS: PmTask[] = [
   {
     id: "T-20261202-0003",
     projectId: "PRJ-2026-028",
-    title: "CMS 方案层二级分类排序修复",
+    title: "方案层二级分类排序修复",
     status: "doing",
     assignee: "演示-安然",
     start: "2026-12-02",
@@ -277,7 +385,7 @@ const SEED_TASKS: PmTask[] = [
   {
     id: "T-20261201-0020",
     projectId: "PRJ-2026-639",
-    title: "Agent 编排 PoC 范围收敛",
+    title: "编排 PoC 范围收敛",
     status: "todo",
     assignee: "演示-成渝",
     start: "2026-12-01",
@@ -286,7 +394,7 @@ const SEED_TASKS: PmTask[] = [
   {
     id: "T-20261204-0002",
     projectId: "PRJ-2026-041",
-    title: "飞书应用权限边界检查表",
+    title: "协作应用权限边界检查表",
     status: "doing",
     assignee: "演示-飞白",
     start: "2026-12-04",
@@ -300,7 +408,7 @@ const SEED_WEEKLIES: PmWeekly[] = [
     week: 35,
     rangeLabel: "11.30 - 12.6",
     progressText:
-      "这周主要在弄分类树，跟后端对了字段，上架开关还差回归。飞书那边权限文档看了一眼。",
+      "这周主要在弄分类树，跟后端对了字段，上架开关还差回归。协作侧权限文档看了一眼。",
     planText: "",
     filled: true,
     changeNew: 10,
@@ -311,8 +419,8 @@ const SEED_WEEKLIES: PmWeekly[] = [
     projectId: "PRJ-2026-013",
     week: 35,
     rangeLabel: "11.30 - 12.6",
-    progressText: "完成核算下载链路巡检；Webhook 入参校验进行中。",
-    planText: "关闭 Webhook 告警误报；整理运维台账模板。",
+    progressText: "完成核算下载链路巡检；回调入参校验进行中。",
+    planText: "关闭回调告警误报；整理运维台账模板。",
     filled: true,
     changeNew: 2,
     changeEdit: 3,
@@ -333,6 +441,7 @@ const SEED_WEEKLIES: PmWeekly[] = [
 
 const TASKS_KEY = "demo-pm-tasks";
 const WEEKLY_KEY = "demo-pm-weeklies";
+const PROJECTS_KEY = "demo-pm-projects";
 
 const listeners = new Set<() => void>();
 
@@ -365,14 +474,87 @@ function writeJson(key: string, value: unknown) {
 
 let tasks: PmTask[] = readJson(TASKS_KEY, SEED_TASKS);
 let weeklies: PmWeekly[] = readJson(WEEKLY_KEY, SEED_WEEKLIES);
+let customProjects: PmProject[] = readJson(PROJECTS_KEY, [] as PmProject[]);
+
+/** 开始日期 → 财年（4 月起）与季度 */
+export function fiscalFromStartDate(isoDate: string): { fy: PmFiscalYear; quarter: PmQuarter } {
+  const [yStr, mStr] = isoDate.split("-");
+  const year = Number(yStr);
+  const month = Number(mStr);
+  if (!Number.isFinite(year) || !Number.isFinite(month)) {
+    return { fy: PM_FY_DEFAULT, quarter: currentDemoQuarter() };
+  }
+  if (month >= 4) {
+    const fy = `FY${year}` as PmFiscalYear;
+    const quarter: PmQuarter = month <= 6 ? "Q1" : month <= 9 ? "Q2" : "Q3";
+    return { fy: fy === "FY2025" || fy === "FY2026" ? fy : PM_FY_DEFAULT, quarter };
+  }
+  const fyYear = year - 1;
+  const fy = `FY${fyYear}` as PmFiscalYear;
+  return { fy: fy === "FY2025" || fy === "FY2026" ? fy : PM_FY_DEFAULT, quarter: "Q4" };
+}
 
 export function getProjects() {
-  return SEED_PROJECTS;
+  return [...SEED_PROJECTS, ...customProjects];
 }
 
 export function getProject(id: string | null | undefined) {
   if (!id) return null;
-  return SEED_PROJECTS.find((p) => p.id === id) ?? null;
+  return customProjects.find((p) => p.id === id) ?? SEED_PROJECTS.find((p) => p.id === id) ?? null;
+}
+
+export function getPmRevision() {
+  return JSON.stringify({ projects: customProjects, tasks, weeklies });
+}
+
+export function nextProjectId(date = new Date()) {
+  const year = date.getFullYear();
+  const prefix = `PRJ-${year}-`;
+  let max = 0;
+  for (const p of getProjects()) {
+    if (!p.id.startsWith(prefix)) continue;
+    const n = Number(p.id.slice(prefix.length));
+    if (Number.isFinite(n)) max = Math.max(max, n);
+  }
+  return `${prefix}${String(max + 1).padStart(3, "0")}`;
+}
+
+export type CreateProjectInput = {
+  name: string;
+  owner: string;
+  start: string;
+  end: string;
+  type: string;
+  urgency?: PmUrgency;
+  tag?: string;
+  description?: string;
+  creator?: string;
+};
+
+export function createProject(input: CreateProjectInput): PmProject {
+  const { fy, quarter } = fiscalFromStartDate(input.start);
+  const row: PmProject = {
+    id: nextProjectId(new Date(input.start)),
+    name: input.name.trim(),
+    status: "planning",
+    owner: input.owner,
+    creator: input.creator ?? PM_DEMO_CREATOR,
+    fy,
+    quarter,
+    source: "pm",
+    type: input.type,
+    urgency: input.urgency,
+    health: "ok",
+    progress: 0,
+    start: input.start,
+    end: input.end,
+    tag: input.tag?.trim() || undefined,
+    description: input.description?.trim() || undefined,
+  };
+  customProjects = [row, ...customProjects];
+  writeJson(PROJECTS_KEY, customProjects);
+  emit();
+  return row;
 }
 
 export function getTasks() {

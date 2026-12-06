@@ -25,8 +25,19 @@ function menuOrder(nodes: MenuNode[]): string[] {
 const depth = (path: string) => path.split("/").filter(Boolean).length;
 
 /**
+ * PM 详情（概览 / 看板）不进侧栏，和列表同深度；单独定层级，才能播与侧栏点击同款前后滑。
+ * 0 = 列表；1 = 概览 / 看板。个人周报走菜单序，不在此列。
+ */
+function pmMotionRank(path: string): number | null {
+  if (path === "/pm/projects") return 0;
+  if (path === "/pm/overview" || path === "/pm/board") return 1;
+  return null;
+}
+
+/**
  * 方向在渲染新页之前算好。两页都在侧栏里时按从上到下的顺序，同一层级也滑。
  * 刚进壳、以及两个地址都不在侧栏且深度相同，用淡入。
+ * 项目列表 ↔ 概览 / 看板按详情进出滑；概览 ↔ 看板同层淡入。
  */
 export function usePageSlideDirection(pathname: string, nodes: MenuNode[]): { key: string; direction: PageSlideDirection } {
   const order = useMemo(() => menuOrder(nodes), [nodes]);
@@ -36,15 +47,21 @@ export function usePageSlideDirection(pathname: string, nodes: MenuNode[]): { ke
 
   if (prevKeyRef.current !== key) {
     const prev = prevKeyRef.current;
-    const prevIdx = order.indexOf(prev);
-    const nextIdx = order.indexOf(key);
-    if (prev === "/" || (prevIdx < 0 && nextIdx < 0 && depth(key) === depth(prev))) {
-      directionRef.current = "fade";
-    } else if (prevIdx >= 0 && nextIdx >= 0 && prevIdx !== nextIdx) {
-      directionRef.current = nextIdx > prevIdx ? "forward" : "back";
+    const prevPm = pmMotionRank(prev);
+    const nextPm = pmMotionRank(key);
+    if (prevPm !== null && nextPm !== null) {
+      directionRef.current = nextPm > prevPm ? "forward" : nextPm < prevPm ? "back" : "fade";
     } else {
-      const delta = depth(key) - depth(prev);
-      directionRef.current = delta > 0 ? "forward" : delta < 0 ? "back" : "fade";
+      const prevIdx = order.indexOf(prev);
+      const nextIdx = order.indexOf(key);
+      if (prev === "/" || (prevIdx < 0 && nextIdx < 0 && depth(key) === depth(prev))) {
+        directionRef.current = "fade";
+      } else if (prevIdx >= 0 && nextIdx >= 0 && prevIdx !== nextIdx) {
+        directionRef.current = nextIdx > prevIdx ? "forward" : "back";
+      } else {
+        const delta = depth(key) - depth(prev);
+        directionRef.current = delta > 0 ? "forward" : delta < 0 ? "back" : "fade";
+      }
     }
     prevKeyRef.current = key;
   }

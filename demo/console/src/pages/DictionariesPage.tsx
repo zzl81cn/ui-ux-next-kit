@@ -1,78 +1,37 @@
 import { PlusOutlined } from "@ant-design/icons";
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
 import { Button, Empty, Form, Input, InputNumber, Modal, Space, Switch, Tag, message } from "antd";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { DangerConfirm } from "../components/DangerConfirm";
 import { useTableScrollY } from "../hooks/useTableScrollY";
 import { useTableDensity } from "../lib/tableDensity";
+import {
+  getDictItems,
+  getDictTypes,
+  getDictionariesRevision,
+  replaceDictItems,
+  subscribeDictionaries,
+  type DictItem,
+} from "../mock/dictionaries";
 
-/** 数据字典（演示）：左侧字典类型，右侧该类型的字典项。字典名与取值为虚构脱敏数据。 */
-
-type DictItem = {
-  id: string;
-  label: string;
-  value: string;
-  sort: number;
-  enabled: boolean;
-  remark: string;
-};
-
-type DictType = { code: string; name: string };
-
-const TYPES: DictType[] = [
-  { code: "product_status", name: "产品状态" },
-  { code: "currency", name: "币种" },
-  { code: "tax_rate", name: "税率" },
-  { code: "channel", name: "渠道来源" },
-  { code: "region", name: "地区" },
-];
-
-const SEED: Record<string, DictItem[]> = {
-  product_status: [
-    { id: "ps-1", label: "上架", value: "on", sort: 1, enabled: true, remark: "前台可见" },
-    { id: "ps-2", label: "下架", value: "off", sort: 2, enabled: true, remark: "前台不可见" },
-    { id: "ps-3", label: "待审核", value: "review", sort: 3, enabled: false, remark: "预留，暂未启用" },
-  ],
-  currency: [
-    { id: "cu-1", label: "人民币", value: "CNY", sort: 1, enabled: true, remark: "" },
-    { id: "cu-2", label: "美元", value: "USD", sort: 2, enabled: true, remark: "" },
-    { id: "cu-3", label: "欧元", value: "EUR", sort: 3, enabled: true, remark: "" },
-    { id: "cu-4", label: "港币", value: "HKD", sort: 4, enabled: false, remark: "历史数据保留" },
-  ],
-  tax_rate: [
-    { id: "tx-1", label: "免税", value: "0", sort: 1, enabled: true, remark: "" },
-    { id: "tx-2", label: "3%", value: "0.03", sort: 2, enabled: true, remark: "小规模" },
-    { id: "tx-3", label: "13%", value: "0.13", sort: 3, enabled: true, remark: "一般计税" },
-  ],
-  channel: [
-    { id: "ch-1", label: "官网", value: "web", sort: 1, enabled: true, remark: "" },
-    { id: "ch-2", label: "门店", value: "store", sort: 2, enabled: true, remark: "" },
-    { id: "ch-3", label: "合作伙伴", value: "partner", sort: 3, enabled: true, remark: "需要报备" },
-    { id: "ch-4", label: "旧版小程序", value: "legacy-mp", sort: 4, enabled: false, remark: "已停用" },
-  ],
-  region: [
-    { id: "rg-1", label: "华东", value: "east", sort: 1, enabled: true, remark: "" },
-    { id: "rg-2", label: "华南", value: "south", sort: 2, enabled: true, remark: "" },
-    { id: "rg-3", label: "华北", value: "north", sort: 3, enabled: true, remark: "" },
-  ],
-};
+/** 数据字典（演示）：左侧字典类型，右侧该类型的字典项；读写共享仓储。 */
 
 type Editor = { mode: "create" | "edit"; row: DictItem | null };
 
 export function DictionariesPage() {
-  const [itemsByType, setItemsByType] = useState<Record<string, DictItem[]>>(SEED);
-  const [selected, setSelected] = useState(TYPES[0].code);
+  const revision = useSyncExternalStore(subscribeDictionaries, getDictionariesRevision);
+  void revision;
+
+  const types = getDictTypes();
+  const [selected, setSelected] = useState(types[0].code);
   const [editor, setEditor] = useState<Editor | null>(null);
   const { size } = useTableDensity();
   const { ref, scrollY } = useTableScrollY();
 
-  const current = TYPES.find((type) => type.code === selected) ?? TYPES[0];
-  const items = useMemo(
-    () => [...(itemsByType[current.code] ?? [])].sort((a, b) => a.sort - b.sort),
-    [itemsByType, current.code],
-  );
+  const current = types.find((type) => type.code === selected) ?? types[0];
+  const items = useMemo(() => getDictItems(current.code), [current.code, revision]);
 
-  const setItems = (next: DictItem[]) => setItemsByType((prev) => ({ ...prev, [current.code]: next }));
+  const setItems = (next: DictItem[]) => replaceDictItems(current.code, next);
 
   const columns: ProColumns<DictItem>[] = [
     { title: "标签", dataIndex: "label", ellipsis: true, search: false },
@@ -140,8 +99,8 @@ export function DictionariesPage() {
       <div className="dict-layout">
         <aside className="dict-types" aria-label="字典类型">
           <div className="dict-types__head">字典类型</div>
-          {TYPES.map((type) => {
-            const count = (itemsByType[type.code] ?? []).length;
+          {types.map((type) => {
+            const count = getDictItems(type.code).length;
             const active = type.code === current.code;
             return (
               <button

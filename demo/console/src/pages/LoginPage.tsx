@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import feishuMark from "../assets/feishu-logo.png";
 import { PRODUCT_LOGO, PRODUCT_NAME } from "../brand";
+import { BootSplash } from "../components/BootSplash";
 import { loadCaptchaSettings } from "../lib/consolePrefs";
 import { useSiteBrand } from "../lib/siteBrand";
 import { issueCaptcha, login } from "../mock/data";
@@ -19,6 +20,8 @@ export function LoginPage() {
   const [form] = Form.useForm<{ username: string; password: string; captcha_code: string }>();
   const [captcha, setCaptcha] = useState<{ captcha_id: string; image: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  /** 已有会话时先 splash 再跳转，避免登录卡闪一下 */
+  const [gate, setGate] = useState<"checking" | "login" | "in">(hasSession() ? "checking" : "login");
   /** 极光画布延后挂载：先让登录卡可点，再在空闲时挂特效，避免移动端开页假死 */
   const [fxReady, setFxReady] = useState(false);
   const captchaInputRef = useRef<InputRef>(null);
@@ -43,11 +46,33 @@ export function LoginPage() {
   }, [form]);
 
   useEffect(() => {
-    reloadCaptcha();
-    if (loadCaptchaSettings().enabled) captchaInputRef.current?.focus();
-  }, [reloadCaptcha]);
+    if (gate !== "checking") return;
+    let cancelled = false;
+    const paint = new Promise<void>((resolve) => {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => resolve());
+      });
+    });
+    const floor = new Promise<void>((resolve) => {
+      window.setTimeout(resolve, 280);
+    });
+    void Promise.all([paint, floor]).then(() => {
+      if (cancelled) return;
+      setGate(hasSession() ? "in" : "login");
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [gate]);
 
   useEffect(() => {
+    if (gate !== "login") return;
+    reloadCaptcha();
+    if (loadCaptchaSettings().enabled) captchaInputRef.current?.focus();
+  }, [gate, reloadCaptcha]);
+
+  useEffect(() => {
+    if (gate !== "login") return;
     let cancelled = false;
     let idleId: number | undefined;
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
@@ -73,7 +98,7 @@ export function LoginPage() {
       }
       if (timeoutId != null) window.clearTimeout(timeoutId);
     };
-  }, []);
+  }, [gate]);
 
   useEffect(
     () => () => {
@@ -124,7 +149,11 @@ export function LoginPage() {
     frame.current = 0;
   }
 
-  if (hasSession()) {
+  if (gate === "checking") {
+    return <BootSplash hint="校验登录状态…" />;
+  }
+
+  if (gate === "in") {
     return <Navigate to={redirect.startsWith("/") ? redirect : "/stats"} replace />;
   }
 

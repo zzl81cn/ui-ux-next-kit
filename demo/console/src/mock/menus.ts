@@ -29,7 +29,9 @@ export const MENU_PAGES = [
   { path: "/data/trash", label: "回收站" },
   { path: "/data/workflow", label: "工作流编排" },
   { path: "/pm/projects", label: "项目列表" },
-  { path: "/pm/board", label: "任务看板" },
+  { path: "/pm/gantt", label: "进度总览" },
+  { path: "/pm/overview", label: "项目概览" },
+  { path: "/pm/board", label: "看板" },
   { path: "/pm/weekly", label: "个人周报" },
   { path: "/charts/keyboard", label: "键盘图" },
   { path: "/charts/line", label: "折线图" },
@@ -96,8 +98,8 @@ function seed(): MenuNode[] {
       redirect: "/pm/projects",
       children: [
         node({ id: "pm-projects", key: "pm.projects", name: "项目列表", type: "menu", path: "/pm/projects", icon: "project", sort: 10 }),
-        node({ id: "pm-board", key: "pm.board", name: "任务看板", type: "menu", path: "/pm/board", icon: "appstore", sort: 20 }),
-        node({ id: "pm-weekly", key: "pm.weekly", name: "个人周报", type: "menu", path: "/pm/weekly", icon: "book", sort: 30 }),
+        node({ id: "pm-gantt", key: "pm.gantt", name: "进度总览", type: "menu", path: "/pm/gantt", icon: "fund", sort: 15 }),
+        node({ id: "pm-weekly", key: "pm.weekly", name: "个人周报", type: "menu", path: "/pm/weekly", icon: "book", sort: 20 }),
       ],
     }),
     node({

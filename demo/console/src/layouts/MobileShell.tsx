@@ -132,7 +132,7 @@ export function MobileShell() {
   const menus = useSyncExternalStore(subscribeMenus, getMenuTree);
   const visible = visibleMenus(menus);
   const pageMotion = usePageSlideDirection(location.pathname, menus);
-  const crumbs = resolveCrumbs(location.pathname, menus);
+  const crumbs = resolveCrumbs(location.pathname, menus, location.search);
   const title = crumbs[crumbs.length - 1]?.name ?? brandTitle(brand);
   const isDetail = crumbs.length > 1;
   const logoSrc = headerLogoSrc(brand, dark, true);

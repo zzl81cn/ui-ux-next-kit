@@ -23,6 +23,7 @@ import { MenusPage } from "./pages/MenusPage";
 import { MissingPage } from "./pages/MissingPage";
 import { PermissionsPage } from "./pages/PermissionsPage";
 import { PmBoardPage } from "./pages/pm/PmBoardPage";
+import { PmGanttPage } from "./pages/pm/PmGanttPage";
 import { PmOverviewPage } from "./pages/pm/PmOverviewPage";
 import { PmProjectsPage } from "./pages/pm/PmProjectsPage";
 import { PmWeeklyPage } from "./pages/pm/PmWeeklyPage";
@@ -56,6 +57,7 @@ export function App() {
               <Route path="/data/workflow" element={<WorkflowBuilderPage />} />
               <Route path="/pm" element={<Navigate to="/pm/projects" replace />} />
               <Route path="/pm/projects" element={<PmProjectsPage />} />
+              <Route path="/pm/gantt" element={<PmGanttPage />} />
               <Route path="/pm/overview" element={<PmOverviewPage />} />
               <Route path="/pm/board" element={<PmBoardPage />} />
               <Route path="/pm/weekly" element={<PmWeeklyPage />} />

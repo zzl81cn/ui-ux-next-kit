@@ -36,6 +36,7 @@ const LOCKED = new Set([
   "/data/trash",
   "/data/workflow",
   "/pm/projects",
+  "/pm/gantt",
   "/pm/board",
   "/pm/weekly",
   "/charts/keyboard",
@@ -118,7 +119,7 @@ function DesktopShell() {
   const settings = location.pathname === "/system/settings";
   const current = THEME_OPTIONS.find((item) => item.value === mode) ?? THEME_OPTIONS[2];
   const TriggerIcon = mode === "system" ? SkinOutlined : mode === "dark" ? MoonOutlined : SunOutlined;
-  const crumbs = resolveCrumbs(location.pathname, menus);
+  const crumbs = resolveCrumbs(location.pathname, menus, location.search);
   const title = brandTitle(brand);
   const logoSrc = collapsed ? collapsedLogoSrc(brand, dark) : headerLogoSrc(brand, dark, false);
   const logoFallback = collapsed ? brand.logo_collapsed_url || brand.logo_url : brand.logo_url;

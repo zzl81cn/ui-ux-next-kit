@@ -2,7 +2,9 @@ import { Button, Empty, Progress, Tag, Typography } from "antd";
 import { useMemo, useSyncExternalStore } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { PmContextBar } from "../../components/PmContextBar";
-import { SummaryCard } from "../../components/SummaryCard";
+import { PmGanttChart, rangeFromRows, type PmGanttRow } from "../../components/PmGanttChart";
+import { SummaryCard, summaryValueClassName } from "../../components/SummaryCard";
+import { TweenNumber } from "../../components/TweenNumber";
 import {
   getProject,
   getTasksByProject,
@@ -12,7 +14,6 @@ import {
   PM_TASK_STATUS_LABEL,
   subscribePm,
   taskProgressPercent,
-  type PmTask,
   type PmTaskStatus,
 } from "../../mock/pm";
 
@@ -20,31 +21,6 @@ function statusTagColor(status: PmTaskStatus) {
   if (status === "done") return "success";
   if (status === "doing") return "processing";
   return "default";
-}
-
-function timelineRange(tasks: PmTask[]) {
-  const starts = tasks.map((t) => t.start).filter(Boolean) as string[];
-  const ends = tasks.map((t) => t.end).filter(Boolean) as string[];
-  if (starts.length === 0 && ends.length === 0) return null;
-  const min = [...starts, ...ends].sort()[0];
-  const max = [...starts, ...ends].sort().at(-1)!;
-  const minMs = Date.parse(min);
-  const maxMs = Date.parse(max);
-  const span = Math.max(maxMs - minMs, 1);
-  return { min, max, minMs, maxMs, span };
-}
-
-function barStyle(task: PmTask, range: NonNullable<ReturnType<typeof timelineRange>>) {
-  if (!task.start || !task.end) return null;
-  const left = ((Date.parse(task.start) - range.minMs) / range.span) * 100;
-  const width = Math.max(((Date.parse(task.end) - Date.parse(task.start)) / range.span) * 100, 2);
-  return { left: `${left}%`, width: `${width}%` };
-}
-
-function todayMarker(range: NonNullable<ReturnType<typeof timelineRange>>) {
-  const todayMs = Date.parse(new Date().toISOString().slice(0, 10));
-  if (todayMs < range.minMs || todayMs > range.maxMs) return null;
-  return ((todayMs - range.minMs) / range.span) * 100;
 }
 
 export function PmOverviewPage() {
@@ -60,8 +36,20 @@ export function PmOverviewPage() {
 
   const tasks = useMemo(() => (projectId ? getTasksByProject(projectId) : []), [projectId, revision]);
   const stats = useMemo(() => (projectId ? getTaskStatsByProject(projectId) : null), [projectId, revision]);
-  const range = useMemo(() => timelineRange(tasks), [tasks]);
-  const todayPct = range ? todayMarker(range) : null;
+  const ganttRows = useMemo(
+    (): PmGanttRow[] =>
+      tasks.map((task) => ({
+        id: task.id,
+        title: task.title,
+        start: task.start,
+        end: task.end,
+        percent: taskProgressPercent(task),
+        done: task.status === "done",
+        people: task.assignee ? [task.assignee] : undefined,
+      })),
+    [tasks],
+  );
+  const range = useMemo(() => rangeFromRows(ganttRows), [ganttRows]);
 
   if (!projectId || !project || !stats) {
     return (
@@ -113,11 +101,36 @@ export function PmOverviewPage() {
         title="任务概览"
         titleSize="sm"
         metrics={[
-          { label: "任务总数", value: stats.total, unit: "个", tone: "primary" },
-          { label: "已完成", value: stats.done, unit: "个", tone: "success" },
-          { label: "进行中", value: stats.doing, unit: "个", tone: "violet" },
-          { label: "已延期", value: stats.delayed, unit: "个", tone: stats.delayed ? "violet" : "muted" },
-          { label: "完成率", value: stats.doneRate, unit: "%", tone: "primary" },
+          {
+            label: "任务总数",
+            value: <TweenNumber className={summaryValueClassName} value={stats.total} />,
+            unit: "个",
+            tone: "primary",
+          },
+          {
+            label: "已完成",
+            value: <TweenNumber className={summaryValueClassName} value={stats.done} />,
+            unit: "个",
+            tone: "success",
+          },
+          {
+            label: "进行中",
+            value: <TweenNumber className={summaryValueClassName} value={stats.doing} />,
+            unit: "个",
+            tone: "violet",
+          },
+          {
+            label: "已延期",
+            value: <TweenNumber className={summaryValueClassName} value={stats.delayed} />,
+            unit: "个",
+            tone: stats.delayed ? "violet" : "muted",
+          },
+          {
+            label: "完成率",
+            value: <TweenNumber className={summaryValueClassName} value={stats.doneRate} />,
+            unit: "%",
+            tone: "primary",
+          },
         ]}
       />
 
@@ -142,8 +155,10 @@ export function PmOverviewPage() {
               <dd>{project.start && project.end ? `${project.start} ~ ${project.end}` : "—"}</dd>
             </div>
             <div>
-              <dt>季度</dt>
-              <dd>{project.quarter}</dd>
+              <dt>财年 / 季度</dt>
+              <dd>
+                {project.fy} · {project.quarter}
+              </dd>
             </div>
             <div>
               <dt>来源</dt>
@@ -238,49 +253,19 @@ export function PmOverviewPage() {
 
       <section className="pm-overview-card">
         <div className="pm-overview-card__head">
-          <h2 className="pm-overview-card__title">项目时间线</h2>
-          <span className="pm-overview-card__meta">按任务起止示意</span>
+          <h2 className="pm-overview-card__title">项目进度</h2>
+          <span className="pm-overview-card__meta">
+            任务甘特 · {range ? `${range.min} ~ ${range.max}` : "无日期"} ·{" "}
+            <Link to="/pm/gantt">进度总览</Link>
+          </span>
         </div>
-        {!range || tasks.every((t) => !t.start || !t.end) ? (
-          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无起止日期" />
-        ) : (
-          <div className="pm-overview-timeline">
-            <div className="pm-overview-timeline__scale">
-              <span>{range.min}</span>
-              <span>{range.max}</span>
-            </div>
-            <div className="pm-overview-timeline__rows">
-              {todayPct != null ? (
-                <div className="pm-overview-timeline__today" style={{ left: `${todayPct}%` }} title="今天">
-                  <i />
-                </div>
-              ) : null}
-              {tasks.map((task) => {
-                const style = barStyle(task, range);
-                return (
-                  <div key={task.id} className="pm-overview-timeline__row">
-                    <div className="pm-overview-timeline__label" title={task.title}>
-                      {task.title}
-                    </div>
-                    <div className="pm-overview-timeline__track">
-                      {style ? (
-                        <span
-                          className={[
-                            "pm-overview-timeline__bar",
-                            task.status === "done" ? "is-done" : task.status === "doing" ? "is-doing" : "is-todo",
-                          ].join(" ")}
-                          style={style}
-                        />
-                      ) : (
-                        <span className="pm-overview-timeline__na">无日期</span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        <PmGanttChart
+          rows={ganttRows}
+          range={range}
+          labelCorner="任务"
+          ariaLabel="项目任务甘特图"
+          emptyDescription="暂无任务"
+        />
       </section>
     </div>
   );

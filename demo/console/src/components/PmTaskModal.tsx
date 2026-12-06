@@ -34,7 +34,7 @@ type FormValues = {
   description?: string;
   milestoneId?: string;
   start: Dayjs;
-  end: Dayjs;
+  end?: Dayjs;
   targetStatus?: PmTaskStatus;
 };
 
@@ -113,7 +113,7 @@ export function PmTaskModal({
         description: "",
         milestoneId: "",
         start: dayjs(),
-        end: undefined as unknown as Dayjs,
+        end: undefined,
       });
       return;
     }
@@ -140,6 +140,7 @@ export function PmTaskModal({
     try {
       const v = await form.validateFields();
       const start = v.start.format("YYYY-MM-DD");
+      if (!v.end) return;
       const end = v.end.format("YYYY-MM-DD");
       if (end < start) {
         message.warning("截止日期不能早于开始日期");
@@ -180,8 +181,13 @@ export function PmTaskModal({
         onDone?.(created);
       }
       onClose();
-    } catch {
-      /* validation */
+    } catch (error: unknown) {
+      const maybeFormError = error as { errorFields?: unknown };
+      if (Array.isArray(maybeFormError?.errorFields)) {
+        return;
+      }
+      message.error("操作失败，请重试");
+      throw error;
     }
   }
 

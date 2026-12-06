@@ -34,6 +34,10 @@ export type PmProject = {
 /** 新建项目表单「创建人」只读展示 */
 export const PM_DEMO_CREATOR = "演示-安然";
 
+export type PmTaskPriority = "P0" | "P1" | "P2" | "P3";
+export type PmStaffScope = "team" | "company";
+export type PmTaskAttachment = { id: string; name: string; size: number; mime: string };
+
 export type PmTask = {
   id: string;
   projectId: string;
@@ -42,6 +46,11 @@ export type PmTask = {
   assignee: string;
   start?: string;
   end?: string;
+  priority?: PmTaskPriority;
+  staffScope?: PmStaffScope;
+  description?: string;
+  milestoneId?: string;
+  attachments?: PmTaskAttachment[];
 };
 
 export type PmWeekly = {
@@ -194,6 +203,13 @@ export const PM_TASK_STATUS_LABEL: Record<PmTaskStatus, string> = {
   done: "已完成",
 };
 
+export const PM_TASK_PRIORITY_LABEL: Record<PmTaskPriority, string> = {
+  P0: "P0 - 紧急",
+  P1: "P1 - 高",
+  P2: "P2 - 中",
+  P3: "P3 - 低",
+};
+
 export function comparePersonName(a: string, b: string) {
   return a.localeCompare(b, "zh-Hans-CN");
 }
@@ -338,6 +354,44 @@ export const SEED_PROJECTS: PmProject[] = [
 
 export const PM_OWNERS = Array.from(new Set(SEED_PROJECTS.map((p) => p.owner))).sort(comparePersonName);
 
+const OWNER_DEMO_META: Record<string, string> = {
+  "演示-安然": "演示-安然 · 138****0128 · anran",
+  "演示-北辰": "演示-北辰 · 138****0237 · beichen",
+  "演示-成渝": "演示-成渝 · 138****0346 · chengyu",
+  "演示-东篱": "演示-东篱 · 138****0455 · dongli",
+  "演示-飞白": "演示-飞白 · 138****0564 · feibai",
+  "演示-谷雨": "演示-谷雨 · 138****0673 · guyu",
+  "演示-寒山": "演示-寒山 · 138****0782 · hanshan",
+  "演示-开霁": "演示-开霁 · 138****0891 · kaiji",
+};
+
+export function formatPmOwnerOption(name: string) {
+  return OWNER_DEMO_META[name] ?? name;
+}
+
+const PROJECT_MILESTONE_SETS: Array<Array<{ label: string }>> = [
+  [{ label: "需求评审" }, { label: "开发完成" }, { label: "上线验收" }],
+  [{ label: "方案冻结" }, { label: "联调通过" }],
+  [{ label: "一期封版" }, { label: "二期立项" }, { label: "灰度发布" }],
+];
+
+function stableProjectHash(projectId: string, salt = ""): number {
+  const s = projectId + salt;
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
+
+export function getProjectMilestones(projectId: string): { id: string; label: string }[] {
+  const h = stableProjectHash(projectId);
+  const set = PROJECT_MILESTONE_SETS[h % PROJECT_MILESTONE_SETS.length]!;
+  const count = 2 + (stableProjectHash(projectId, ":n") % 2);
+  return set.slice(0, count).map((m, i) => ({
+    id: `${projectId}-ms-${i + 1}`,
+    label: m.label,
+  }));
+}
+
 const SEED_TASKS: PmTask[] = [
   {
     id: "T-20261201-0009",
@@ -347,6 +401,8 @@ const SEED_TASKS: PmTask[] = [
     assignee: "演示-北辰",
     start: "2026-12-01",
     end: "2026-12-31",
+    priority: "P1",
+    description: "覆盖核算下载主链路与失败重试告警。",
   },
   {
     id: "T-20261201-0010",
@@ -374,6 +430,8 @@ const SEED_TASKS: PmTask[] = [
     assignee: "演示-安然",
     start: "2026-12-02",
     end: "2026-12-10",
+    priority: "P0",
+    milestoneId: "PRJ-2026-028-ms-2",
   },
   {
     id: "T-20261203-0001",
@@ -770,6 +828,21 @@ export function moveTask(id: string, status: PmTaskStatus) {
   const hit = tasks.find((t) => t.id === id);
   if (!hit || hit.status === status) return;
   upsertTask({ ...hit, status });
+}
+
+export function createTask(input: Omit<PmTask, "id"> & { id?: string }): PmTask {
+  const task: PmTask = {
+    ...input,
+    id: input.id ?? nextTaskId(),
+    staffScope: input.staffScope ?? "team",
+    attachments: input.attachments ?? [],
+  };
+  upsertTask(task);
+  return task;
+}
+
+export function updateTask(task: PmTask) {
+  upsertTask(task);
 }
 
 export function nextTaskId() {

@@ -11,6 +11,7 @@ import {
   applyBoardDrag,
   ensureBoardColumnOrder,
   getPmBoardOrderSnapshot,
+  getPmRevision,
   getProject,
   getTasksByProject,
   PM_OWNERS,
@@ -41,8 +42,7 @@ export function PmBoardPage() {
   const project = getProject(projectId);
   const revision = useSyncExternalStore(subscribePm, () => {
     const pid = projectId ?? "";
-    const tasksSig = getTasksByProject(pid).map((t) => `${t.id}:${t.status}`).join("|");
-    return `${tasksSig}#${getPmBoardOrderSnapshot(pid)}`;
+    return `${getPmRevision()}#${getPmBoardOrderSnapshot(pid)}`;
   });
   void revision;
 

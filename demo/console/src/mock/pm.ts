@@ -1,5 +1,7 @@
 /** 项目管理示范：seed + localStorage（任务 / 周报） */
 
+import { mergeColumnOrder } from "../lib/pmBoardOrder";
+
 export type PmProjectStatus = "planning" | "active" | "done" | "accepted" | "paused" | "delayed" | "closed";
 export type PmUrgency = "iu" | "inu" | "niu" | "ninu";
 export type PmProjectSource = "pm" | "zentao";
@@ -440,8 +442,11 @@ const SEED_WEEKLIES: PmWeekly[] = [
 ];
 
 const TASKS_KEY = "demo-pm-tasks";
+const BOARD_ORDER_KEY = "demo-pm-board-order";
 const WEEKLY_KEY = "demo-pm-weeklies";
 const PROJECTS_KEY = "demo-pm-projects";
+
+export type PmBoardOrderStore = Record<string, Partial<Record<PmTaskStatus, string[]>>>;
 
 const listeners = new Set<() => void>();
 
@@ -473,8 +478,118 @@ function writeJson(key: string, value: unknown) {
 }
 
 let tasks: PmTask[] = readJson(TASKS_KEY, SEED_TASKS);
+let boardOrder: PmBoardOrderStore = readJson(BOARD_ORDER_KEY, {} as PmBoardOrderStore);
 let weeklies: PmWeekly[] = readJson(WEEKLY_KEY, SEED_WEEKLIES);
 let customProjects: PmProject[] = readJson(PROJECTS_KEY, [] as PmProject[]);
+
+function persistBoardOrder() {
+  writeJson(BOARD_ORDER_KEY, boardOrder);
+  emit();
+}
+
+export function getBoardColumnOrder(projectId: string, status: PmTaskStatus): string[] {
+  return boardOrder[projectId]?.[status]?.slice() ?? [];
+}
+
+export function setBoardColumnOrder(projectId: string, status: PmTaskStatus, ids: string[]) {
+  const prev = boardOrder[projectId] ?? {};
+  boardOrder = {
+    ...boardOrder,
+    [projectId]: { ...prev, [status]: ids.slice() },
+  };
+  persistBoardOrder();
+}
+
+/** 以该列「项目内全部该状态任务 id」为真源，清理/补齐映射并返回规范化 id[] */
+export function ensureBoardColumnOrder(projectId: string, status: PmTaskStatus, taskIdsInColumn: string[]): string[] {
+  const allowed = new Set(taskIdsInColumn);
+  const raw = getBoardColumnOrder(projectId, status).filter((id) => allowed.has(id));
+  const missing = taskIdsInColumn.filter((id) => !raw.includes(id));
+  const next = [...raw, ...missing];
+  const prev = getBoardColumnOrder(projectId, status);
+  if (prev.length !== next.length || prev.some((id, i) => id !== next[i])) {
+    setBoardColumnOrder(projectId, status, next);
+  }
+  return next;
+}
+
+export function appendTaskToBoardOrder(projectId: string, status: PmTaskStatus, taskId: string) {
+  const ids = ensureBoardColumnOrder(
+    projectId,
+    status,
+    getTasksByProject(projectId)
+      .filter((t) => t.status === status)
+      .map((t) => t.id),
+  );
+  if (!ids.includes(taskId)) setBoardColumnOrder(projectId, status, [...ids, taskId]);
+}
+
+export function removeTaskFromBoardOrder(projectId: string, taskId: string) {
+  const prev = boardOrder[projectId];
+  if (!prev) return;
+  const next: Partial<Record<PmTaskStatus, string[]>> = {};
+  for (const status of ["todo", "doing", "done"] as PmTaskStatus[]) {
+    const col = prev[status];
+    if (!col) continue;
+    next[status] = col.filter((id) => id !== taskId);
+  }
+  boardOrder = { ...boardOrder, [projectId]: next };
+  persistBoardOrder();
+}
+
+export function applyBoardDrag(input: {
+  projectId: string;
+  sourceStatus: PmTaskStatus;
+  destStatus: PmTaskStatus;
+  movedId: string;
+  sourceVisibleBefore: string[];
+  destVisibleBefore: string[];
+  sourceVisibleAfter: string[];
+  destVisibleAfter: string[];
+}) {
+  const {
+    projectId,
+    sourceStatus,
+    destStatus,
+    movedId,
+    sourceVisibleBefore,
+    destVisibleBefore,
+    sourceVisibleAfter,
+    destVisibleAfter,
+  } = input;
+
+  if (sourceStatus === destStatus) {
+    const full = ensureBoardColumnOrder(
+      projectId,
+      sourceStatus,
+      getTasksByProject(projectId)
+        .filter((t) => t.status === sourceStatus)
+        .map((t) => t.id),
+    );
+    const merged = mergeColumnOrder(full, sourceVisibleBefore, sourceVisibleAfter);
+    setBoardColumnOrder(projectId, sourceStatus, merged);
+    return;
+  }
+
+  moveTask(movedId, destStatus);
+
+  const sourceAll = getTasksByProject(projectId)
+    .filter((t) => t.status === sourceStatus)
+    .map((t) => t.id);
+  const destAll = getTasksByProject(projectId)
+    .filter((t) => t.status === destStatus)
+    .map((t) => t.id);
+
+  const sourceFull = ensureBoardColumnOrder(projectId, sourceStatus, sourceAll);
+  const destFull = ensureBoardColumnOrder(projectId, destStatus, destAll);
+
+  setBoardColumnOrder(
+    projectId,
+    sourceStatus,
+    mergeColumnOrder(sourceFull, sourceVisibleBefore, sourceVisibleAfter),
+  );
+  setBoardColumnOrder(projectId, destStatus, mergeColumnOrder(destFull, destVisibleBefore, destVisibleAfter));
+}
 
 /** 开始日期 → 财年（4 月起）与季度 */
 export function fiscalFromStartDate(isoDate: string): { fy: PmFiscalYear; quarter: PmQuarter } {
@@ -623,11 +738,15 @@ export function upsertTask(task: PmTask) {
     replaceTasks(next);
   } else {
     replaceTasks([task, ...tasks]);
+    appendTaskToBoardOrder(task.projectId, task.status, task.id);
   }
 }
 
 export function removeTask(id: string) {
+  const hit = tasks.find((t) => t.id === id);
+  const projectId = hit?.projectId;
   replaceTasks(tasks.filter((t) => t.id !== id));
+  if (projectId) removeTaskFromBoardOrder(projectId, id);
 }
 
 export function moveTask(id: string, status: PmTaskStatus) {

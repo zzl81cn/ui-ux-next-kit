@@ -1,11 +1,12 @@
 import { CopyOutlined, DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
 import { DragDropContext, Draggable, Droppable, type DropResult } from "@hello-pangea/dnd";
 import { Button, Input, Select, Space, Tag, message } from "antd";
-import { useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { DangerConfirm } from "../../components/DangerConfirm";
 import { PmContextBar } from "../../components/PmContextBar";
 import { PmTaskModal, type PmTaskModalMode } from "../../components/PmTaskModal";
+import { prefersReducedMotion } from "../../lib/motion";
 import { orderTasksByIds } from "../../lib/pmBoardOrder";
 import {
   applyBoardDrag,
@@ -26,14 +27,9 @@ import {
 
 const COLUMNS: PmTaskStatus[] = ["todo", "doing", "done"];
 
-function tiltStyle(style: CSSProperties | undefined, isDragging: boolean): CSSProperties | undefined {
-  if (!style) return style;
-  if (!isDragging) return style;
-  if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return style;
-  }
-  const base = style.transform ?? "";
-  return { ...style, transform: `${base} rotate(2.5deg)`.trim() };
+/** 拖起倾斜；落点动画开始即回正，角度走内层 CSS，不塞进库的 transform。 */
+function cardTilted(isDragging: boolean, isDropAnimating: boolean) {
+  return isDragging && !isDropAnimating && !prefersReducedMotion();
 }
 
 export function PmBoardPage() {
@@ -189,84 +185,103 @@ export function PmBoardPage() {
                       ) : null}
                       {visibleInCol.map((task, index) => (
                         <Draggable key={task.id} draggableId={task.id} index={index}>
-                          {(dragProvided, snapshot) => (
-                            <article
-                              ref={dragProvided.innerRef}
-                              {...dragProvided.draggableProps}
-                              {...dragProvided.dragHandleProps}
-                              className={["pm-task-card", snapshot.isDragging && "is-dragging"]
-                                .filter(Boolean)
-                                .join(" ")}
-                              style={tiltStyle(dragProvided.draggableProps.style, snapshot.isDragging)}
-                            >
-                              <div
-                                className="pm-task-card__title"
-                                style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}
+                          {(dragProvided, snapshot) => {
+                            const tilted = cardTilted(snapshot.isDragging, snapshot.isDropAnimating);
+                            return (
+                              <article
+                                ref={dragProvided.innerRef}
+                                {...dragProvided.draggableProps}
+                                {...dragProvided.dragHandleProps}
+                                className={[
+                                  "pm-task-card",
+                                  snapshot.isDragging && "is-dragging",
+                                  tilted && "is-tilted",
+                                ]
+                                  .filter(Boolean)
+                                  .join(" ")}
+                                style={dragProvided.draggableProps.style}
                               >
-                                <span>{task.title}</span>
-                                {task.priority ? (
-                                  <Tag bordered={false} className="pm-task-card__priority">
-                                    {PM_TASK_PRIORITY_LABEL[task.priority]}
-                                  </Tag>
-                                ) : null}
-                              </div>
-                              <div className="pm-task-card__id">{task.id}</div>
-                              <div className="pm-task-card__meta">
-                                <span>{task.assignee}</span>
-                                {task.start && task.end ? (
-                                  <span>
-                                    {task.start} ~ {task.end}
-                                  </span>
-                                ) : null}
-                              </div>
-                              <div className="pm-task-card__actions">
-                                <Button
-                                  type="link"
-                                  size="small"
-                                  icon={<EditOutlined />}
-                                  onMouseDown={(e) => e.stopPropagation()}
-                                  onClick={() =>
-                                    setModal({
-                                      open: true,
-                                      mode: "edit",
-                                      status: task.status,
-                                      task,
-                                    })
-                                  }
-                                >
-                                  编辑
-                                </Button>
-                                <Button
-                                  type="link"
-                                  size="small"
-                                  icon={<CopyOutlined />}
-                                  onMouseDown={(e) => e.stopPropagation()}
-                                  onClick={() =>
-                                    setModal({ open: true, mode: "copy", status: "todo", task })
-                                  }
-                                >
-                                  复制
-                                </Button>
-                                <DangerConfirm
-                                  title={`删除任务「${task.title}」？`}
-                                  onConfirm={() => {
-                                    removeTask(task.id);
-                                    message.success("已删除");
-                                  }}
-                                >
-                                  <Button
-                                    type="link"
-                                    size="small"
-                                    danger
-                                    icon={<DeleteOutlined />}
-                                    onMouseDown={(e) => e.stopPropagation()}
+                                <div className="pm-task-card__tilt">
+                                  <div
+                                    className="pm-task-card__title"
+                                    style={{
+                                      display: "flex",
+                                      alignItems: "center",
+                                      flexWrap: "wrap",
+                                      gap: 6,
+                                    }}
                                   >
-                                    删除
-                                  </Button>
-                                </DangerConfirm>
-                              </div>
-                            </article>
-                          )}
+                                    <span>{task.title}</span>
+                                    {task.priority ? (
+                                      <Tag bordered={false} className="pm-task-card__priority">
+                                        {PM_TASK_PRIORITY_LABEL[task.priority]}
+                                      </Tag>
+                                    ) : null}
+                                  </div>
+                                  <div className="pm-task-card__id">{task.id}</div>
+                                  <div className="pm-task-card__meta">
+                                    <span>{task.assignee}</span>
+                                    {task.start && task.end ? (
+                                      <span>
+                                        {task.start} ~ {task.end}
+                                      </span>
+                                    ) : null}
+                                  </div>
+                                  <div className="pm-task-card__actions">
+                                    <Button
+                                      type="link"
+                                      size="small"
+                                      icon={<EditOutlined />}
+                                      onMouseDown={(e) => e.stopPropagation()}
+                                      onClick={() =>
+                                        setModal({
+                                          open: true,
+                                          mode: "edit",
+                                          status: task.status,
+                                          task,
+                                        })
+                                      }
+                                    >
+                                      编辑
+                                    </Button>
+                                    <Button
+                                      type="link"
+                                      size="small"
+                                      icon={<CopyOutlined />}
+                                      onMouseDown={(e) => e.stopPropagation()}
+                                      onClick={() =>
+                                        setModal({
+                                          open: true,
+                                          mode: "copy",
+                                          status: "todo",
+                                          task,
+                                        })
+                                      }
+                                    >
+                                      复制
+                                    </Button>
+                                    <DangerConfirm
+                                      title={`删除任务「${task.title}」？`}
+                                      onConfirm={() => {
+                                        removeTask(task.id);
+                                        message.success("已删除");
+                                      }}
+                                    >
+                                      <Button
+                                        type="link"
+                                        size="small"
+                                        danger
+                                        icon={<DeleteOutlined />}
+                                        onMouseDown={(e) => e.stopPropagation()}
+                                      >
+                                        删除
+                                      </Button>
+                                    </DangerConfirm>
+                                  </div>
+                                </div>
+                              </article>
+                            );
+                          }}
                         </Draggable>
                       ))}
                       {provided.placeholder}

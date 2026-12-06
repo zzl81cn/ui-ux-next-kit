@@ -9433,17 +9433,45 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 }
 
 .pm-task-card {
+  /* 外层只承接库的位移 transform；视觉与倾斜在 __tilt，松手回正才不会和落点动画抢同一条 transform */
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: grab;
+}
+
+.pm-task-card__tilt {
   padding: 12px;
   border-radius: 8px;
   background: var(--ant-color-bg-container);
   box-shadow: var(--console-elevation-1);
   border: 1px solid transparent;
-  cursor: grab;
+  transform: rotate(0deg);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
 }
 
-.pm-task-card.is-dragging {
+.pm-task-card.is-dragging .pm-task-card__tilt {
   box-shadow: var(--console-elevation-2, 0 8px 24px rgba(15, 23, 42, 0.18));
   opacity: 1;
+}
+
+/* 拖起：略快抬倾；松手（去掉 is-tilted）走上面 0.3s 缓出回正，与库落点同步 */
+.pm-task-card.is-tilted .pm-task-card__tilt {
+  transform: rotate(2.5deg);
+  transition:
+    transform 0.14s ease-out,
+    box-shadow 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-task-card__tilt,
+  .pm-task-card.is-tilted .pm-task-card__tilt {
+    transition: none;
+    transform: none;
+  }
 }
 
 .pm-task-card__title {

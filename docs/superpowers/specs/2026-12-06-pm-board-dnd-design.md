@@ -1,7 +1,7 @@
 # PM 看板拖拽升级设计（@hello-pangea/dnd）
 
 日期：2026-12-06  
-状态：已批准待实现  
+状态：已实施  
 范围：`demo/console` 看板页拖拽；`mock/pm` 列序仓储；`references/public-components.md` 回写  
 依赖：现有 PM 示范模块（`2026-12-06-pm-project-demo-design.md` §5.2）
 

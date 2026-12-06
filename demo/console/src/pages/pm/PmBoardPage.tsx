@@ -9,6 +9,7 @@ import { orderTasksByIds } from "../../lib/pmBoardOrder";
 import {
   applyBoardDrag,
   ensureBoardColumnOrder,
+  getPmBoardOrderSnapshot,
   getProject,
   getTasksByProject,
   nextTaskId,
@@ -38,10 +39,11 @@ export function PmBoardPage() {
   const [params] = useSearchParams();
   const projectId = params.get("id");
   const project = getProject(projectId);
-  const revision = useSyncExternalStore(
-    subscribePm,
-    () => getTasksByProject(projectId ?? "").map((t) => `${t.id}:${t.status}`).join("|"),
-  );
+  const revision = useSyncExternalStore(subscribePm, () => {
+    const pid = projectId ?? "";
+    const tasksSig = getTasksByProject(pid).map((t) => `${t.id}:${t.status}`).join("|");
+    return `${tasksSig}#${getPmBoardOrderSnapshot(pid)}`;
+  });
   void revision;
 
   const [keyword, setKeyword] = useState("");
@@ -57,7 +59,7 @@ export function PmBoardPage() {
     });
   }, [projectId, keyword, assignee, revision]);
 
-  function visibleIdsFor(status: PmTaskStatus): string[] {
+  function visibleTasksFor(status: PmTaskStatus): PmTask[] {
     if (!projectId) return [];
     const allInCol = getTasksByProject(projectId).filter((t) => t.status === status);
     const orderedIds = ensureBoardColumnOrder(
@@ -65,11 +67,14 @@ export function PmBoardPage() {
       status,
       allInCol.map((t) => t.id),
     );
-    const visibleInCol = orderTasksByIds(
+    return orderTasksByIds(
       tasks.filter((t) => t.status === status),
       orderedIds,
     );
-    return visibleInCol.map((t) => t.id);
+  }
+
+  function visibleIdsFor(status: PmTaskStatus): string[] {
+    return visibleTasksFor(status).map((t) => t.id);
   }
 
   function onDragEnd(result: DropResult) {
@@ -155,22 +160,15 @@ export function PmBoardPage() {
             onChange={(value) => setAssignee(value ?? "")}
           />
         </Space>
-        <span className="pm-board-toolbar__hint">共 {tasks.length} 条 · 拖拽改状态，自动保存到本机</span>
+        <span className="pm-board-toolbar__hint">
+          共 {tasks.length} 条 · 拖拽可同列排序或改状态，自动保存到本机
+        </span>
       </div>
 
       <DragDropContext onDragEnd={onDragEnd}>
         <div className="pm-board-columns">
           {COLUMNS.map((status) => {
-            const allInCol = getTasksByProject(projectId).filter((t) => t.status === status);
-            const orderedIds = ensureBoardColumnOrder(
-              projectId,
-              status,
-              allInCol.map((t) => t.id),
-            );
-            const visibleInCol = orderTasksByIds(
-              tasks.filter((t) => t.status === status),
-              orderedIds,
-            );
+            const visibleInCol = visibleTasksFor(status);
             return (
               <section key={status} className="pm-board-column">
                 <header className="pm-board-column__head">

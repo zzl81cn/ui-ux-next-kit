@@ -503,8 +503,15 @@ export function setBoardColumnOrder(projectId: string, status: PmTaskStatus, ids
 /** 以该列「项目内全部该状态任务 id」为真源，清理/补齐映射并返回规范化 id[] */
 export function ensureBoardColumnOrder(projectId: string, status: PmTaskStatus, taskIdsInColumn: string[]): string[] {
   const allowed = new Set(taskIdsInColumn);
-  const raw = getBoardColumnOrder(projectId, status).filter((id) => allowed.has(id));
-  const missing = taskIdsInColumn.filter((id) => !raw.includes(id));
+  const stored = getBoardColumnOrder(projectId, status);
+  const raw: string[] = [];
+  const seen = new Set<string>();
+  for (const id of stored) {
+    if (!allowed.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    raw.push(id);
+  }
+  const missing = taskIdsInColumn.filter((id) => !seen.has(id));
   const next = [...raw, ...missing];
   const prev = getBoardColumnOrder(projectId, status);
   if (prev.length !== next.length || prev.some((id, i) => id !== next[i])) {
@@ -581,7 +588,7 @@ export function applyBoardDrag(input: {
     .map((t) => t.id);
 
   const sourceFull = ensureBoardColumnOrder(projectId, sourceStatus, sourceAll);
-  const destFull = ensureBoardColumnOrder(projectId, destStatus, destAll);
+  const destFull = ensureBoardColumnOrder(projectId, destStatus, destAll).filter((id) => id !== movedId);
 
   setBoardColumnOrder(
     projectId,
@@ -589,6 +596,16 @@ export function applyBoardDrag(input: {
     mergeColumnOrder(sourceFull, sourceVisibleBefore, sourceVisibleAfter),
   );
   setBoardColumnOrder(projectId, destStatus, mergeColumnOrder(destFull, destVisibleBefore, destVisibleAfter));
+}
+
+const BOARD_COLUMN_STATUSES: PmTaskStatus[] = ["todo", "doing", "done"];
+
+/** 供看板 useSyncExternalStore：同列排序只改列序、不改状态时也要触发重渲染 */
+export function getPmBoardOrderSnapshot(projectId: string): string {
+  return BOARD_COLUMN_STATUSES.map((status) => {
+    const ids = getBoardColumnOrder(projectId, status);
+    return `${status}:${ids.join(",")}`;
+  }).join("|");
 }
 
 /** 开始日期 → 财年（4 月起）与季度 */

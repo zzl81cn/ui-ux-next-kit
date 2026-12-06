@@ -9475,6 +9475,51 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   justify-content: flex-end;
 }
 
+.pm-task-modal__attachments {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pm-task-modal__file-input {
+  display: none;
+}
+
+.pm-task-modal__attachments-empty {
+  font-size: 12px;
+  color: var(--ant-color-text-tertiary);
+}
+
+.pm-task-modal__attachments-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+}
+
+.pm-task-modal__attachments-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.pm-task-modal__attachments-list li:last-child {
+  border-bottom: none;
+}
+
+.pm-task-modal__attachments-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
 .pm-weekly-layout {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);

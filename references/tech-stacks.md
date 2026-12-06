@@ -14,7 +14,7 @@
 - 按钮、表格、表单、选择器、日期、空状态、确认、消息来自同一套组件。
 - 品牌色 / 字号 / 圆角 / 暗色走 `ConfigProvider` theme。
 - 弹层自带挂载与层级，避免手写 `z-index: 9999`。
-- 危险操作用 `Button danger` + `Popconfirm` / `Modal.confirm`。
+- 危险删除用 `Button danger` + `DangerConfirm`（默认 Popconfirm，系统设置可切 Modal.confirm）。
 
 ## 三档判定
 
@@ -43,6 +43,6 @@
 | 筛选 | 公共筛选组件（`references/public-components.md`，源自 DESIGN.md §3.1） |
 | 空数据 | `Empty`（区分无数据 vs 筛选为空） |
 | 加载 / 失败 | `Spin` / `Skeleton`；失败提供重试 |
-| 危险操作 | `Button danger` + `Popconfirm` / `Modal.confirm` |
+| 危险删除 | `Button danger` + `DangerConfirm`（默认气泡，可切居中弹窗） |
 | 反馈 | `message` / `notification` |
 | 主题 | 只改 `ConfigProvider` theme |

@@ -2,6 +2,7 @@ import { ArrowLeftOutlined, DeleteOutlined, PlusOutlined } from "@ant-design/ico
 import { Button, Empty, Form, Input, Modal, Select, Space, Switch, Table, Tabs, Tag, Typography, message } from "antd";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { DangerConfirm } from "../components/DangerConfirm";
 import { buildCategoryTree, getCategories } from "../mock/categories";
 import {
   getBanners,
@@ -151,27 +152,19 @@ function FloorsTab({ schemeId }: { schemeId: string }) {
                 <Button type="link" onClick={() => setEditing(record)}>
                   编辑
                 </Button>
-                <Button
-                  type="link"
-                  danger
-                  icon={<DeleteOutlined />}
-                  onClick={() => {
-                    Modal.confirm({
-                      title: "删除楼层",
-                      content: `删除「${record.title}」？`,
-                      okText: "删除",
-                      okButtonProps: { danger: true },
-                      onOk: () => {
-                        replaceFloors(
-                          schemeId,
-                          floors.filter((row) => row.id !== record.id).map((row, index) => ({ ...row, order: index })),
-                        );
-                      },
-                    });
+                <DangerConfirm
+                  title={`删除楼层「${record.title}」？`}
+                  onConfirm={() => {
+                    replaceFloors(
+                      schemeId,
+                      floors.filter((row) => row.id !== record.id).map((row, index) => ({ ...row, order: index })),
+                    );
                   }}
                 >
-                  删除
-                </Button>
+                  <Button type="link" danger icon={<DeleteOutlined />}>
+                    删除
+                  </Button>
+                </DangerConfirm>
               </Space>
             ),
           },
@@ -303,27 +296,19 @@ function BannersTab({ schemeId }: { schemeId: string }) {
                 <Button type="link" onClick={() => setEditing(record)}>
                   编辑
                 </Button>
-                <Button
-                  type="link"
-                  danger
-                  icon={<DeleteOutlined />}
-                  onClick={() => {
-                    Modal.confirm({
-                      title: "删除 Banner",
-                      content: `删除「${record.title}」？`,
-                      okText: "删除",
-                      okButtonProps: { danger: true },
-                      onOk: () => {
-                        replaceBanners(
-                          schemeId,
-                          banners.filter((row) => row.id !== record.id).map((row, index) => ({ ...row, order: index })),
-                        );
-                      },
-                    });
+                <DangerConfirm
+                  title={`删除 Banner「${record.title}」？`}
+                  onConfirm={() => {
+                    replaceBanners(
+                      schemeId,
+                      banners.filter((row) => row.id !== record.id).map((row, index) => ({ ...row, order: index })),
+                    );
                   }}
                 >
-                  删除
-                </Button>
+                  <Button type="link" danger icon={<DeleteOutlined />}>
+                    删除
+                  </Button>
+                </DangerConfirm>
               </Space>
             ),
           },

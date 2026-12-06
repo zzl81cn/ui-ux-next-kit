@@ -22,6 +22,10 @@ import { LoginPage } from "./pages/LoginPage";
 import { MenusPage } from "./pages/MenusPage";
 import { MissingPage } from "./pages/MissingPage";
 import { PermissionsPage } from "./pages/PermissionsPage";
+import { PmBoardPage } from "./pages/pm/PmBoardPage";
+import { PmOverviewPage } from "./pages/pm/PmOverviewPage";
+import { PmProjectsPage } from "./pages/pm/PmProjectsPage";
+import { PmWeeklyPage } from "./pages/pm/PmWeeklyPage";
 import { RolesPage } from "./pages/RolesPage";
 import { StatsPage } from "./pages/StatsPage";
 import { SystemLogsPage } from "./pages/SystemLogsPage";
@@ -50,6 +54,11 @@ export function App() {
               <Route path="/data/dictionaries" element={<DictionariesPage />} />
               <Route path="/data/trash" element={<TrashPage />} />
               <Route path="/data/workflow" element={<WorkflowBuilderPage />} />
+              <Route path="/pm" element={<Navigate to="/pm/projects" replace />} />
+              <Route path="/pm/projects" element={<PmProjectsPage />} />
+              <Route path="/pm/overview" element={<PmOverviewPage />} />
+              <Route path="/pm/board" element={<PmBoardPage />} />
+              <Route path="/pm/weekly" element={<PmWeeklyPage />} />
               <Route path="/charts" element={<Navigate to="/charts/keyboard" replace />} />
               <Route path="/charts/keyboard" element={<ChartsKeyboardPage />} />
               <Route path="/charts/line-group" element={<Navigate to="/charts/line" replace />} />

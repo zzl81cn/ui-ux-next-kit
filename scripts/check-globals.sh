@@ -23,6 +23,9 @@ if [[ "$TOOL" != "grep" ]]; then
   "$TOOL" -n --count-matches 'z-index|zIndex' --glob '*.{css,less,scss,tsx,jsx,vue,ts,js}' "${EX[@]}" . 2>/dev/null | sort -t: -k2 -nr | head -30 || true
   echo; echo "--- confirm / alert ---"
   "$TOOL" -n 'window\.confirm\(|[^.\w]confirm\(|\balert\(' --glob '*.{tsx,jsx,ts,js,vue}' "${EX[@]}" . 2>/dev/null | head -40 || true
+  echo; echo "--- table body vertical padding overrides (breaks density: large < middle) ---"
+  "$TOOL" -n 'ant-table-tbody[^{]*\{[^}]*padding-(top|bottom|block)|padding-(top|bottom):\s*10px' \
+    --glob '*.{css,less,scss}' "${EX[@]}" . 2>/dev/null | head -40 || true
 else
   echo "(ripgrep not installed; using grep -RE)"
   echo "--- .ant- / .el- / .arco- sample ---"
@@ -33,5 +36,9 @@ else
   grep -REn --include='*.js' --include='*.ts' --include='*.tsx' --include='*.jsx' --include='*.vue' \
     --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.next \
     'window\.confirm\|confirm(\|alert(' . 2>/dev/null | head -40 || true
+  echo; echo "--- table body vertical padding overrides (breaks density) ---"
+  grep -REn --include='*.css' --include='*.less' --include='*.scss' \
+    --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.next \
+    'padding-top: *10px\|padding-bottom: *10px\|padding-block: *10px' . 2>/dev/null | head -40 || true
 fi
 echo; echo "Done."

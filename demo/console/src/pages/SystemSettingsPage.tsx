@@ -1,5 +1,5 @@
 import { DeleteOutlined, EditOutlined, EyeOutlined, UploadOutlined } from "@ant-design/icons";
-import { Alert, Button, Descriptions, Form, Image, Input, InputNumber, Modal, Popconfirm, Radio, Select, Switch, Tabs, Typography, message } from "antd";
+import { Alert, Button, Descriptions, Form, Image, Input, InputNumber, Modal, Popconfirm, Radio, Segmented, Select, Switch, Tabs, Typography, message } from "antd";
 import dayjs from "dayjs";
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { PRODUCT_NAME } from "../brand";
@@ -21,6 +21,7 @@ import {
   type PublishStatus,
   type ShellLayoutSettings,
 } from "../lib/consolePrefs";
+import { useDeleteConfirmMode, type DeleteConfirmMode } from "../lib/deleteConfirmMode";
 import { saveBrandSlot, saveBrandText, seedBrandSlot, svgForDark, useSiteBrand, type BrandSlot } from "../lib/siteBrand";
 import { previewCaptcha } from "../mock/data";
 
@@ -444,6 +445,34 @@ function RefreshTab() {
   );
 }
 
+function DeleteConfirmTab() {
+  const { mode, setMode } = useDeleteConfirmMode();
+  return (
+    <div className="console-settings-form">
+      <div className="console-settings-form-body">
+        <Typography.Paragraph type="secondary" style={{ marginBottom: 12 }}>
+          全站列表危险删除共用；仅本机浏览器记住，刷新不丢。默认气泡确认（贴着删除按钮），可改回居中弹窗。开关级联停用等无锚点确认仍用居中弹窗。
+        </Typography.Paragraph>
+        <Typography.Text strong style={{ display: "block", marginBottom: 8 }}>
+          删除确认方式
+        </Typography.Text>
+        <Segmented<DeleteConfirmMode>
+          block
+          value={mode}
+          onChange={(next) => {
+            setMode(next);
+            message.success(next === "popconfirm" ? "已切换为气泡确认" : "已切换为居中弹窗");
+          }}
+          options={[
+            { label: "气泡确认（默认）", value: "popconfirm" },
+            { label: "居中弹窗", value: "modal" },
+          ]}
+        />
+      </div>
+    </div>
+  );
+}
+
 function MotionTab() {
   const [saving, setSaving] = useState(false);
   return (
@@ -653,6 +682,7 @@ export function SystemSettingsPage() {
           { key: "security", label: "登录安全", children: <SecurityTab /> },
           { key: "captcha", label: "登录验证码", children: <CaptchaTab /> },
           { key: "refresh", label: "列表刷新", children: <RefreshTab /> },
+          { key: "delete-confirm", label: "删除确认", children: <DeleteConfirmTab /> },
           { key: "layout", label: "界面布局", children: <LayoutTab /> },
           { key: "motion", label: "界面动效", children: <MotionTab /> },
           { key: "publish", label: "执行端发布", children: <PublishTab /> },

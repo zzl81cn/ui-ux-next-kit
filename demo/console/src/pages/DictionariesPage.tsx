@@ -2,6 +2,7 @@ import { PlusOutlined } from "@ant-design/icons";
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
 import { Button, Empty, Form, Input, InputNumber, Modal, Space, Switch, Tag, message } from "antd";
 import { useMemo, useState } from "react";
+import { DangerConfirm } from "../components/DangerConfirm";
 import { useTableScrollY } from "../hooks/useTableScrollY";
 import { useTableDensity } from "../lib/tableDensity";
 
@@ -117,25 +118,18 @@ export function DictionariesPage() {
           <Button type="link" size="small" onClick={() => setEditor({ mode: "edit", row: record })}>
             编辑
           </Button>
-          <Button
-            type="link"
-            size="small"
-            danger
-            onClick={() => {
-              Modal.confirm({
-                title: "删除字典项",
-                content: `删除「${record.label}」？删除后下拉里不再出现这一项，已保存数据的取值保持不变。`,
-                okText: "删除",
-                okButtonProps: { danger: true },
-                onOk: () => {
-                  setItems(items.filter((row) => row.id !== record.id));
-                  message.success("已删除");
-                },
-              });
+          <DangerConfirm
+            title={`删除字典项「${record.label}」？`}
+            description="删除后下拉里不再出现这一项，已保存数据的取值保持不变。"
+            onConfirm={() => {
+              setItems(items.filter((row) => row.id !== record.id));
+              message.success("已删除");
             }}
           >
-            删除
-          </Button>
+            <Button type="link" size="small" danger>
+              删除
+            </Button>
+          </DangerConfirm>
         </Space>
       ),
     },

@@ -2,6 +2,7 @@ import { ProTable, type ProColumns } from "@ant-design/pro-components";
 import { App, Button, DatePicker, Drawer, Form, Input, Select, Space, Switch, Tag, Tooltip, Typography, type FormInstance } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { DangerConfirm } from "../components/DangerConfirm";
 import { DashFilterField, DashFilterPanel, FilterInput, FilterSelect } from "../components/DashFilterPanel";
 import { useTableScrollY } from "../hooks/useTableScrollY";
 import { useNarrow } from "../layouts/useNarrow";
@@ -167,7 +168,7 @@ function draftOf(session: Session): FormValues {
 
 export function UsersPage() {
   const mobile = useNarrow();
-  const { message, modal } = App.useApp();
+  const { message } = App.useApp();
   const [rows, setRows] = useState<UserRow[]>(INITIAL_ROWS);
   const [draft, setDraft] = useState<Filters>(EMPTY);
   const [applied, setApplied] = useState<Filters>(EMPTY);
@@ -191,19 +192,10 @@ export function UsersPage() {
     message.success(active ? "已启用" : "已禁用");
   };
 
-  const confirmDelete = (row: UserRow) => {
-    modal.confirm({
-      title: "删除用户",
-      content: `删除「${row.display_name}（${row.username}）」？删除后该账号无法再登录。`,
-      okText: "删除",
-      cancelText: "取消",
-      okButtonProps: { danger: true },
-      onOk: () => {
-        setRows((current) => current.filter((item) => item.id !== row.id));
-        setSession((current) => (current?.row?.id === row.id ? null : current));
-        message.success("已删除");
-      },
-    });
+  const doDelete = (row: UserRow) => {
+    setRows((current) => current.filter((item) => item.id !== row.id));
+    setSession((current) => (current?.row?.id === row.id ? null : current));
+    message.success("已删除");
   };
 
   const submit = async () => {
@@ -325,9 +317,17 @@ export function UsersPage() {
               <Button type="link" size="small" onClick={() => open("edit", row)}>
                 编辑
               </Button>
-              <Button type="link" size="small" danger disabled={self} title={self ? "不能删除当前登录账号" : undefined} onClick={() => confirmDelete(row)}>
-                删除
-              </Button>
+              <DangerConfirm
+                title="删除用户"
+                description={`删除「${row.display_name}（${row.username}）」？删除后该账号无法再登录。`}
+                disabled={self}
+                onBlockedClick={() => message.warning("不能删除当前登录账号")}
+                onConfirm={() => doDelete(row)}
+              >
+                <Button type="link" size="small" danger disabled={self} title={self ? "不能删除当前登录账号" : undefined}>
+                  删除
+                </Button>
+              </DangerConfirm>
             </Space>
           );
         },

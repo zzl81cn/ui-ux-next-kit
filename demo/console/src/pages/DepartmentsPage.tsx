@@ -9,7 +9,9 @@ import {
 import { Button, Empty, Form, Input, Modal, Space, Switch, TreeSelect, message } from "antd";
 import type { DataNode } from "antd/es/tree";
 import { useMemo, useState } from "react";
+import { DangerConfirm } from "../components/DangerConfirm";
 import { PageHelpTip } from "../components/PageHelpTip";
+import { SummaryCard, summaryValueClassName } from "../components/SummaryCard";
 import { TweenNumber } from "../components/TweenNumber";
 import { DeptGraphTree } from "./departments/DeptGraphTree";
 
@@ -247,30 +249,37 @@ export function DepartmentsPage() {
 
   return (
     <div className="console-page dept-page">
-      <section className="dept-tree-summary">
-        <div className="dept-tree-summary__main">
-          <h2 className="dept-tree-summary__title">部门概览</h2>
-          <div className="dept-tree-summary__metrics">
-            <div className="dept-tree-summary__metric">
-              <span className="dept-tree-summary__label">一级部门</span>
-              <TweenNumber className="dept-tree-summary__value" value={countLevel1(tree)} />
-              <span className="dept-tree-summary__pill dept-tree-summary__pill--root">个</span>
-            </div>
-            <div className="dept-tree-summary__metric">
-              <span className="dept-tree-summary__label">部门节点</span>
-              <TweenNumber className="dept-tree-summary__value" value={countNodes(tree)} />
-              <span className="dept-tree-summary__pill dept-tree-summary__pill--node">个</span>
-            </div>
-            {searching ? (
-              <div className="dept-tree-summary__metric">
-                <span className="dept-tree-summary__label">当前显示</span>
-                <TweenNumber className="dept-tree-summary__value" value={countNodes(view)} />
-                <span className="dept-tree-summary__pill dept-tree-summary__pill--visible">个</span>
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </section>
+      <SummaryCard
+        title="部门概览"
+        aria-label="部门概览"
+        metrics={[
+          {
+            key: "level1",
+            label: "一级部门",
+            value: <TweenNumber className={summaryValueClassName} value={countLevel1(tree)} />,
+            unit: "个",
+            tone: "lime",
+          },
+          {
+            key: "nodes",
+            label: "部门节点",
+            value: <TweenNumber className={summaryValueClassName} value={countNodes(tree)} />,
+            unit: "个",
+            tone: "violet",
+          },
+          ...(searching
+            ? [
+                {
+                  key: "visible",
+                  label: "当前显示",
+                  value: <TweenNumber className={summaryValueClassName} value={countNodes(view)} />,
+                  unit: "个",
+                  tone: "primary" as const,
+                },
+              ]
+            : []),
+        ]}
+      />
       <div className="dept-tree-toolbar">
         <PageHelpTip enter="fade" title="拖拽说明">
           {DRAG_HELP}
@@ -346,28 +355,19 @@ export function DepartmentsPage() {
                     <Button type="link" className="dept-tree-node__btn" icon={<PlusOutlined />} onClick={() => setCreatingParent(node.id)}>
                       添加子部门
                     </Button>
-                    <Button
-                      type="link"
-                      danger
-                      className="dept-tree-node__btn"
-                      icon={<DeleteOutlined />}
-                      disabled={isRoot}
-                      onClick={() => {
-                        if (node.children?.length) {
-                          message.warning("请先删除或移走下级部门");
-                          return;
-                        }
-                        Modal.confirm({
-                          title: "删除部门",
-                          content: `删除「${node.name}」？`,
-                          okText: "删除",
-                          okButtonProps: { danger: true },
-                          onOk: () => setRows((prev) => prev.filter((row) => row.id !== node.id)),
-                        });
+                    <DangerConfirm
+                      title={`删除部门「${node.name}」？`}
+                      disabled={isRoot || Boolean(node.children?.length)}
+                      onBlockedClick={() => {
+                        if (isRoot) return;
+                        message.warning("请先删除或移走下级部门");
                       }}
+                      onConfirm={() => setRows((prev) => prev.filter((row) => row.id !== node.id))}
                     >
-                      删除
-                    </Button>
+                      <Button type="link" danger className="dept-tree-node__btn" icon={<DeleteOutlined />} disabled={isRoot}>
+                        删除
+                      </Button>
+                    </DangerConfirm>
                   </span>
                 </div>
               );

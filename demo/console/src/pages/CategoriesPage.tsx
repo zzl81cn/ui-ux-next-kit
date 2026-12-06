@@ -9,7 +9,9 @@ import {
 import { Button, Empty, Form, Input, InputNumber, Modal, Select, Space, Switch, TreeSelect, message } from "antd";
 import type { DataNode } from "antd/es/tree";
 import { useMemo, useState, useSyncExternalStore } from "react";
+import { DangerConfirm } from "../components/DangerConfirm";
 import { PageHelpTip } from "../components/PageHelpTip";
+import { SummaryCard, summaryValueClassName } from "../components/SummaryCard";
 import { TweenNumber } from "../components/TweenNumber";
 import {
   buildCategoryTree,
@@ -116,30 +118,37 @@ export function CategoriesPage() {
 
   return (
     <div className="console-page dept-page category-page">
-      <section className="dept-tree-summary">
-        <div className="dept-tree-summary__main">
-          <h2 className="dept-tree-summary__title">分类概览</h2>
-          <div className="dept-tree-summary__metrics">
-            <div className="dept-tree-summary__metric">
-              <span className="dept-tree-summary__label">根分类</span>
-              <TweenNumber className="dept-tree-summary__value" value={tree.length} />
-              <span className="dept-tree-summary__pill dept-tree-summary__pill--root">个</span>
-            </div>
-            <div className="dept-tree-summary__metric">
-              <span className="dept-tree-summary__label">分类节点</span>
-              <TweenNumber className="dept-tree-summary__value" value={countCategoryNodes(tree)} />
-              <span className="dept-tree-summary__pill dept-tree-summary__pill--node">个</span>
-            </div>
-            {filtering ? (
-              <div className="dept-tree-summary__metric">
-                <span className="dept-tree-summary__label">当前显示</span>
-                <TweenNumber className="dept-tree-summary__value" value={countCategoryNodes(view)} />
-                <span className="dept-tree-summary__pill dept-tree-summary__pill--visible">个</span>
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </section>
+      <SummaryCard
+        title="分类概览"
+        aria-label="分类概览"
+        metrics={[
+          {
+            key: "roots",
+            label: "根分类",
+            value: <TweenNumber className={summaryValueClassName} value={tree.length} />,
+            unit: "个",
+            tone: "lime",
+          },
+          {
+            key: "nodes",
+            label: "分类节点",
+            value: <TweenNumber className={summaryValueClassName} value={countCategoryNodes(tree)} />,
+            unit: "个",
+            tone: "violet",
+          },
+          ...(filtering
+            ? [
+                {
+                  key: "visible",
+                  label: "当前显示",
+                  value: <TweenNumber className={summaryValueClassName} value={countCategoryNodes(view)} />,
+                  unit: "个",
+                  tone: "primary" as const,
+                },
+              ]
+            : []),
+        ]}
+      />
 
       <div className="dept-tree-toolbar">
         <PageHelpTip enter="fade" title="拖拽说明">
@@ -252,27 +261,16 @@ export function CategoriesPage() {
                     >
                       添加子分类
                     </Button>
-                    <Button
-                      type="link"
-                      danger
-                      className="dept-tree-node__btn"
-                      icon={<DeleteOutlined />}
-                      onClick={() => {
-                        if (node.children?.length) {
-                          message.warning("请先删除或移走子分类");
-                          return;
-                        }
-                        Modal.confirm({
-                          title: "删除分类",
-                          content: `删除「${node.name}」？`,
-                          okText: "删除",
-                          okButtonProps: { danger: true },
-                          onOk: () => replaceCategories(rows.filter((row) => row.id !== node.id)),
-                        });
-                      }}
+                    <DangerConfirm
+                      title={`删除分类「${node.name}」？`}
+                      disabled={Boolean(node.children?.length)}
+                      onBlockedClick={() => message.warning("请先删除或移走子分类")}
+                      onConfirm={() => replaceCategories(rows.filter((row) => row.id !== node.id))}
                     >
-                      删除
-                    </Button>
+                      <Button type="link" danger className="dept-tree-node__btn" icon={<DeleteOutlined />}>
+                        删除
+                      </Button>
+                    </DangerConfirm>
                   </span>
                 </div>
               );

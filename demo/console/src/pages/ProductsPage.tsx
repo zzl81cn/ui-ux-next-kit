@@ -1,10 +1,11 @@
 import { CopyOutlined, DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
-import { Alert, Button, Drawer, Empty, Form, Input, Modal, Space, Switch, Tag, TreeSelect, message } from "antd";
+import { Alert, Button, Drawer, Empty, Form, Input, Space, Switch, Tag, TreeSelect, message } from "antd";
 import type { DataNode } from "antd/es/tree";
 import dayjs from "dayjs";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "react-router-dom";
+import { DangerConfirm } from "../components/DangerConfirm";
 import { DashFilterField, DashFilterPanel, FilterInput, FilterSelect } from "../components/DashFilterPanel";
 import { useTableScrollY } from "../hooks/useTableScrollY";
 import { useTableDensity } from "../lib/tableDensity";
@@ -228,25 +229,17 @@ export function ProductsPage() {
           <Button type="link" icon={<CopyOutlined />} onClick={() => setEditor({ mode: "copy", row: record })}>
             复制
           </Button>
-          <Button
-            type="link"
-            danger
-            icon={<DeleteOutlined />}
-            onClick={() => {
-              Modal.confirm({
-                title: "删除产品",
-                content: `删除「${record.name}」？`,
-                okText: "删除",
-                okButtonProps: { danger: true },
-                onOk: () => {
-                  replaceProducts(products.filter((row) => row.id !== record.id));
-                  message.success("已删除");
-                },
-              });
+          <DangerConfirm
+            title={`删除产品「${record.name}」？`}
+            onConfirm={() => {
+              replaceProducts(products.filter((row) => row.id !== record.id));
+              message.success("已删除");
             }}
           >
-            删除
-          </Button>
+            <Button type="link" danger icon={<DeleteOutlined />}>
+              删除
+            </Button>
+          </DangerConfirm>
         </Space>
       ),
     },

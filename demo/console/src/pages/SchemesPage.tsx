@@ -4,6 +4,7 @@ import { Button, Empty, Form, Input, Modal, Space, Switch, Tag, message } from "
 import dayjs from "dayjs";
 import { useMemo, useState, useSyncExternalStore, type DragEvent } from "react";
 import { Link } from "react-router-dom";
+import { DangerConfirm } from "../components/DangerConfirm";
 import { DashFilterField, DashFilterPanel, FilterInput, FilterSelect } from "../components/DashFilterPanel";
 import { useTableScrollY } from "../hooks/useTableScrollY";
 import { useTableDensity } from "../lib/tableDensity";
@@ -136,30 +137,20 @@ export function SchemesPage() {
           <Button type="link" icon={<EditOutlined />} onClick={() => setEditing(record)}>
             编辑
           </Button>
-          <Button
-            type="link"
-            danger
-            icon={<DeleteOutlined />}
+          <DangerConfirm
+            title={`删除方案「${record.name}」？`}
+            description="将一并删除其楼层 / Banner 演示数据。"
             disabled={record.is_default}
-            onClick={() => {
-              if (record.is_default) {
-                message.warning("当前启用的方案不能删除");
-                return;
-              }
-              Modal.confirm({
-                title: "删除方案",
-                content: `删除「${record.name}」及其楼层 / Banner 演示数据？`,
-                okText: "删除",
-                okButtonProps: { danger: true },
-                onOk: () => {
-                  replaceSchemes(rows.filter((row) => row.id !== record.id).map((row, index) => ({ ...row, order: index })));
-                  message.success("已删除");
-                },
-              });
+            onBlockedClick={() => message.warning("当前启用的方案不能删除")}
+            onConfirm={() => {
+              replaceSchemes(rows.filter((row) => row.id !== record.id).map((row, index) => ({ ...row, order: index })));
+              message.success("已删除");
             }}
           >
-            删除
-          </Button>
+            <Button type="link" danger icon={<DeleteOutlined />} disabled={record.is_default}>
+              删除
+            </Button>
+          </DangerConfirm>
         </Space>
       ),
     },

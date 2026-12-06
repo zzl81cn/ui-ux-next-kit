@@ -1,8 +1,9 @@
 import { DeleteOutlined, RollbackOutlined } from "@ant-design/icons";
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
-import { Alert, Button, Empty, Modal, Space, Tag, message } from "antd";
+import { Alert, Button, Empty, Space, Tag, message } from "antd";
 import dayjs from "dayjs";
 import { useMemo, useState, type Key } from "react";
+import { DangerConfirm } from "../components/DangerConfirm";
 import { DashFilterField, DashFilterPanel, FilterInput, FilterSelect } from "../components/DashFilterPanel";
 import { useTableScrollY } from "../hooks/useTableScrollY";
 import { useTableDensity } from "../lib/tableDensity";
@@ -88,17 +89,9 @@ export function TrashPage() {
     message.success(ids.length > 1 ? `已恢复 ${ids.length} 条` : "已恢复");
   };
 
-  const purge = (ids: string[], title: string, content: string, okText: string) => {
-    Modal.confirm({
-      title,
-      content,
-      okText,
-      okButtonProps: { danger: true },
-      onOk: () => {
-        removeIds(ids);
-        message.success(okText === "清空" ? "已清空回收站" : "已彻底删除");
-      },
-    });
+  const finishPurge = (ids: string[], okText: string) => {
+    removeIds(ids);
+    message.success(okText === "清空" ? "已清空回收站" : "已彻底删除");
   };
 
   const columns: ProColumns<TrashItem>[] = [
@@ -135,16 +128,16 @@ export function TrashPage() {
           <Button type="link" size="small" onClick={() => restoreIds([record.id])}>
             恢复
           </Button>
-          <Button
-            type="link"
-            size="small"
-            danger
-            onClick={() =>
-              purge([record.id], "彻底删除", `彻底删除「${record.name}」？删除后无法恢复。`, "彻底删除")
-            }
+          <DangerConfirm
+            title="彻底删除"
+            description={`彻底删除「${record.name}」？删除后无法恢复。`}
+            okText="彻底删除"
+            onConfirm={() => finishPurge([record.id], "彻底删除")}
           >
-            彻底删除
-          </Button>
+            <Button type="link" size="small" danger>
+              彻底删除
+            </Button>
+          </DangerConfirm>
         </Space>
       ),
     },
@@ -234,37 +227,30 @@ export function TrashPage() {
           >
             批量恢复{selectedKeys.length ? `（${selectedKeys.length}）` : ""}
           </Button>,
-          <Button
+          <DangerConfirm
             key="purge"
-            danger
+            title="批量彻底删除"
+            description={`彻底删除选中的 ${selectedKeys.length} 条记录？删除后无法恢复。`}
+            okText="彻底删除"
             disabled={!selectedKeys.length}
-            icon={<DeleteOutlined />}
-            onClick={() =>
-              purge(
-                selectedKeys.map(String),
-                "批量彻底删除",
-                `彻底删除选中的 ${selectedKeys.length} 条记录？删除后无法恢复。`,
-                "彻底删除",
-              )
-            }
+            onConfirm={() => finishPurge(selectedKeys.map(String), "彻底删除")}
           >
-            批量彻底删除
-          </Button>,
-          <Button
+            <Button danger disabled={!selectedKeys.length} icon={<DeleteOutlined />}>
+              批量彻底删除
+            </Button>
+          </DangerConfirm>,
+          <DangerConfirm
             key="clear"
-            danger
+            title="清空回收站"
+            description={`回收站里的 ${items.length} 条记录全部彻底删除，无法恢复。继续？`}
+            okText="清空"
             disabled={!items.length}
-            onClick={() =>
-              purge(
-                items.map((row) => row.id),
-                "清空回收站",
-                `回收站里的 ${items.length} 条记录全部彻底删除，无法恢复。继续？`,
-                "清空",
-              )
-            }
+            onConfirm={() => finishPurge(items.map((row) => row.id), "清空")}
           >
-            清空回收站
-          </Button>,
+            <Button danger disabled={!items.length}>
+              清空回收站
+            </Button>
+          </DangerConfirm>,
         ]}
       />
     </div>

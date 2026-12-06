@@ -28,8 +28,9 @@ import {
   TeamOutlined,
 } from "@ant-design/icons";
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
-import { Button, Drawer, Form, Input, InputNumber, Modal, Radio, Select, Space, Switch, Tag, Typography, message } from "antd";
+import { Button, Drawer, Form, Input, InputNumber, Radio, Select, Space, Switch, Tag, Typography, message } from "antd";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { DangerConfirm } from "../components/DangerConfirm";
 import { DashFilterField, DashFilterPanel, FilterInput, FilterSelect } from "../components/DashFilterPanel";
 import { useTableScrollY } from "../hooks/useTableScrollY";
 import { useTableDensity } from "../lib/tableDensity";
@@ -128,13 +129,6 @@ export function MenusPage() {
     }, 200);
   }
 
-  function askDelete(row: MenuNode) {
-    if (row.children?.length) {
-      message.warning("请先删除或移走子菜单");
-      return;
-    }
-  }
-
   const columns: ProColumns<MenuNode>[] = [
     {
       title: "菜单名称",
@@ -204,25 +198,17 @@ export function MenusPage() {
           ) : null}
           <Typography.Link onClick={() => setEditor({ mode: "edit", parentId: null, current: row })}>编辑</Typography.Link>
           {row.path !== "/system/menus" && !row.builtin ? (
-            <Typography.Link
-              style={{ color: "var(--ant-color-error)" }}
-              onClick={() => {
-                askDelete(row);
-                if (row.children?.length) return;
-                Modal.confirm({
-                  title: "删除菜单",
-                  content: `删除「${row.name}」？`,
-                  okText: "删除",
-                  okButtonProps: { danger: true },
-                  onOk: () => {
-                    removeMenu(row.id);
-                    message.success("已删除");
-                  },
-                });
+            <DangerConfirm
+              title={`删除菜单「${row.name}」？`}
+              disabled={Boolean(row.children?.length)}
+              onBlockedClick={() => message.warning("请先删除或移走子菜单")}
+              onConfirm={() => {
+                removeMenu(row.id);
+                message.success("已删除");
               }}
             >
-              删除
-            </Typography.Link>
+              <Typography.Link style={{ color: "var(--ant-color-error)" }}>删除</Typography.Link>
+            </DangerConfirm>
           ) : null}
         </Space>
       ),

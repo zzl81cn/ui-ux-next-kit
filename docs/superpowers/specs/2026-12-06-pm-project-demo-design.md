@@ -126,8 +126,8 @@
 
 - 顶：情境条 → 工具行（搜索标题、负责人筛选、可选优先级）。
 - 三列泳道：`待办` / `进行中` / `已完成`；列头显示计数。
-- 卡片字段：标题、任务号 `T-YYYYMMDD-NNNN`、负责人、起止日期（可简）。
-- 交互：`@hello-pangea/dnd` 整卡拖；同列排序与跨列改状态；列底或列头「添加任务」；删除走 DangerConfirm，删除按钮阻拖避免误触发拖拽。
+- 卡片字段：标题、任务号 `T-YYYYMMDD-NNNN`、负责人、起止日期（可简）；可选弱展示优先级。
+- 交互：`@hello-pangea/dnd` 整卡拖；同列排序与跨列改状态。列底「添加任务」与各卡 **编辑 / 复制** 共用 `PmTaskModal`（`create` | `edit` | `copy`），表单字段见 `docs/superpowers/specs/2026-12-06-pm-task-modal-design.md`；复制目标列默认待办、可改，点「添加」才写入。删除走 DangerConfirm；编辑/复制/删除按钮阻拖避免误触发拖拽。
 - 持久化：任务本体 `demo-pm-tasks`；列内顺序映射 `demo-pm-board-order`（与任务分家）；刷新不丢。
 - 空列：虚线占位 + 添加入口（对齐现网可读性，但圆角/阴影走 kit token）。
 

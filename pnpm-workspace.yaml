@@ -1,2 +1,4 @@
 packages:
   - "demo/console"
+allowBuilds:
+  esbuild: true

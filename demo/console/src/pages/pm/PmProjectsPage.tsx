@@ -1,12 +1,13 @@
 import { DownOutlined, PlusOutlined, RightOutlined } from "@ant-design/icons";
 import { ProTable, type ProColumns } from "@ant-design/pro-components";
-import { Button, DatePicker, Progress, Select, Space, Switch, Tabs, Tag, message } from "antd";
+import { Button, DatePicker, Select, Space, Switch, Tabs, Tag, message } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { DashAppliedFilters, type DashAppliedFilterItem } from "../../components/DashAppliedFilters";
 import { DashFilterField, DashFilterPanel, FilterInput, FilterSelect } from "../../components/DashFilterPanel";
 import { DashQuickFilter, type DashQuickFilterValue } from "../../components/DashQuickFilter";
+import { KitProgress } from "../../components/KitProgress";
 import { PmCreateProjectModal } from "../../components/PmCreateProjectModal";
 import { useTableScrollY } from "../../hooks/useTableScrollY";
 import {
@@ -443,7 +444,11 @@ export function PmProjectsPage() {
       onCell: (row) => (row.rowType === "group" ? groupCell("hide") : {}),
       render: (_, row) =>
         row.rowType === "group" ? null : (
-          <Progress percent={row.progress ?? 0} size="small" status={row.health === "watch" ? "exception" : undefined} />
+          <KitProgress
+            percent={row.progress ?? 0}
+            compact
+            tone={row.health === "watch" ? "danger" : "primary"}
+          />
         ),
     },
     {

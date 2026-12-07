@@ -1,6 +1,7 @@
-import { Button, Empty, Progress, Tag, Typography } from "antd";
+import { Button, Empty, Tag, Typography } from "antd";
 import { useMemo, useSyncExternalStore } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { KitProgress, KitStackBar } from "../../components/KitProgress";
 import { PmContextBar } from "../../components/PmContextBar";
 import { PmGanttChart, rangeFromRows, type PmGanttRow } from "../../components/PmGanttChart";
 import { SummaryCard, summaryValueClassName } from "../../components/SummaryCard";
@@ -24,7 +25,6 @@ function statusTagColor(status: PmTaskStatus) {
 }
 
 export function PmOverviewPage() {
-  const navigate = useNavigate();
   const [params] = useSearchParams();
   const projectId = params.get("id");
   const project = getProject(projectId);
@@ -64,7 +64,6 @@ export function PmOverviewPage() {
   }
 
   const q = `?id=${encodeURIComponent(project.id)}`;
-  const distTotal = Math.max(stats.total, 1);
 
   return (
     <div className="console-page pm-page pm-overview-page">
@@ -86,13 +85,7 @@ export function PmOverviewPage() {
         <div className="pm-overview-hero__aside">
           <div className="pm-overview-hero__progress">
             <span>项目进度</span>
-            <Progress percent={project.progress ?? stats.doneRate} size="small" />
-          </div>
-          <div className="pm-overview-hero__actions">
-            <Button onClick={() => navigate(`/pm/board${q}`)}>打开看板</Button>
-            <Button type="primary" onClick={() => navigate(`/pm/weekly${q}`)}>
-              发起周报
-            </Button>
+            <KitProgress percent={project.progress ?? stats.doneRate} tone="primary" />
           </div>
         </div>
       </header>
@@ -167,15 +160,17 @@ export function PmOverviewPage() {
           </dl>
           <div className="pm-overview-dist">
             <div className="pm-overview-dist__label">任务分布</div>
-            <div className="pm-overview-dist__bar" role="img" aria-label="任务状态分布">
-              <span className="is-todo" style={{ width: `${(stats.todo / distTotal) * 100}%` }} />
-              <span className="is-doing" style={{ width: `${(stats.doing / distTotal) * 100}%` }} />
-              <span className="is-done" style={{ width: `${(stats.done / distTotal) * 100}%` }} />
-            </div>
+            <KitStackBar
+              segments={[
+                { key: "todo", value: stats.todo, label: "待办", tone: "todo" },
+                { key: "doing", value: stats.doing, label: "进行中", tone: "doing" },
+                { key: "done", value: stats.done, label: "已完成", tone: "done" },
+              ]}
+            />
             <div className="pm-overview-dist__legend">
-              <span>待办 {stats.todo}</span>
-              <span>进行中 {stats.doing}</span>
-              <span>已完成 {stats.done}</span>
+              <span className="is-todo">待办 {stats.todo}</span>
+              <span className="is-doing">进行中 {stats.doing}</span>
+              <span className="is-done">已完成 {stats.done}</span>
             </div>
           </div>
         </section>
@@ -241,7 +236,7 @@ export function PmOverviewPage() {
                       <Tag color={statusTagColor(task.status)}>{PM_TASK_STATUS_LABEL[task.status]}</Tag>
                     </td>
                     <td>
-                      <Progress percent={taskProgressPercent(task)} size="small" />
+                      <KitProgress percent={taskProgressPercent(task)} compact tone="primary" />
                     </td>
                   </tr>
                 ))

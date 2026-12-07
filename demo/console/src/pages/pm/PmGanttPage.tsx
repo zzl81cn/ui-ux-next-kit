@@ -2,11 +2,11 @@ import { Empty, Segmented, Select } from "antd";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { clampRange, PmGanttChart, type PmGanttRow } from "../../components/PmGanttChart";
+import { loadPmGanttFilters, savePmGanttFilters } from "../../lib/pmGanttFilters";
 import {
   getPmRevision,
   getProjects,
   PM_FISCAL_YEARS,
-  PM_FY_DEFAULT,
   portfolioGanttWindow,
   rangesOverlap,
   subscribePm,
@@ -24,8 +24,16 @@ export function PmGanttPage() {
   const revision = useSyncExternalStore(subscribePm, getPmRevision);
   void revision;
 
-  const [fy, setFy] = useState<PmFiscalYear>(PM_FY_DEFAULT);
-  const [scale, setScale] = useState<PmGanttScale>("quarter");
+  const [filters, setFilters] = useState(() => loadPmGanttFilters());
+  const { fy, scale } = filters;
+
+  function updateFilters(patch: Partial<{ fy: PmFiscalYear; scale: PmGanttScale }>) {
+    setFilters((prev) => {
+      const next = { ...prev, ...patch };
+      savePmGanttFilters(next);
+      return next;
+    });
+  }
 
   const window = useMemo(() => portfolioGanttWindow(fy, scale), [fy, scale]);
   const range = useMemo(() => clampRange(window.start, window.end), [window]);
@@ -59,7 +67,7 @@ export function PmGanttPage() {
             value={fy}
             style={{ width: 118 }}
             options={PM_FISCAL_YEARS.map((item) => ({ value: item.value, label: item.label }))}
-            onChange={(value) => setFy(value)}
+            onChange={(value) => updateFilters({ fy: value })}
             aria-label="财年"
           />
           <span className="pm-gantt-toolbar__fy-range">{fyMeta.range}</span>
@@ -68,7 +76,7 @@ export function PmGanttPage() {
           size="small"
           value={scale}
           options={SCALE_OPTIONS}
-          onChange={(value) => setScale(value as PmGanttScale)}
+          onChange={(value) => updateFilters({ scale: value as PmGanttScale })}
         />
         <span className="pm-gantt-toolbar__meta">{window.label}</span>
       </div>

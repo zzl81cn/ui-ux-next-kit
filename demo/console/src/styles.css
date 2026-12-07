@@ -5447,6 +5447,58 @@ html[data-console-theme="dark"] .task-bar {
   }
 }
 
+/* ---------- Kit 单值 / 构成条（复用 task-bar 视觉，供 PM 等模块）---------- */
+.kit-progress__fill {
+  background-color: var(--kit-progress-fill, var(--task-running));
+}
+
+.kit-progress--primary {
+  --kit-progress-fill: var(--task-running);
+}
+
+.kit-progress--success {
+  --kit-progress-fill: var(--task-done);
+}
+
+.kit-progress--danger {
+  --kit-progress-fill: var(--task-failed);
+}
+
+.kit-progress--muted {
+  --kit-progress-fill: var(--task-skipped);
+}
+
+.kit-progress.is-compact .task-bar__track {
+  height: 10px;
+}
+
+.kit-progress.is-compact .task-bar__pill {
+  height: 16px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.kit-stack {
+  width: 100%;
+}
+
+.kit-stack .task-bar__track {
+  flex: 1;
+}
+
+.kit-stack__seg--todo {
+  background-color: var(--task-skipped);
+}
+
+.kit-stack__seg--doing {
+  background-color: var(--task-running);
+}
+
+.kit-stack__seg--done {
+  background-color: var(--task-done);
+}
+
 /* 执行记录：下钻提示、请求参数、不能点的操作 */
 .console-drill {
   flex-shrink: 0;
@@ -8464,7 +8516,7 @@ html[data-console-theme="dark"] .drawer-result-header {
 .pm-overview-hero {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
   padding: 18px 20px;
@@ -8499,26 +8551,30 @@ html[data-console-theme="dark"] .drawer-result-header {
 
 .pm-overview-hero__aside {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  min-width: 200px;
+  align-items: center;
+  min-width: 240px;
 }
 
 .pm-overview-hero__progress {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 200px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  width: min(320px, 42vw);
+  min-width: 220px;
   color: var(--ant-color-text-secondary);
   font-size: 12px;
+  line-height: 1.2;
 }
 
-.pm-overview-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
+.pm-overview-hero__progress > span {
+  flex: none;
+  white-space: nowrap;
+}
+
+.pm-overview-hero__progress .kit-progress {
+  flex: 1;
+  min-width: 0;
 }
 
 .pm-overview-grid {
@@ -8594,31 +8650,6 @@ html[data-console-theme="dark"] .drawer-result-header {
   font-size: 12px;
 }
 
-.pm-overview-dist__bar {
-  display: flex;
-  overflow: hidden;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--ant-color-fill-tertiary, #f0f0f0);
-}
-
-.pm-overview-dist__bar > span {
-  display: block;
-  height: 100%;
-}
-
-.pm-overview-dist__bar .is-todo {
-  background: var(--ant-color-text-quaternary, #bfbfbf);
-}
-
-.pm-overview-dist__bar .is-doing {
-  background: var(--ant-color-primary, #1677ff);
-}
-
-.pm-overview-dist__bar .is-done {
-  background: var(--ant-color-success, #52c41a);
-}
-
 .pm-overview-dist__legend {
   display: flex;
   flex-wrap: wrap;
@@ -8626,6 +8657,28 @@ html[data-console-theme="dark"] .drawer-result-header {
   margin-top: 8px;
   color: var(--ant-color-text-tertiary);
   font-size: 12px;
+}
+
+.pm-overview-dist__legend > span::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 2px;
+  vertical-align: 0.05em;
+}
+
+.pm-overview-dist__legend .is-todo::before {
+  background: var(--task-skipped, #bfbfbf);
+}
+
+.pm-overview-dist__legend .is-doing::before {
+  background: var(--task-running, #69b1ff);
+}
+
+.pm-overview-dist__legend .is-done::before {
+  background: var(--task-done, #73d13d);
 }
 
 .pm-overview-recent {
@@ -9288,16 +9341,11 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   }
 
   .pm-overview-hero__aside {
-    align-items: stretch;
     width: 100%;
   }
 
   .pm-overview-hero__progress {
     width: 100%;
-  }
-
-  .pm-overview-hero__actions {
-    justify-content: flex-start;
   }
 
   .pm-gantt {
@@ -9458,8 +9506,15 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   opacity: 1;
 }
 
-/* 拖起：略快抬倾；松手（去掉 is-tilted）走上面 0.3s 缓出回正，与库落点同步 */
-.pm-task-card.is-tilted .pm-task-card__tilt {
+/* 拖起默认向右倾；悬停到更左泳道时改向左倾。松手去掉 class 后 0.3s 缓回正 */
+.pm-task-card.is-tilted-left .pm-task-card__tilt {
+  transform: rotate(-2.5deg);
+  transition:
+    transform 0.14s ease-out,
+    box-shadow 0.22s ease;
+}
+
+.pm-task-card.is-tilted-right .pm-task-card__tilt {
   transform: rotate(2.5deg);
   transition:
     transform 0.14s ease-out,
@@ -9468,7 +9523,8 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 
 @media (prefers-reduced-motion: reduce) {
   .pm-task-card__tilt,
-  .pm-task-card.is-tilted .pm-task-card__tilt {
+  .pm-task-card.is-tilted-left .pm-task-card__tilt,
+  .pm-task-card.is-tilted-right .pm-task-card__tilt {
     transition: none;
     transform: none;
   }
@@ -9500,22 +9556,228 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 .pm-task-card__actions {
   margin-top: 4px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  align-items: center;
+  gap: 0;
+}
+
+.pm-task-card__actions .ant-btn.ant-btn-link {
+  padding-inline: 4px;
+  width: 24px;
+  height: 24px;
+}
+
+/* 指针设备：默认弱化成正文次色；划过卡片（或焦点进操作区）再恢复主色/危险色 */
+@media (hover: hover) and (pointer: fine) {
+  .pm-task-card__actions .ant-btn.ant-btn-link,
+  .pm-task-card__actions .ant-btn.ant-btn-link.ant-btn-dangerous {
+    color: var(--ant-color-text-secondary);
+  }
+
+  .pm-task-card__tilt:hover .pm-task-card__actions .ant-btn.ant-btn-link,
+  .pm-task-card__tilt:focus-within .pm-task-card__actions .ant-btn.ant-btn-link {
+    color: var(--ant-color-primary);
+  }
+
+  .pm-task-card__tilt:hover .pm-task-card__actions .ant-btn.ant-btn-link.ant-btn-dangerous,
+  .pm-task-card__tilt:focus-within .pm-task-card__actions .ant-btn.ant-btn-link.ant-btn-dangerous {
+    color: var(--ant-color-error);
+  }
+
+  /* 单钮悬停再略加重，便于点选反馈 */
+  .pm-task-card__tilt:hover .pm-task-card__actions .ant-btn.ant-btn-link:hover,
+  .pm-task-card__tilt:focus-within .pm-task-card__actions .ant-btn.ant-btn-link:hover {
+    color: var(--ant-color-primary-hover);
+  }
+
+  .pm-task-card__tilt:hover .pm-task-card__actions .ant-btn.ant-btn-link.ant-btn-dangerous:hover,
+  .pm-task-card__tilt:focus-within .pm-task-card__actions .ant-btn.ant-btn-link.ant-btn-dangerous:hover {
+    color: var(--ant-color-error-hover, var(--ant-color-error));
+  }
+}
+
+.pm-task-more-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pm-task-more-drawer__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pm-task-more-drawer__label {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.pm-task-more-drawer__id {
+  font-size: 12px;
+  color: var(--ant-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-task-more-drawer__tags {
+  margin-top: 2px;
+}
+
+.pm-task-more-drawer__meta {
+  font-size: 12px;
+  color: var(--ant-color-text-secondary);
+}
+
+.pm-task-more-drawer__desc {
+  margin-bottom: 0 !important;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pm-task-more-drawer__notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: min(280px, 40vh);
+  overflow: auto;
+}
+
+.pm-task-more-drawer__note {
+  padding: 10px 12px;
+  border-radius: var(--console-radius-card, 8px);
+  background: var(--ant-color-fill-quaternary);
+}
+
+.pm-task-more-drawer__note-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pm-task-more-drawer__note-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ant-color-text-tertiary);
+}
+
+.pm-task-more-drawer__add-note {
+  margin-top: 4px;
+}
+
+.pm-task-more-drawer__footer {
+  display: flex;
+  width: 100%;
+}
+
+/* Modal body 开了纵向滚动时，Row gutter 负边距容易挤出横向滚动条 */
+.pm-task-modal .ant-modal-body {
+  overflow-x: hidden;
+}
+
+.pm-task-modal .ant-form {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.pm-task-modal .ant-radio-group-solid {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.pm-task-modal .ant-radio-group-solid .ant-radio-button-wrapper {
+  flex: 1 1 auto;
+  text-align: center;
 }
 
 .pm-task-modal__attachments {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  gap: 10px;
+  max-width: 100%;
 }
 
 .pm-task-modal__file-input {
   display: none;
 }
 
-.pm-task-modal__attachments-empty {
+/* 对齐系统配置 brand-upload 拖拽槽：虚线框 + 悬停主色 + 拖入高亮 */
+.pm-task-modal__drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 108px;
+  padding: 18px 16px;
+  border: 1px dashed color-mix(in srgb, var(--ant-color-text) 18%, transparent);
+  border-radius: 10px;
+  background: var(--ant-color-fill-quaternary, #fafafa);
+  color: var(--ant-color-text-secondary);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.pm-task-modal__drop:hover,
+.pm-task-modal__drop:focus-visible {
+  border-color: var(--ant-color-primary);
+  color: var(--ant-color-primary);
+}
+
+.pm-task-modal__drop:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: 2px;
+}
+
+.pm-task-modal__drop.is-over {
+  border-style: solid;
+  border-color: var(--ant-color-primary);
+  background: var(--ant-color-primary-bg, #e6f4ff);
+  color: var(--ant-color-primary);
+}
+
+.pm-task-modal__drop.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.pm-task-modal__drop.is-disabled:hover,
+.pm-task-modal__drop.is-disabled:focus-visible {
+  border-color: color-mix(in srgb, var(--ant-color-text) 18%, transparent);
+  color: var(--ant-color-text-secondary);
+}
+
+.pm-task-modal__drop-icon {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ant-color-primary);
+}
+
+.pm-task-modal__drop.is-disabled .pm-task-modal__drop-icon {
+  color: var(--ant-color-text-quaternary);
+}
+
+.pm-task-modal__drop-title {
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.35;
+  color: inherit;
+}
+
+.pm-task-modal__drop-hint {
   font-size: 12px;
+  line-height: 1.35;
   color: var(--ant-color-text-tertiary);
 }
 
@@ -9524,28 +9786,47 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   padding: 0;
   list-style: none;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .pm-task-modal__attachments-list li {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  padding: 4px 0;
-  border-bottom: 1px solid var(--ant-color-border-secondary);
+  padding: 8px 10px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 8px;
+  background: var(--ant-color-bg-container);
 }
 
-.pm-task-modal__attachments-list li:last-child {
-  border-bottom: none;
+.pm-task-modal__attachments-icon {
+  flex: none;
+  color: var(--ant-color-primary);
+  font-size: 14px;
+}
+
+.pm-task-modal__attachments-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .pm-task-modal__attachments-name {
-  flex: 1;
-  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 13px;
+  color: var(--ant-color-text);
+}
+
+.pm-task-modal__attachments-size {
+  font-size: 12px;
+  color: var(--ant-color-text-tertiary);
+  font-variant-numeric: tabular-nums;
 }
 
 .pm-weekly-layout {

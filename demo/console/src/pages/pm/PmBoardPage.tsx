@@ -1,11 +1,19 @@
-import { CopyOutlined, DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
-import { DragDropContext, Draggable, Droppable, type DropResult } from "@hello-pangea/dnd";
-import { Button, Input, Select, Space, Tag, message } from "antd";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { CopyOutlined, DeleteOutlined, EditOutlined, EllipsisOutlined, PlusOutlined } from "@ant-design/icons";
+import {
+  DragDropContext,
+  Draggable,
+  Droppable,
+  type DragStart,
+  type DragUpdate,
+  type DropResult,
+} from "@hello-pangea/dnd";
+import { Button, Input, Select, Space, Tag, Tooltip, message } from "antd";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { DangerConfirm } from "../../components/DangerConfirm";
 import { PmContextBar } from "../../components/PmContextBar";
 import { PmTaskModal, type PmTaskModalMode } from "../../components/PmTaskModal";
+import { PmTaskMoreDrawer } from "../../components/PmTaskMoreDrawer";
 import { prefersReducedMotion } from "../../lib/motion";
 import { orderTasksByIds } from "../../lib/pmBoardOrder";
 import {
@@ -27,9 +35,19 @@ import {
 
 const COLUMNS: PmTaskStatus[] = ["todo", "doing", "done"];
 
+type CardTiltSide = "left" | "right";
+
 /** 拖起倾斜；落点动画开始即回正，角度走内层 CSS，不塞进库的 transform。 */
 function cardTilted(isDragging: boolean, isDropAnimating: boolean) {
   return isDragging && !isDropAnimating && !prefersReducedMotion();
+}
+
+function tiltSideForColumns(sourceStatus: PmTaskStatus, destStatus: PmTaskStatus): CardTiltSide {
+  const from = COLUMNS.indexOf(sourceStatus);
+  const to = COLUMNS.indexOf(destStatus);
+  // 默认/同列/向右 → 右倾；仅悬停到更左泳道才左倾
+  if (to < from) return "left";
+  return "right";
 }
 
 export function PmBoardPage() {
@@ -50,6 +68,10 @@ export function PmBoardPage() {
     status: PmTaskStatus;
     task?: PmTask | null;
   }>({ open: false, mode: "create", status: "todo", task: null });
+  const [moreTaskId, setMoreTaskId] = useState<string | null>(null);
+  /** 抓起默认右倾（右向拖更多）；悬停更左泳道再左倾。只在泳道变化时改 class */
+  const [tiltSide, setTiltSide] = useState<CardTiltSide>("right");
+  const dragSourceStatus = useRef<PmTaskStatus | null>(null);
 
   const tasks = useMemo(() => {
     if (!projectId) return [];
@@ -79,7 +101,23 @@ export function PmBoardPage() {
     return visibleTasksFor(status).map((t) => t.id);
   }
 
+  function onDragStart(start: DragStart) {
+    const sourceStatus = start.source.droppableId as PmTaskStatus;
+    dragSourceStatus.current = sourceStatus;
+    setTiltSide("right");
+  }
+
+  function onDragUpdate(update: DragUpdate) {
+    const sourceStatus = dragSourceStatus.current;
+    const destStatus = update.destination?.droppableId as PmTaskStatus | undefined;
+    if (!sourceStatus || !destStatus) return;
+    const next = tiltSideForColumns(sourceStatus, destStatus);
+    setTiltSide((prev) => (prev === next ? prev : next));
+  }
+
   function onDragEnd(result: DropResult) {
+    dragSourceStatus.current = null;
+    setTiltSide("right");
     const { destination, source, draggableId } = result;
     if (!destination || !projectId) return;
     if (destination.droppableId === source.droppableId && destination.index === source.index) return;
@@ -163,7 +201,7 @@ export function PmBoardPage() {
         </span>
       </div>
 
-      <DragDropContext onDragEnd={onDragEnd}>
+      <DragDropContext onDragStart={onDragStart} onDragUpdate={onDragUpdate} onDragEnd={onDragEnd}>
         <div className="pm-board-columns">
           {COLUMNS.map((status) => {
             const visibleInCol = visibleTasksFor(status);
@@ -195,7 +233,7 @@ export function PmBoardPage() {
                                 className={[
                                   "pm-task-card",
                                   snapshot.isDragging && "is-dragging",
-                                  tilted && "is-tilted",
+                                  tilted && (tiltSide === "right" ? "is-tilted-right" : "is-tilted-left"),
                                 ]
                                   .filter(Boolean)
                                   .join(" ")}
@@ -228,38 +266,40 @@ export function PmBoardPage() {
                                     ) : null}
                                   </div>
                                   <div className="pm-task-card__actions">
-                                    <Button
-                                      type="link"
-                                      size="small"
-                                      icon={<EditOutlined />}
-                                      onMouseDown={(e) => e.stopPropagation()}
-                                      onClick={() =>
-                                        setModal({
-                                          open: true,
-                                          mode: "edit",
-                                          status: task.status,
-                                          task,
-                                        })
-                                      }
-                                    >
-                                      编辑
-                                    </Button>
-                                    <Button
-                                      type="link"
-                                      size="small"
-                                      icon={<CopyOutlined />}
-                                      onMouseDown={(e) => e.stopPropagation()}
-                                      onClick={() =>
-                                        setModal({
-                                          open: true,
-                                          mode: "copy",
-                                          status: "todo",
-                                          task,
-                                        })
-                                      }
-                                    >
-                                      复制
-                                    </Button>
+                                    <Tooltip title="编辑">
+                                      <Button
+                                        type="link"
+                                        size="small"
+                                        icon={<EditOutlined />}
+                                        aria-label="编辑"
+                                        onMouseDown={(e) => e.stopPropagation()}
+                                        onClick={() =>
+                                          setModal({
+                                            open: true,
+                                            mode: "edit",
+                                            status: task.status,
+                                            task,
+                                          })
+                                        }
+                                      />
+                                    </Tooltip>
+                                    <Tooltip title="复制">
+                                      <Button
+                                        type="link"
+                                        size="small"
+                                        icon={<CopyOutlined />}
+                                        aria-label="复制"
+                                        onMouseDown={(e) => e.stopPropagation()}
+                                        onClick={() =>
+                                          setModal({
+                                            open: true,
+                                            mode: "copy",
+                                            status: "todo",
+                                            task,
+                                          })
+                                        }
+                                      />
+                                    </Tooltip>
                                     <DangerConfirm
                                       title={`删除任务「${task.title}」？`}
                                       onConfirm={() => {
@@ -267,16 +307,27 @@ export function PmBoardPage() {
                                         message.success("已删除");
                                       }}
                                     >
+                                      <Tooltip title="删除">
+                                        <Button
+                                          type="link"
+                                          size="small"
+                                          danger
+                                          icon={<DeleteOutlined />}
+                                          aria-label="删除"
+                                          onMouseDown={(e) => e.stopPropagation()}
+                                        />
+                                      </Tooltip>
+                                    </DangerConfirm>
+                                    <Tooltip title="更多">
                                       <Button
                                         type="link"
                                         size="small"
-                                        danger
-                                        icon={<DeleteOutlined />}
+                                        icon={<EllipsisOutlined />}
+                                        aria-label="更多"
                                         onMouseDown={(e) => e.stopPropagation()}
-                                      >
-                                        删除
-                                      </Button>
-                                    </DangerConfirm>
+                                        onClick={() => setMoreTaskId(task.id)}
+                                      />
+                                    </Tooltip>
                                   </div>
                                 </div>
                               </article>
@@ -314,6 +365,19 @@ export function PmBoardPage() {
         onDone={() => {
           syncBoardColumnsFromStore();
         }}
+      />
+      <PmTaskMoreDrawer
+        open={Boolean(moreTaskId)}
+        taskId={moreTaskId}
+        onClose={() => setMoreTaskId(null)}
+        onEdit={(task) =>
+          setModal({
+            open: true,
+            mode: "edit",
+            status: task.status,
+            task,
+          })
+        }
       />
     </div>
   );

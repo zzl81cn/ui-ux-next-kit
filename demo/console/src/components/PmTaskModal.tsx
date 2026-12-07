@@ -1,7 +1,7 @@
-import { DeleteOutlined, UploadOutlined } from "@ant-design/icons";
-import { Button, Col, DatePicker, Form, Input, Modal, Radio, Row, Select, message, type InputRef } from "antd";
+import { DeleteOutlined, InboxOutlined, PaperClipOutlined } from "@ant-design/icons";
+import { Button, DatePicker, Form, Input, Modal, Radio, Select, message, type InputRef } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import {
   PM_OWNERS,
   PM_TASK_PRIORITY_LABEL,
@@ -33,8 +33,7 @@ type FormValues = {
   assignee: string;
   description?: string;
   milestoneId?: string;
-  start: Dayjs;
-  end?: Dayjs;
+  range?: [Dayjs, Dayjs];
   targetStatus?: PmTaskStatus;
 };
 
@@ -112,8 +111,7 @@ export function PmTaskModal({
         assignee: undefined,
         description: "",
         milestoneId: "",
-        start: dayjs(),
-        end: undefined,
+        range: [dayjs(), dayjs()],
       });
       return;
     }
@@ -123,6 +121,8 @@ export function PmTaskModal({
         ? (task.attachments ?? []).map((a) => ({ ...a, id: newAttachmentId() }))
         : [...(task.attachments ?? [])];
     setAttachments(clonedAttachments);
+    const start = task.start ? dayjs(task.start) : dayjs();
+    const end = task.end ? dayjs(task.end) : start;
     form.setFieldsValue({
       title: task.title,
       priority: task.priority,
@@ -130,8 +130,7 @@ export function PmTaskModal({
       assignee: task.assignee,
       description: task.description ?? "",
       milestoneId: task.milestoneId ?? "",
-      start: task.start ? dayjs(task.start) : dayjs(),
-      end: task.end ? dayjs(task.end) : undefined,
+      range: [start, end],
       ...(mode === "copy" ? { targetStatus: "todo" as PmTaskStatus } : {}),
     });
   }, [open, mode, task, form]);
@@ -139,13 +138,10 @@ export function PmTaskModal({
   async function onOk() {
     try {
       const v = await form.validateFields();
-      const start = v.start.format("YYYY-MM-DD");
-      if (!v.end) return;
-      const end = v.end.format("YYYY-MM-DD");
-      if (end < start) {
-        message.warning("截止日期不能早于开始日期");
-        return;
-      }
+      const [startDay, endDay] = v.range ?? [];
+      if (!startDay || !endDay) return;
+      const start = startDay.format("YYYY-MM-DD");
+      const end = endDay.format("YYYY-MM-DD");
       if (mode === "edit" && task) {
         const next: PmTask = {
           ...task,
@@ -225,7 +221,14 @@ export function PmTaskModal({
       open={open}
       centered
       width="min(560px, 96vw)"
-      styles={{ body: { maxHeight: "60vh", overflowY: "auto" } }}
+      styles={{
+        body: {
+          /* 扣掉居中留白 + 标题栏 + 底栏；视口够高时整表可见，不够才滚 */
+          maxHeight: "min(720px, calc(100dvh - 160px))",
+          overflowY: "auto",
+          overflowX: "hidden",
+        },
+      }}
       destroyOnHidden
       okText={okText}
       cancelText="取消"
@@ -240,7 +243,15 @@ export function PmTaskModal({
     >
       <Form form={form} layout="vertical">
         <Form.Item name="title" label="任务标题" rules={[{ required: true, message: "请输入任务标题" }]}>
-          <Input ref={titleRef} placeholder="输入任务标题" maxLength={120} />
+          <Input
+            ref={titleRef}
+            placeholder="输入任务标题"
+            maxLength={120}
+            onPressEnter={(e) => {
+              e.preventDefault();
+              void onOk();
+            }}
+          />
         </Form.Item>
 
         <Form.Item name="priority" label="优先级">
@@ -277,36 +288,17 @@ export function PmTaskModal({
             label="目标列"
             rules={[{ required: true, message: "请选择目标列" }]}
           >
-            <Select options={statusOptions} />
+            <Radio.Group options={statusOptions} optionType="button" buttonStyle="solid" />
           </Form.Item>
         ) : null}
 
-        <Row gutter={12}>
-          <Col span={12}>
-            <Form.Item name="start" label="开始日期" rules={[{ required: true, message: "请选择开始日期" }]}>
-              <DatePicker style={{ width: "100%" }} />
-            </Form.Item>
-          </Col>
-          <Col span={12}>
-            <Form.Item
-              name="end"
-              label="截止日期"
-              dependencies={["start"]}
-              rules={[
-                { required: true, message: "请选择截止日期" },
-                ({ getFieldValue }) => ({
-                  validator(_, value: Dayjs | undefined) {
-                    const startVal = getFieldValue("start") as Dayjs | undefined;
-                    if (!value || !startVal || !value.isBefore(startVal, "day")) return Promise.resolve();
-                    return Promise.reject(new Error("截止日期不能早于开始日期"));
-                  },
-                }),
-              ]}
-            >
-              <DatePicker style={{ width: "100%" }} />
-            </Form.Item>
-          </Col>
-        </Row>
+        <Form.Item
+          name="range"
+          label="起止日期"
+          rules={[{ required: true, message: "请选择起止日期" }]}
+        >
+          <DatePicker.RangePicker style={{ width: "100%" }} allowEmpty={[false, false]} />
+        </Form.Item>
 
         <Form.Item label="附件">
           <AttachmentField
@@ -321,6 +313,12 @@ export function PmTaskModal({
   );
 }
 
+function formatBytes(size: number) {
+  if (size < 1024) return `${size} B`;
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
+  return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 function AttachmentField({
   attachments,
   fileInputRef,
@@ -332,35 +330,77 @@ function AttachmentField({
   onFiles: (files: FileList | null) => void;
   onRemove: (id: string) => void;
 }) {
+  const [over, setOver] = useState(false);
+  const full = attachments.length >= MAX_ATTACHMENTS;
+
+  function takeFiles(files: FileList | null) {
+    if (full || !files?.length) return;
+    onFiles(files);
+  }
+
+  function onDrop(event: DragEvent) {
+    event.preventDefault();
+    setOver(false);
+    takeFiles(event.dataTransfer.files);
+  }
+
   return (
     <div className="pm-task-modal__attachments">
-      <input
-        ref={fileInputRef}
-        type="file"
-        className="pm-task-modal__file-input"
-        multiple
-        accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.webp"
-        onChange={(e) => {
-          onFiles(e.target.files);
-          e.target.value = "";
+      <label
+        className={[
+          "pm-task-modal__drop",
+          over ? "is-over" : "",
+          full ? "is-disabled" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+        aria-label={full ? "附件已达上限" : "点击或拖拽文件上传"}
+        tabIndex={full ? -1 : 0}
+        onKeyDown={(event) => {
+          if (full) return;
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          fileInputRef.current?.click();
         }}
-      />
-      <Button
-        icon={<UploadOutlined />}
-        onClick={() => fileInputRef.current?.click()}
-        disabled={attachments.length >= MAX_ATTACHMENTS}
+        onDragOver={(event) => {
+          event.preventDefault();
+          if (!full) setOver(true);
+        }}
+        onDragLeave={() => setOver(false)}
+        onDrop={onDrop}
       >
-        选择文件
-      </Button>
-      {attachments.length === 0 ? (
-        <div className="pm-task-modal__attachments-empty">暂无附件</div>
-      ) : (
+        <input
+          ref={fileInputRef}
+          type="file"
+          className="pm-task-modal__file-input"
+          multiple
+          disabled={full}
+          accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.webp"
+          onChange={(e) => {
+            takeFiles(e.target.files);
+            e.target.value = "";
+          }}
+        />
+        <InboxOutlined className="pm-task-modal__drop-icon" aria-hidden />
+        <span className="pm-task-modal__drop-title">
+          {full ? "已达 5 个附件上限" : over ? "松开即可添加" : "拖拽文件到这里，或点击选择"}
+        </span>
+        <span className="pm-task-modal__drop-hint">
+          PDF / Word / Excel / 图片 · 单文件 ≤ 20MB · 最多 {MAX_ATTACHMENTS} 个
+        </span>
+      </label>
+
+      {attachments.length > 0 ? (
         <ul className="pm-task-modal__attachments-list">
           {attachments.map((a) => (
             <li key={a.id}>
-              <span className="pm-task-modal__attachments-name" title={a.name}>
-                {a.name}
-              </span>
+              <PaperClipOutlined className="pm-task-modal__attachments-icon" aria-hidden />
+              <div className="pm-task-modal__attachments-meta">
+                <span className="pm-task-modal__attachments-name" title={a.name}>
+                  {a.name}
+                </span>
+                <span className="pm-task-modal__attachments-size">{formatBytes(a.size)}</span>
+              </div>
               <Button
                 type="text"
                 size="small"
@@ -371,7 +411,7 @@ function AttachmentField({
             </li>
           ))}
         </ul>
-      )}
+      ) : null}
     </div>
   );
 }

@@ -37,6 +37,7 @@ export const PM_DEMO_CREATOR = "演示-安然";
 export type PmTaskPriority = "P0" | "P1" | "P2" | "P3";
 export type PmStaffScope = "team" | "company";
 export type PmTaskAttachment = { id: string; name: string; size: number; mime: string };
+export type PmTaskNote = { id: string; text: string; author: string; createdAt: string };
 
 export type PmTask = {
   id: string;
@@ -51,6 +52,8 @@ export type PmTask = {
   description?: string;
   milestoneId?: string;
   attachments?: PmTaskAttachment[];
+  /** 本机备注（「更多」抽屉）；随 demo-pm-tasks 持久化 */
+  notes?: PmTaskNote[];
 };
 
 export type PmWeekly = {
@@ -836,6 +839,7 @@ export function createTask(input: Omit<PmTask, "id"> & { id?: string }): PmTask 
     id: input.id ?? nextTaskId(),
     staffScope: input.staffScope ?? "team",
     attachments: input.attachments ?? [],
+    notes: input.notes ?? [],
   };
   upsertTask(task);
   return task;
@@ -843,6 +847,25 @@ export function createTask(input: Omit<PmTask, "id"> & { id?: string }): PmTask 
 
 export function updateTask(task: PmTask) {
   upsertTask(task);
+}
+
+export function getTask(id: string): PmTask | undefined {
+  return tasks.find((t) => t.id === id);
+}
+
+export function addTaskNote(taskId: string, text: string, author = PM_DEMO_CREATOR): PmTaskNote | null {
+  const hit = tasks.find((t) => t.id === taskId);
+  if (!hit) return null;
+  const trimmed = text.trim();
+  if (!trimmed) return null;
+  const note: PmTaskNote = {
+    id: `note-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    text: trimmed,
+    author,
+    createdAt: new Date().toISOString(),
+  };
+  upsertTask({ ...hit, notes: [...(hit.notes ?? []), note] });
+  return note;
 }
 
 export function nextTaskId() {

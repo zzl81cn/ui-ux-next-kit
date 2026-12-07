@@ -19,7 +19,7 @@
 
 - 不接真实 OSS / 通讯录 / 里程碑后端。
 - 不把人员范围做成真实权限隔离（仅表单字段）。
-- 不做任务详情页；本期不改概览甘特字段展示（卡片仍以标题/编号/负责人/日期为主，优先级可弱展示）。
+- 不做完整任务详情页 / 禅道级抽屉；卡片「⋯」一期走 `PmTaskMoreDrawer`（摘要 + 去编辑 + 本机备注），见 `2026-12-07-pm-task-more-drawer-design.md`。本期不改概览甘特字段展示（卡片仍以标题/编号/负责人/日期为主，优先级可弱展示）。
 
 ## 2. 决策摘要
 
@@ -72,8 +72,8 @@ type PmTask = {
 
 ### 4.1 壳
 
-- antd `Modal`：`centered`，宽 `min(560px, 96vw)`，`destroyOnHidden`；body `maxHeight: ~60vh` 自滚。
-- Form 竖排标签，必填项带 `*`：标题、负责人、开始日期、截止日期。
+- antd `Modal`：`centered`，宽 `min(560px, 96vw)`，`destroyOnHidden`；body `maxHeight: min(720px, 100dvh - 160px)`，视口够高时不滚。
+- Form 竖排标签，必填项带 `*`：标题、负责人、起止日期。
 
 ### 4.2 字段（对齐截图）
 
@@ -85,9 +85,9 @@ type PmTask = {
 | 负责人 | Select 可搜 | 必填；拼音序 |
 | 任务说明 | TextArea | 可选 |
 | 关联里程碑 | Select | 默认不关联 |
-| 开始日期 / 截止日期 | DatePicker 并排 | 均必填；截止 ≥ 开始 |
+| 起止日期 | DatePicker.RangePicker | 必填；一次选开始与截止 |
 | 附件 | 选择文件 + 列表 | PDF/Word/Excel/图片；单文件 ≤20MB；最多 5；只记元数据；可删项 |
-| 目标列（仅 copy，可选 create 若从工具入口） | Select 三列 | **copy 默认待办** |
+| 目标列（仅 copy，可选 create 若从工具入口） | Radio.Group 三列（按钮样式） | **copy 默认待办** |
 
 ### 4.3 模式
 

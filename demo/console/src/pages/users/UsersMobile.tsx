@@ -2,12 +2,14 @@ import { ClockCircleOutlined, DownOutlined, PlusOutlined } from "@ant-design/ico
 import { App, Button, Form, Input, Select, Switch, Tag, type FormInstance } from "antd";
 import { ActionSheet, PullToRefresh, Selector, Switch as MSwitch } from "antd-mobile";
 import dayjs from "dayjs";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { MobileDateRange, type OptionalDateRange } from "../../components/MobileDateRange";
 import { MobileBottomBar } from "../../components/mobile/MobileBottomBar";
 import { MobileFilterSheet, MobileFilterTrigger } from "../../components/mobile/MobileFilterSheet";
+import { MobileListLayoutToggle } from "../../components/mobile/MobileListLayoutToggle";
 import { MobileSheet } from "../../components/mobile/MobileSheet";
 import { useStickyHero } from "../../hooks/useStickyHero";
+import { useMobileListLayout } from "../../lib/mobileListLayout";
 
 type RoleId = "viewer" | "operator" | "developer" | "admin";
 
@@ -202,6 +204,7 @@ export function UsersMobile() {
   const [form] = Form.useForm<FormValues>();
   const listHeadStickyRef = useRef<HTMLDivElement>(null);
   const listHeadCardRef = useRef<HTMLDivElement>(null);
+  const { layout, setLayout } = useMobileListLayout();
 
   if (session) shown.current = session;
   const view = session ?? shown.current;
@@ -327,6 +330,7 @@ export function UsersMobile() {
             <span>共 {filtered.length} 人</span>
           </div>
           <div className="m-list-head-action">
+            <MobileListLayoutToggle value={layout} onChange={setLayout} />
             <MobileFilterTrigger activeCount={filterActiveCount(applied)} onClick={() => setFilterOpen(true)} />
           </div>
         </div>
@@ -342,23 +346,64 @@ export function UsersMobile() {
             {filtering ? "没有符合条件的用户。清空筛选或换条件再试。" : "还没有控制台用户。点「新建用户」添加账号。"}
           </div>
         ) : (
-          <div className="m-list-cards">
+          <div className={`m-list-cards${layout === "list" ? " is-layout-list" : ""}`}>
             {filtered.map((row) => {
               const self = row.username === SELF;
               const name = row.display_name || row.username;
+              const openActions = () => setActionUser(row);
+              const onKey = (e: KeyboardEvent) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openActions();
+                }
+              };
+              const switchNode = (
+                <span
+                  className="m-user-switch"
+                  onClick={(e) => e.stopPropagation()}
+                  onKeyDown={(e) => e.stopPropagation()}
+                >
+                  <MSwitch
+                    checked={row.is_active}
+                    disabled={self}
+                    onChange={(checked) => toggleActive(row, checked)}
+                  />
+                </span>
+              );
+
+              if (layout === "list") {
+                const sub = [ROLE_LABEL[row.role], self ? "我" : null, row.email || null]
+                  .filter(Boolean)
+                  .join(" · ");
+                return (
+                  <article
+                    key={row.id}
+                    className={`m-list-row${!row.is_active ? " is-offline" : ""}`}
+                    role="button"
+                    tabIndex={0}
+                    onClick={openActions}
+                    onKeyDown={onKey}
+                  >
+                    <span className="m-list-row__avatar" aria-hidden>
+                      {String(name).trim().slice(0, 1)}
+                    </span>
+                    <div className="m-list-row__main">
+                      <div className="m-list-row__title">{name}</div>
+                      <div className="m-list-row__sub">{sub || "—"}</div>
+                    </div>
+                    <div className="m-list-row__trail">{switchNode}</div>
+                  </article>
+                );
+              }
+
               return (
                 <article
                   key={row.id}
                   className={`m-list-card m-user-card${!row.is_active ? " is-offline" : ""}`}
                   role="button"
                   tabIndex={0}
-                  onClick={() => setActionUser(row)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActionUser(row);
-                    }
-                  }}
+                  onClick={openActions}
+                  onKeyDown={onKey}
                 >
                   <div className="m-list-card-head">
                     <div className="m-list-who">
@@ -373,17 +418,7 @@ export function UsersMobile() {
                         </span>
                       </span>
                     </div>
-                    <span
-                      className="m-user-switch"
-                      onClick={(e) => e.stopPropagation()}
-                      onKeyDown={(e) => e.stopPropagation()}
-                    >
-                      <MSwitch
-                        checked={row.is_active}
-                        disabled={self}
-                        onChange={(checked) => toggleActive(row, checked)}
-                      />
-                    </span>
+                    {switchNode}
                   </div>
 
                   <div className="m-list-card-body">

@@ -2,12 +2,14 @@ import { ClockCircleOutlined, CopyOutlined, DownOutlined } from "@ant-design/ico
 import { Button, Input, Switch, Tag, message } from "antd";
 import { PullToRefresh, Selector } from "antd-mobile";
 import dayjs from "dayjs";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { MobileDateRange, type OptionalDateRange } from "../../components/MobileDateRange";
 import { MobileFilterSheet, MobileFilterTrigger } from "../../components/mobile/MobileFilterSheet";
+import { MobileListLayoutToggle } from "../../components/mobile/MobileListLayoutToggle";
 import { MobileLoadMore } from "../../components/mobile/MobileLoadMore";
 import { MobileSheet } from "../../components/mobile/MobileSheet";
 import { useStickyHero } from "../../hooks/useStickyHero";
+import { useMobileListLayout } from "../../lib/mobileListLayout";
 import { LOG_ROWS, LOG_TABS, type LogRow } from "../../mock/logs";
 
 const PAGE_SIZE = 10;
@@ -97,6 +99,7 @@ export function SystemLogsMobile() {
   const [tick, setTick] = useState(0);
   const listHeadStickyRef = useRef<HTMLDivElement>(null);
   const listHeadCardRef = useRef<HTMLDivElement>(null);
+  const { layout, setLayout } = useMobileListLayout();
 
   useStickyHero(listHeadStickyRef, listHeadCardRef, { minWidth: 0, collapsedHeight: 52, enabled: true });
 
@@ -132,6 +135,7 @@ export function SystemLogsMobile() {
             <span>共 {filtered.length} 条</span>
           </div>
           <div className="m-list-head-action">
+            <MobileListLayoutToggle value={layout} onChange={setLayout} />
             <MobileFilterTrigger activeCount={filterActiveCount(applied)} onClick={() => setFilterOpen(true)} />
           </div>
         </div>
@@ -146,22 +150,51 @@ export function SystemLogsMobile() {
         {rows.length === 0 ? (
           <div className="m-list-empty">这段时间没有审计记录。放宽时间或换类型再查。</div>
         ) : (
-          <div className="m-list-cards">
+          <div className={`m-list-cards${layout === "list" ? " is-layout-list" : ""}`}>
             {rows.map((row) => {
               const name = row.actor || "系统";
+              const openDetail = () => setDetail(row);
+              const onKey = (e: KeyboardEvent) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openDetail();
+                }
+              };
+              const headline = row.title || row.action || "—";
+
+              if (layout === "list") {
+                return (
+                  <article
+                    key={row.id}
+                    className="m-list-row"
+                    role="button"
+                    tabIndex={0}
+                    onClick={openDetail}
+                    onKeyDown={onKey}
+                  >
+                    <span className="m-list-row__avatar" aria-hidden>
+                      {String(name).trim().slice(0, 1)}
+                    </span>
+                    <div className="m-list-row__main">
+                      <div className="m-list-row__title">{name}</div>
+                      <div className="m-list-row__sub">
+                        {row.success === false ? "失败 · " : ""}
+                        {headline}
+                      </div>
+                    </div>
+                    <div className="m-list-row__trail m-list-row__trail--top">{formatCardTime(row.at)}</div>
+                  </article>
+                );
+              }
+
               return (
                 <article
                   key={row.id}
                   className="m-list-card m-log-card"
                   role="button"
                   tabIndex={0}
-                  onClick={() => setDetail(row)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setDetail(row);
-                    }
-                  }}
+                  onClick={openDetail}
+                  onKeyDown={onKey}
                 >
                   <div className="m-list-card-head">
                     <div className="m-list-who">
@@ -184,7 +217,7 @@ export function SystemLogsMobile() {
 
                   <div className="m-list-card-body">
                     <p className="m-log-headline">
-                      {row.title || row.action || "—"}
+                      {headline}
                       {row.success === false ? (
                         <>
                           {" "}

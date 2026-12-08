@@ -117,7 +117,7 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 
 展开：文案马上改成「收起」，箭头和高度一起转 180°。高度滑开，新字段只做透明度从 0 到 1，自己不位移。按钮滑到最后一行末列。
 
-**与满高表错峰。** 展开 / 收起滑动的约 0.48s 内，满高表的 `scrollY`（`useTableScrollY`）**不要跟着每一帧改**：筛选卡先播完高度，表再一次量高让位。否则「筛选长高 → 表体变矮 → ResizeObserver → 再改 scrollY」会在三行筛选时全程卡顿。实现用 `console-filter-slide` 事件（`lib/filterSlide.ts`）；快捷筛选同理。
+**与满高表错峰。** 展开 / 收起滑动的约 0.48s 内，满高表的 `scrollY`（`useTableScrollY`）**不要跟着每一帧改**：筛选卡先播完高度，表再一次量高让位。否则「筛选长高 → 表体变矮 → ResizeObserver → 再改 scrollY」会在三行筛选时全程卡顿。实现用 `console-filter-slide` 事件（`lib/filterSlide.ts`）；快捷筛选同理。**注意：这只适用于筛选高度动画。** 侧栏收起 / 展开**不要**套同一套「动画期冻结 / 藏表」思路，见「筛选列表 · 侧栏收起 / 展开 × 满高表」。
 
 ### 展开状态记忆
 
@@ -567,6 +567,55 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 
 表体高度按视口现算：视口高减去表头底边、分页和 24px 底边预留。不要用内容撑高的外壳反推。筛选展开、窗口变化都要重算。筛选变高只让表体变矮，分页仍靠近内容区底边，整页不出滚动条。
 
+**布局职责拆开（避免量高和 flex 打架）：**
+
+- **锁高靠 flex：** `.console-executions-pane` → `.console-pro-table` → `ant-pro-card` 吃剩余高度；表体 `.ant-table-body` 用 `flex: 1` + **`max-height: none !important`**（见 `demo/console` `.console-executions-pane > .console-pro-table .ant-table-body`），让 CSS 布局决定可见高度。
+- **`scroll.y` 只负责「启用表头固定 / 表体滚动」：** `useTableScrollY` 算出的数交给 ProTable `scroll.y` 即可。**不要**再把同一测量值写回会影响布局的样式（例如给表体绑 `--table-scroll-y` / `min-height: var(--…)`），否则会和 flex 抢高度。
+- **有 `scroll.x` + 固定列时：** ProTable / Table 设 `tableLayout="fixed"`；列定义尽量 `useMemo`，避免侧栏或窗口变宽时列宽抖动。参考实现：`demo/console/src/pages/JobsPage.tsx`（执行记录）。
+
+### 侧栏收起 / 展开 × 满高表
+
+下游对齐「执行记录」侧栏动画时，常见误区是：以为要在侧栏过渡期间对 ProTable 做特殊视觉处理（冻宽、隐藏测量行、`is-sider-sliding` 隔离），结果动画「顺了」但表和筛选会先卡住再弹开、甚至短暂空白。**kit 侧栏几乎没有这类特殊逻辑**；顺滑来自布局结构（侧栏改宽 → 内容区自然过渡 → 表跟 flex 变宽），不是「藏表 / 冻宽」。
+
+**kit 现状（`demo/console`，核对用）：**
+
+| 位置 | 行为 |
+| --- | --- |
+| `layouts/ConsoleLayout.tsx` | `collapsed` + `onCollapse={setCollapsed}`；**无** siderSlide / 冻宽 / 藏表 / `is-sider-sliding` |
+| `hooks/useTableScrollY.ts` | 只 `observe` **pane**（`ref` 根）与表体 gutter；**仅** `filterSlide`（筛选展开）期间暂停量高；侧栏收起**不**暂停、**不**改 DOM |
+| 满高表 CSS | 表体 `max-height: none !important` + flex 吃高；`scroll.y` 不回写布局用 CSS 变量到 `min-height` |
+| 固定列页 | 如 Jobs / Users：`tableLayout="fixed"` + `scroll.x` |
+
+#### 正确做法（Do）
+
+1. **侧栏只改 `collapsed`。** 内容区宽度交给 antd / ProLayout 正常过渡；列表页不要为侧栏再包一层「动画隔离」。
+2. **表高交给 flex 锁高。** `scroll.y` 变化时只更新 ProTable 的 scroll 配置，**不要**写回影响布局的样式。
+3. **`useTableScrollY` 观察范围要窄。** 挂在 `.console-executions-pane`（或等价 pane）上，不要观察整页 / 整壳。侧栏变宽触发 ResizeObserver 时，若算出的高度与当前几乎不变，下游可跳过 `setState`（减无谓重渲染）；**不要**因此改成「动画期不量高 + 冻视觉」。
+4. **固定列页：`tableLayout="fixed"` + 稳定 `columns`（尽量 `useMemo`）。** 参考 `JobsPage.tsx`。
+
+#### 明确禁止（Don’t）
+
+1. **不要**在侧栏动画期间冻住表或筛选容器的宽度（`width` / `max-width` 锁死再放开）。
+2. **不要**隐藏 `.ant-table-measure-row`，也不要为「更顺」整表 `visibility: hidden` / `opacity: 0` / 卸挂。
+3. **不要**加 `is-sider-sliding`（或同名态）去改可见性、`overflow`、指针事件来「伪装」顺滑。
+4. **不要**把 `--table-scroll-y` 一类测量值绑到表体 `min-height`（或等价布局属性）上和 flex 打架。
+5. **不要**把「筛选展开的 filterSlide 错峰」照搬成「侧栏收起也要错峰冻结」——两件事目的不同。
+
+#### 与 filterSlide 对比
+
+| | 筛选展开 / 收起（`filterSlide`） | 侧栏收起 / 展开 |
+| --- | --- | --- |
+| 布局变化 | 筛选卡**高度**在约 0.48s 内变 | 侧栏 / 内容区**宽度**过渡 |
+| 表要不要跟每一帧量高 | **不要**——先播完高度，再一次量高 | **不要视觉冻结**；允许过渡中或结束后轻重量一次 |
+| kit 做法 | `emitFilterSlide` → `useTableScrollY` 暂停 → 结束后 `measure` | 仅 `onCollapse`；钩子照常 observe pane，无藏表 / 冻宽 |
+| 顺滑靠什么 | 错峰，避免「长高 ↔ 改 scrollY」环 | **结构**（flex 满高 + 内容区自然变宽），不靠藏元素 |
+
+#### 下游验收句
+
+> 侧栏收起时，筛选卡和表应**连续跟着变宽**，允许结束后轻重量一次；**不允许**先卡住宽度再弹开，也**不允许**表短暂消失 / 空白。
+
+对照实现路径：**执行记录** `demo/console/src/pages/JobsPage.tsx` + `useTableScrollY` + `ConsoleLayout`（`onCollapse={setCollapsed}`）。
+
 ### 验收
 
 - [ ] 该路由已进 `LOCKED`（或内容区已有 `is-lock`）；`.console-main-content` 是 `display:flex`
@@ -577,6 +626,9 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 - [ ] 分页距表体 8px，下面约有 24px 预留，不贴浏览器底，也不空出一大截
 - [ ] 数据只有一两行（或筛选后几乎为空）时，表体仍撑满、分页仍贴在同一位置，不会跟着最后一行上浮
 - [ ] 加载中表体已经占住高度，分页出现时不把表顶跳；初次进入 / 查询 / 手动刷新有表 loading
+- [ ] 表体为 flex 锁高且 `max-height: none`；`scroll.y` 未回写到表体 `min-height` / 布局用 CSS 变量
+- [ ] 有横向滚动 + 固定列时已设 `tableLayout="fixed"`
+- [ ] 侧栏收起 / 展开：筛选与表连续变宽；无冻宽、无藏 `.ant-table-measure-row` / 整表、无 `is-sider-sliding` 改可见性；结束后至多轻重量一次高
 
 ## API执行记录
 

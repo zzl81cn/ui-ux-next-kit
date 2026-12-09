@@ -5976,9 +5976,15 @@ html[data-console-theme="dark"] .task-bar {
    用 of .ant-table-row 避开 measure 行。
    固定列必须先铺不透明容器底，再叠隔色/悬停（fill-alter、primary-bg 常半透明，单层会透出横滚文字）。
    antd 6 固定格类名是 cell-fix-start / cell-fix-end（未必再带 cell-fix）。
+   色值只走 var(--ant-*)：fill-alter / primary-bg / bg-container。禁止把浅色解析样例
+   （#fff、rgba(0,0,0,0.88) 等）写死成隔色或字色——深色下「浅底行」若变白底再叠近白字会糊成一片。
+   fallback 仅防变量未挂上时的浅色兜底；表必须在 cssVar / ant-app 子树里，深色以 token 为准。
    勿在 tbody td / .ant-table-cell 上写死 padding-top/bottom 或 padding-block：
    会盖住「宽松」(large=16) 却盖不过「中等」(.ant-table-medium=12)，宽松反而比中等矮。
-   行高交给 Table size / 密度（宽松 16 / 中等 12 / 紧凑 8）。 */
+   也勿在 ConfigProvider components.Table 把 cellPaddingBlock 与 cellPaddingBlockMD 写成同一值
+   （例如都是 9），否则宽松与中等看起来完全一样。
+   行高交给 Table size / 密度（宽松 16 / 中等 12 / 紧凑 8）。
+   契约：references/public-components.md「筛选列表 · 奇偶隔色与字色」。 */
 .console-pro-table .ant-table-tbody > tr.ant-table-row > .ant-table-cell-fix,
 .console-pro-table .ant-table-tbody > tr.ant-table-row > .ant-table-cell-fix-start,
 .console-pro-table .ant-table-tbody > tr.ant-table-row > .ant-table-cell-fix-end,

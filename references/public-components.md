@@ -616,6 +616,27 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 
 对照实现路径：**执行记录** `demo/console/src/pages/JobsPage.tsx` + `useTableScrollY` + `ConsoleLayout`（`onCollapse={setCollapsed}`）。
 
+### 奇偶隔色与字色（深浅主题必过）
+
+满高表（执行记录等）的隔行底、字色、悬停底**只认 antd token / `--ant-*` CSS 变量**，禁止把浅色主题下的解析值写死进业务 CSS。范本实现：`demo/console/src/styles.css` 里 `.console-pro-table` 奇偶隔色段。
+
+| 角色 | Token（写这个） | 浅色下大约长这样（**仅对照，禁止当字面量抄进 CSS**） | 深色下应是 |
+| --- | --- | --- | --- |
+| 表头 / 单元格字 | `colorText` → `var(--ant-color-text)` | 近黑 `rgba(0,0,0,0.88)` | 近白浅色字，**不是**再写一遍黑 |
+| 奇数行（第 1、3、5…）底 | 默认 / 透明，露出表卡容器 | 容器白 | 深色容器底 |
+| 偶数行（第 2、4、6…）底 | `colorFillAlter` → `var(--ant-color-fill-alter)` | 极淡灰（约黑 2%） | **略亮的深色半透明**，仍明显深于白；**不是** `#fff` / `#fafafa` / 「浅色行 = 白底」 |
+| 悬停整行 | `colorPrimaryBg` → `var(--ant-color-primary-bg)` | 主题浅蓝底 | 主题深蓝浅底 |
+| 固定列不透明垫底 | `colorBgContainer` → `var(--ant-color-bg-container)` | 白 | 深色容器底；**禁止**写死 `#fff` |
+
+**「浅色行」易踩坑（下游套规范时常见）：**
+
+1. **名实不符。** 规范里的「浅底 / 隔色行」= token 给的**相对容器略浅一档的填充**，不是「浅色主题那种白底」。深色下若把隔色写成 `#fff`、`#f5f5f5`、`rgba(255,255,255,1)`，而字仍跟深色算法走成近白 → **白字糊在白底上**，看起来像「字和底都白了」。
+2. **把解析样例当死色。** 正文写过 `colorText（rgba(0,0,0,0.88)）` 时，括号里只是浅色解析样例。业务 CSS / 内联 style **不得**写死该 rgba；必须 `var(--ant-color-text)` 或组件默认继承。深色再写死近黑字会变成「黑字贴深底」；若又错误地给隔色铺了浅底，对比更乱。
+3. **`--ant-*` 没挂上。** 表必须在开启了 `cssVar` 的 ConfigProvider / `ant-app` 子树里。变量失效时，若 CSS 还写了浅色 fallback（如 `var(--ant-color-bg-container, #fff)`），深色页会落到白底，再叠深色近白字 → 同样糊成一片。先确认隔色格计算出的 `background` 是 token 色，再查字色。
+4. **固定列只铺一层半透明隔色。** `colorFillAlter` / `colorPrimaryBg` 常半透明，固定列必须先铺不透明 `colorBgContainer`，再 `linear-gradient(隔色, 隔色), 容器底`（见范本 CSS）。只铺隔色或只写死 `#fff` 垫底，横滚时会透字或深色变白底。
+
+选择器：`tr.ant-table-row:nth-child(even of .ant-table-row)`（`of .ant-table-row` 避开 measure 行）。悬停 `transition: none`，立刻变。
+
 ### 验收
 
 - [ ] 该路由已进 `LOCKED`（或内容区已有 `is-lock`）；`.console-main-content` 是 `display:flex`
@@ -629,6 +650,7 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 - [ ] 表体为 flex 锁高且 `max-height: none`；`scroll.y` 未回写到表体 `min-height` / 布局用 CSS 变量
 - [ ] 有横向滚动 + 固定列时已设 `tableLayout="fixed"`
 - [ ] 侧栏收起 / 展开：筛选与表连续变宽；无冻宽、无藏 `.ant-table-measure-row` / 整表、无 `is-sider-sliding` 改可见性；结束后至多轻重量一次高
+- [ ] **深色主题下**打开满高表：偶数行仍是略亮的深色底（不是白 / 近白），字仍是浅色正文；悬停行是主题浅底；白底上叠白字 / 糊成一片 → 不合格（见上节「奇偶隔色与字色」）
 
 ## API执行记录
 
@@ -645,7 +667,22 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 
 表题「API执行记录」（演示里写「执行记录」）。工具栏有密度、刷新和列设置，不要全屏。密度是公共表的默认，各页不要再关掉。选过的宽松、中等或紧凑记在这台浏览器，刷新不丢。所有公共表共用这一份，不按页各记一份，也不进服务端。没选过是中等。整表工具条关掉的页不单独补这颗按钮。菜单树表有密度和刷新，不要全屏和列设置，密度仍是这一份。
 
-**密度行高交给 antd Table `size`，禁止全局 CSS 写死表体纵向 padding。** antd 6：宽松（large，无 size 类）默认 cell 上下 **16**；中等（`.ant-table-medium`）**12**；紧凑（`.ant-table-small`）**8**。若用全局规则写死 `padding-top/bottom` 或 `padding-block`（例如 10px），往往能盖住宽松的默认 16，却盖不过选择器更长的「中等」，于是**宽松行高反而矮过中等**。视觉主题（如 graph）只可改悬停底色、等宽字体等，**不要**为「表行更扁」去压纵向 padding；行高一律跟随密度三档。验收：中等 → 宽松应变高；中等 → 紧凑应变矮；左右内边距仍是宽松 16 / 中等 8 / 紧凑 8。
+**密度行高交给 antd Table `size`，禁止用 CSS 或 theme token 把三档压扁。** antd 6 对照：
+
+| 密度 | `size`（ProTable） | DOM | 默认 cell 上下 padding |
+| --- | --- | --- | --- |
+| 宽松 | `large` | **无** size 类（默认） | **16** |
+| 中等 | `middle`（→ `medium`） | `.ant-table-medium` | **12** |
+| 紧凑 | `small` | `.ant-table-small` | **8** |
+
+两处硬禁：
+
+1. **全局 CSS**：勿对表体 `td` / `.ant-table-cell` 写死 `padding-top/bottom` 或 `padding-block`（含 `!important`）。往往能盖住宽松的默认 16，却盖不过选择器更长的「中等」，于是**宽松反而比中等矮**。
+2. **`ConfigProvider` `components.Table`**：勿把 `cellPaddingBlock` 与 `cellPaddingBlockMD` 写成同一值（例如都是 9）。会让宽松与中等看起来完全一样（智店通曾踩实）。只可改 `cellPaddingInline*`；上下留给 antd 默认 16 / 12 / 8。
+
+接法：`useTableDensity()` → `size` + `onSizeChange`。ProTable 在 `setState` updater 里调 `onSizeChange`，同步改父组件 state / 外部 store 可能触发 setState-in-render；必要时对 notify 用 `queueMicrotask`，不要擅自换成错误的 `defaultSize`-only。
+
+排查顺序：DOM 有无 `.ant-table-medium` / `.ant-table-small` → computed 上下 padding → 搜 theme `cellPaddingBlock*` → 最后查 `useTableDensity`。视觉主题（如 graph）只可改悬停底色、等宽字体、左右内边距等，**不要**为「表行更扁」去压纵向 padding。验收：中等 → 宽松应变高且去掉 `.ant-table-medium`；中等 → 紧凑应变矮且出现 `.ant-table-small`。左右内边距默认仍是宽松 16 / 中等 8 / 紧凑 8（若项目只改 `cellPaddingInline*`，以项目 token 为准，但三档上下差必须保留）。
 
 ### 列
 
@@ -678,7 +715,7 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 
 筛选项只有运行中、成功、失败、已停止。待领取和停止中会出现在格子里，但筛选项里没有。
 
-表内字色是 `colorText`（`rgba(0,0,0,0.88)`），表头与单元格相同。不要开整页抗锯齿，否则同色会变浅。第 2、4、6… 行底为 `colorFillAlter`。悬停整行（含固定列）用 `colorPrimaryBg`，过渡关掉。固定列的斑马底叠在不透明容器底色上。
+表内字色、奇偶隔色、悬停行：一律走「筛选列表 · 奇偶隔色与字色」。摘要：字用 token `colorText`（**不要**写死 `rgba(0,0,0,0.88)`——那只是浅色下的解析样例）；第 2、4、6… 行底 `colorFillAlter`；悬停整行（含固定列）`colorPrimaryBg`，过渡关掉；固定列先铺不透明 `colorBgContainer` 再叠隔色。「隔色行 / 浅底行」在深色下**不是**白底；深色必验，白底叠浅色字不合格。
 
 固定列落地时的三条硬性约束（在 antd 6 上踩出来的，新页照做）：
 
@@ -709,8 +746,8 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 - [ ] 有条件时字段筛选卡与表之间出「已应用筛选」Chip 条；× 单删、「清空全部」清快捷与已查询字段，并同步改址
 - [ ] 表头可排序的列只有升序、降序两态，点到降序再点回升序，没有取消排序。空值的行永远排在最后
 - [ ] 整页不滚动。筛选展开后只是表体变矮，分页靠近内容区底边，下面约有 24px 预留
-- [ ] 表头和单元格都是 `colorText`，没有因为抗锯齿显得更浅
-- [ ] 偶数行浅底，悬停整行（含固定列）变成主题浅底，而且是立刻变
+- [ ] 表头和单元格都是 token `colorText`（未写死浅色 `rgba(0,0,0,0.88)`），没有因为抗锯齿显得更浅
+- [ ] 偶数行隔色、悬停整行（含固定列）立刻变主题浅底；**深色主题下**隔色行不是白 / 近白底，字仍清晰可读（不是白字糊在白底上）——细则见「筛选列表 · 奇偶隔色与字色」
 - [ ] 默认看不到「队列项」列。列设置打开后能看见，并链到队列
 - [ ] 操作列三个字的间距是 16px。跳过是错误色。不能操作时文字仍在，色是 `colorTextDisabled`，不透明度 1，不能点，不是把按钮拿掉。请求参数单行省略、可复制
 - [ ] 分页文案是「显示第 a 到第 b 条记录，共 n 条记录」，靠左；页码与跳转靠右，两端对齐；默认 20 条，可改每页条数，可跳转指定页（`showQuickJumper`）
@@ -718,7 +755,7 @@ B 端控制台列表页的筛选分层，界面文案与实现统一用下表；
 - [ ] 应用名称钉在左，操作钉在右。换到宽松后，左固定列表头的右缘仍和下面格子的右缘对齐，格子宽仍是 180，不会盖住下一列；日期时间列仍是一行。横向滚到内容被挡住时，左固定列右侧出现和「操作」列同一套的边缘阴影。表体出现纵向滚动条时，「操作」表头仍和下面「详情」左缘对齐。拖列宽窄不过 80px，刷新后宽度回到上表
 - [ ] 筛选卡点「展开」后刷新页面仍是展开，换到另一页的筛选卡也是展开；没操作过时是收起。刷新或换页时直接停在记忆的那一态，不播展开收起动画
 - [ ] 工具栏有密度、刷新和列设置，没有全屏。刷新页面后仍是刚才选的那一档。换到另一张公共表，也是这一档
-- [ ] 密度：中等 → 宽松行应变高（上下约 16）；中等 → 紧凑应变矮（上下约 8）；源码无写死表体纵向 padding 的全局规则
+- [ ] 密度：中等 → 宽松行应变高（上下约 16，DOM 无 `.ant-table-medium`）；中等 → 紧凑应变矮（上下约 8，有 `.ant-table-small`）；源码无写死表体纵向 padding 的全局规则；`ConfigProvider` 未把 `cellPaddingBlock` 与 `cellPaddingBlockMD` 写成同一值
 
 ## 用户管理
 

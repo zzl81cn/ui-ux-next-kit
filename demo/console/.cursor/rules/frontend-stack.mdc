@@ -59,6 +59,28 @@ UI、UX 规范未尽事宜，严格按照 antd 的规范实现。规范已经写
 
 `destroyOnHidden` 时 Form 会随层卸载：先打开，再在 `useEffect` 或打开回调里 `setFieldsValue` / `resetFields`。不要在层关着的时候写表单。
 
+## Table 密度 / size（antd 6，易踩坑）
+
+ProTable 工具栏密度：宽松 / 中等 / 紧凑 → `size` 为 `large` | `middle` | `small`。antd 6 把 `middle` 映射为 **`medium`**（类名 `.ant-table-medium`）。
+
+| 密度 | `size` | DOM | 默认 cell 上下 padding |
+| --- | --- | --- | --- |
+| 宽松 | `large` | **无** size 类（默认） | **16** |
+| 中等 | `middle`（→ medium） | `.ant-table-medium` | **12** |
+| 紧凑 | `small` | `.ant-table-small` | **8** |
+
+接法：`useTableDensity()` → `size={density.size}` + `onSizeChange={density.onSizeChange}`（本机一份，各公共表共用）。
+
+硬性约束：
+
+- **禁止**全局 CSS 对表体 `td` / `.ant-table-cell` 写死 `padding-top/bottom` 或 `padding-block`（含 `!important`）。会盖住宽松的 16，却常盖不过「中等」，出现宽松反而比中等矮。
+- **禁止**在 `ConfigProvider` `components.Table` 把 `cellPaddingBlock` 与 `cellPaddingBlockMD` 写成同一值（例如都是 9）——宽松与中等会看起来完全一样。只可改 `cellPaddingInline*`；上下留给 antd 默认 16 / 12 / 8。
+- ProTable 在 `setState` updater 里同步调 `onSizeChange`：父组件若同步 `setState` / 同步 notify 外部 store，会触发 setState-in-render。持久化用 `useTableDensity`；若遇该警告，对 store 的 notify 延后到 `queueMicrotask`，不要擅自改成错误的 `defaultSize`-only 或自造密度菜单。
+
+排查顺序：DOM 有无 `.ant-table-medium` / `.ant-table-small` → computed 上下 padding → 搜 theme `cellPaddingBlock*` → 最后才查 `useTableDensity`。
+
+验收：中等 → 宽松应变高且去掉 `.ant-table-medium`；中等 → 紧凑应变矮且出现 `.ant-table-small`。细则见套件 `references/public-components.md`「筛选列表 · 密度」。
+
 ## 系统设置（基础框架）
 
 后台要有「系统设置 → 系统配置」。站点名称和 Logo 不写死在壳里。范本页是 `SystemSettingsPage.tsx`，品牌数据是 `lib/siteBrand.ts`。
@@ -81,6 +103,7 @@ UI、UX 规范未尽事宜，严格按照 antd 的规范实现。规范已经写
 - 禁止「拉全量再只显示前 N 条」冒充分页。摘要卡若只看最近几条，必须有入口进完整分页列表。
 - 桌面用表格分页；手机用上滑加载或简单分页，查询参数同一份。
 - 轮询只刷当前页。有界且很小的枚举可以不分页，但要说得清上界。
+- 满高表奇偶隔色 / 字色只认 token（`colorFillAlter`、`colorText`、`colorBgContainer`、`colorPrimaryBg` → `var(--ant-*)`）。**禁止**把浅色解析样例（如 `rgba(0,0,0,0.88)`、`#fff`）写死进隔色或固定列底。「浅底行」≠ 白底；深色下隔色行若变成白 / 近白、字糊成一片 → 不合格。细则见 `public-components.md`「筛选列表 · 奇偶隔色与字色」。
 
 ## 发版
 

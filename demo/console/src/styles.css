@@ -9635,10 +9635,17 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 /* hello-pangea 的 Jira 试皮：只作用于 .pm-board-page--jira，不改原看板 */
 .pm-board-page--jira .pm-board-columns {
   align-items: start;
+  padding: 16px;
+  border: 1px solid var(--console-card-border);
+  border-radius: var(--console-radius-card);
+  background: var(--ant-color-bg-container, #fff);
+  box-shadow: var(--console-elevation-1);
+  gap: 12px;
+  box-sizing: border-box;
 }
 
 .pm-board-page--jira .pm-board-column {
-  background: #f4f5f7;
+  background: #f8f8f8;
   border: none;
   box-shadow: none;
   border-radius: 12px;
@@ -9646,7 +9653,7 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 }
 
 .pm-board-page--jira .pm-board-column.is-drop-target {
-  background: #ebecf0;
+  background: #efefef;
   border-color: transparent;
   box-shadow: none;
 }
@@ -10063,6 +10070,12 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 
 .pm-board-page--jira .pm-jira-card__actions .ant-btn-dangerous {
   color: var(--ant-color-error);
+}
+
+html[data-console-theme="dark"] .pm-board-page--jira .pm-board-columns {
+  background: var(--ant-color-bg-container);
+  border-color: var(--ant-color-border-secondary);
+  box-shadow: var(--console-elevation-1);
 }
 
 html[data-console-theme="dark"] .pm-board-page--jira .pm-board-column {

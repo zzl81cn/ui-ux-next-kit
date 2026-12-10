@@ -123,7 +123,13 @@ export type Crumb = { path: string; name: string };
 /** 项目管理详情路由（概览 / 看板 / 带 id 的周报）不进侧栏，面包屑手工拼：项目管理 / 项目列表 / 项目名 / 视图 */
 function resolvePmDetailCrumbs(pathname: string, search: string): Crumb[] | null {
   const viewLabel =
-    pathname === "/pm/board" ? "看板" : pathname === "/pm/overview" ? "项目概览" : pathname === "/pm/weekly" ? "个人周报" : null;
+    pathname === "/pm/board" || pathname === "/pm/board-dndkit" || pathname === "/pm/board-jira"
+      ? "看板"
+      : pathname === "/pm/overview"
+        ? "项目概览"
+        : pathname === "/pm/weekly"
+          ? "个人周报"
+          : null;
   if (!viewLabel) return null;
 
   const id = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("id");

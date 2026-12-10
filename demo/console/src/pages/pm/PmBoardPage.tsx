@@ -3,6 +3,8 @@ import {
   DragDropContext,
   Draggable,
   Droppable,
+  type DraggableProvided,
+  type DraggableStateSnapshot,
   type DragStart,
   type DragUpdate,
   type DropResult,
@@ -11,6 +13,7 @@ import { Button, Input, Select, Space, Tag, Tooltip, message } from "antd";
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { DangerConfirm } from "../../components/DangerConfirm";
+import { PmBoardEngineSwitch } from "../../components/PmBoardEngineSwitch";
 import { PmContextBar } from "../../components/PmContextBar";
 import { PmTaskModal, type PmTaskModalMode } from "../../components/PmTaskModal";
 import { PmTaskMoreDrawer } from "../../components/PmTaskMoreDrawer";
@@ -23,6 +26,7 @@ import {
   getPmRevision,
   getProject,
   getTasksByProject,
+  resolveBoardColumnOrder,
   PM_OWNERS,
   PM_TASK_PRIORITY_LABEL,
   PM_TASK_STATUS_LABEL,
@@ -36,6 +40,7 @@ import {
 const COLUMNS: PmTaskStatus[] = ["todo", "doing", "done"];
 
 type CardTiltSide = "left" | "right";
+type DragOverSlot = { status: PmTaskStatus; index: number };
 
 /** 拖起倾斜；落点动画开始即回正，角度走内层 CSS，不塞进库的 transform。 */
 function cardTilted(isDragging: boolean, isDropAnimating: boolean) {
@@ -45,11 +50,181 @@ function cardTilted(isDragging: boolean, isDropAnimating: boolean) {
 function tiltSideForColumns(sourceStatus: PmTaskStatus, destStatus: PmTaskStatus): CardTiltSide {
   const from = COLUMNS.indexOf(sourceStatus);
   const to = COLUMNS.indexOf(destStatus);
-  // 默认/同列/向右 → 右倾；仅悬停到更左泳道才左倾
   if (to < from) return "left";
   return "right";
 }
 
+/** 去掉 translateY 后的布局 top（相对容器），对应「被挤开」留下的那条缝 */
+function layoutOffsetTop(el: HTMLElement, container: HTMLElement) {
+  const style = getComputedStyle(el);
+  let ty = 0;
+  if (style.transform && style.transform !== "none") {
+    try {
+      ty = new DOMMatrixReadOnly(style.transform).m42;
+    } catch {
+      ty = 0;
+    }
+  }
+  const bodyRect = container.getBoundingClientRect();
+  return el.getBoundingClientRect().top - ty - bodyRect.top + container.scrollTop;
+}
+
+/** 命令式画落点槽：库 placeholder 在 DOM 末尾，不能代表插入下标 */
+function paintInsertSlots(
+  over: DragOverSlot | null,
+  bodiesRef: React.MutableRefObject<Partial<Record<PmTaskStatus, HTMLElement | null>>>,
+  slotsRef: React.MutableRefObject<Partial<Record<PmTaskStatus, HTMLElement | null>>>,
+) {
+  for (const status of COLUMNS) {
+    const slot = slotsRef.current[status];
+    if (!slot) continue;
+    if (!over || over.status !== status) {
+      slot.hidden = true;
+      continue;
+    }
+    const bodyEl = bodiesRef.current[status];
+    if (!bodyEl) {
+      slot.hidden = true;
+      continue;
+    }
+    const cards = [
+      ...bodyEl.querySelectorAll<HTMLElement>(".pm-task-card:not(.is-dragging):not(.is-drop-animating)"),
+    ];
+    const libraryPlaceholder = bodyEl.querySelector<HTMLElement>("[data-rfd-placeholder-context-id]");
+    const height = Math.max(
+      libraryPlaceholder?.offsetHeight || 0,
+      cards[0] ? cards[0].offsetHeight : 0,
+      72,
+    );
+    let top = 4;
+    if (cards.length === 0) {
+      top = 4;
+    } else if (over.index <= 0) {
+      top = layoutOffsetTop(cards[0], bodyEl);
+    } else if (over.index >= cards.length) {
+      const last = cards[cards.length - 1];
+      const marginBottom = parseFloat(getComputedStyle(last).marginBottom) || 0;
+      top = layoutOffsetTop(last, bodyEl) + last.offsetHeight + marginBottom;
+    } else {
+      top = layoutOffsetTop(cards[over.index], bodyEl);
+    }
+    slot.hidden = false;
+    slot.style.top = `${top}px`;
+    slot.style.height = `${height}px`;
+  }
+}
+
+function BoardTaskCard(props: {
+  task: PmTask;
+  dragProvided: DraggableProvided;
+  snapshot: DraggableStateSnapshot;
+  tiltSide: CardTiltSide;
+  onEdit: (task: PmTask) => void;
+  onCopy: (task: PmTask) => void;
+  onMore: (taskId: string) => void;
+}) {
+  const { task, dragProvided, snapshot, tiltSide, onEdit, onCopy, onMore } = props;
+  const tilted = cardTilted(snapshot.isDragging, snapshot.isDropAnimating);
+
+  return (
+    <article
+      ref={dragProvided.innerRef}
+      {...dragProvided.draggableProps}
+      {...dragProvided.dragHandleProps}
+      className={[
+        "pm-task-card",
+        snapshot.isDragging && "is-dragging",
+        snapshot.isDropAnimating && "is-drop-animating",
+        snapshot.isDragging && snapshot.draggingOver && "is-over-target",
+        tilted && (tiltSide === "right" ? "is-tilted-right" : "is-tilted-left"),
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      style={dragProvided.draggableProps.style}
+    >
+      {/* 内层 tilt 的 transitionend 勿冒泡到库外层，以免误触落位收尾 */}
+      <div className="pm-task-card__tilt" onTransitionEnd={(e) => e.stopPropagation()}>
+        <div
+          className="pm-task-card__title"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 6,
+          }}
+        >
+          <span>{task.title}</span>
+          {task.priority ? (
+            <Tag bordered={false} className="pm-task-card__priority">
+              {PM_TASK_PRIORITY_LABEL[task.priority]}
+            </Tag>
+          ) : null}
+        </div>
+        <div className="pm-task-card__id">{task.id}</div>
+        <div className="pm-task-card__meta">
+          <span>{task.assignee}</span>
+          {task.start && task.end ? (
+            <span>
+              {task.start} ~ {task.end}
+            </span>
+          ) : null}
+        </div>
+        <div className="pm-task-card__actions">
+          <Tooltip title="编辑">
+            <Button
+              type="link"
+              size="small"
+              icon={<EditOutlined />}
+              aria-label="编辑"
+              onMouseDown={(e) => e.stopPropagation()}
+              onClick={() => onEdit(task)}
+            />
+          </Tooltip>
+          <Tooltip title="复制">
+            <Button
+              type="link"
+              size="small"
+              icon={<CopyOutlined />}
+              aria-label="复制"
+              onMouseDown={(e) => e.stopPropagation()}
+              onClick={() => onCopy(task)}
+            />
+          </Tooltip>
+          <DangerConfirm
+            title={`删除任务「${task.title}」？`}
+            onConfirm={() => {
+              removeTask(task.id);
+              message.success("已删除");
+            }}
+          >
+            <Tooltip title="删除">
+              <Button
+                type="link"
+                size="small"
+                danger
+                icon={<DeleteOutlined />}
+                aria-label="删除"
+                onMouseDown={(e) => e.stopPropagation()}
+              />
+            </Tooltip>
+          </DangerConfirm>
+          <Tooltip title="更多">
+            <Button
+              type="link"
+              size="small"
+              icon={<EllipsisOutlined />}
+              aria-label="更多"
+              onMouseDown={(e) => e.stopPropagation()}
+              onClick={() => onMore(task.id)}
+            />
+          </Tooltip>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** 方案 A：@hello-pangea/dnd（库默认落位动画后再 onDragEnd） */
 export function PmBoardPage() {
   const [params] = useSearchParams();
   const projectId = params.get("id");
@@ -69,9 +244,20 @@ export function PmBoardPage() {
     task?: PmTask | null;
   }>({ open: false, mode: "create", status: "todo", task: null });
   const [moreTaskId, setMoreTaskId] = useState<string | null>(null);
-  /** 抓起默认右倾（右向拖更多）；悬停更左泳道再左倾。只在泳道变化时改 class */
   const [tiltSide, setTiltSide] = useState<CardTiltSide>("right");
+  const [dragOverStatus, setDragOverStatus] = useState<PmTaskStatus | null>(null);
   const dragSourceStatus = useRef<PmTaskStatus | null>(null);
+  const columnBodyRefs = useRef<Partial<Record<PmTaskStatus, HTMLElement | null>>>({});
+  const insertSlotRefs = useRef<Partial<Record<PmTaskStatus, HTMLElement | null>>>({});
+  const insertPaintRaf = useRef<number | null>(null);
+
+  function scheduleInsertPaint(over: DragOverSlot | null) {
+    if (insertPaintRaf.current != null) cancelAnimationFrame(insertPaintRaf.current);
+    insertPaintRaf.current = requestAnimationFrame(() => {
+      insertPaintRaf.current = null;
+      paintInsertSlots(over, columnBodyRefs, insertSlotRefs);
+    });
+  }
 
   const tasks = useMemo(() => {
     if (!projectId) return [];
@@ -86,7 +272,7 @@ export function PmBoardPage() {
   function visibleTasksFor(status: PmTaskStatus): PmTask[] {
     if (!projectId) return [];
     const allInCol = getTasksByProject(projectId).filter((t) => t.status === status);
-    const orderedIds = ensureBoardColumnOrder(
+    const orderedIds = resolveBoardColumnOrder(
       projectId,
       status,
       allInCol.map((t) => t.id),
@@ -105,18 +291,30 @@ export function PmBoardPage() {
     const sourceStatus = start.source.droppableId as PmTaskStatus;
     dragSourceStatus.current = sourceStatus;
     setTiltSide("right");
+    setDragOverStatus(sourceStatus);
+    scheduleInsertPaint({ status: sourceStatus, index: start.source.index });
   }
 
   function onDragUpdate(update: DragUpdate) {
     const sourceStatus = dragSourceStatus.current;
-    const destStatus = update.destination?.droppableId as PmTaskStatus | undefined;
-    if (!sourceStatus || !destStatus) return;
-    const next = tiltSideForColumns(sourceStatus, destStatus);
+    const dest = update.destination;
+    const nextOver: DragOverSlot | null = dest
+      ? { status: dest.droppableId as PmTaskStatus, index: dest.index }
+      : null;
+    scheduleInsertPaint(nextOver);
+    setDragOverStatus((prev) => {
+      const next = nextOver?.status ?? null;
+      return prev === next ? prev : next;
+    });
+    if (!sourceStatus || !dest) return;
+    const next = tiltSideForColumns(sourceStatus, dest.droppableId as PmTaskStatus);
     setTiltSide((prev) => (prev === next ? prev : next));
   }
 
   function onDragEnd(result: DropResult) {
     dragSourceStatus.current = null;
+    scheduleInsertPaint(null);
+    setDragOverStatus(null);
     setTiltSide("right");
     const { destination, source, draggableId } = result;
     if (!destination || !projectId) return;
@@ -130,10 +328,8 @@ export function PmBoardPage() {
 
     const sourceVisibleAfter = [...visibleSourceBefore];
     const [moved] = sourceVisibleAfter.splice(source.index, 1);
-    let destVisibleAfter: string[];
     if (sourceStatus === destStatus) {
       sourceVisibleAfter.splice(destination.index, 0, moved);
-      destVisibleAfter = sourceVisibleAfter;
       applyBoardDrag({
         projectId,
         sourceStatus,
@@ -142,10 +338,10 @@ export function PmBoardPage() {
         sourceVisibleBefore: visibleSourceBefore,
         destVisibleBefore: visibleSourceBefore,
         sourceVisibleAfter,
-        destVisibleAfter,
+        destVisibleAfter: sourceVisibleAfter,
       });
     } else {
-      destVisibleAfter = [...visibleDestBefore];
+      const destVisibleAfter = [...visibleDestBefore];
       destVisibleAfter.splice(destination.index, 0, moved);
       applyBoardDrag({
         projectId,
@@ -161,7 +357,6 @@ export function PmBoardPage() {
   }
 
   if (!projectId || !project) {
-    // 看板依附项目，不进侧栏；无 id 时回列表（路由仍保留供情境条 / 行内跳转）
     return <Navigate to="/pm/projects" replace />;
   }
 
@@ -180,6 +375,7 @@ export function PmBoardPage() {
       <PmContextBar project={project} />
       <div className="pm-board-toolbar">
         <Space wrap>
+          <PmBoardEngineSwitch engine="pangea" projectId={project.id} />
           <Input.Search
             allowClear
             placeholder="搜索卡片标题 / 编号"
@@ -197,7 +393,7 @@ export function PmBoardPage() {
           />
         </Space>
         <span className="pm-board-toolbar__hint">
-          共 {tasks.length} 条 · 拖拽可同列排序或改状态，自动保存到本机
+          共 {tasks.length} 条 · hello-pangea（落位动画后再写入）· 自动保存到本机
         </span>
       </div>
 
@@ -205,134 +401,62 @@ export function PmBoardPage() {
         <div className="pm-board-columns">
           {COLUMNS.map((status) => {
             const visibleInCol = visibleTasksFor(status);
+            const isDropTarget = dragOverStatus === status;
             return (
-              <section key={status} className="pm-board-column">
+              <section
+                key={status}
+                className={["pm-board-column", isDropTarget && "is-drop-target"].filter(Boolean).join(" ")}
+              >
                 <header className="pm-board-column__head">
                   <span>{PM_TASK_STATUS_LABEL[status]}</span>
                   <em>{visibleInCol.length}</em>
                 </header>
                 <Droppable droppableId={status}>
-                  {(provided) => (
+                  {(provided, dropSnapshot) => (
                     <div
-                      ref={provided.innerRef}
+                      ref={(el) => {
+                        provided.innerRef(el);
+                        columnBodyRefs.current[status] = el;
+                      }}
                       {...provided.droppableProps}
-                      className="pm-board-column__body"
+                      className={[
+                        "pm-board-column__body",
+                        dropSnapshot.isDraggingOver && "is-drag-over",
+                        dropSnapshot.draggingFromThisWith && "is-drag-from",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
                     >
-                      {visibleInCol.length === 0 ? (
+                      {visibleInCol.length === 0 && !dropSnapshot.isDraggingOver ? (
                         <div className="pm-board-column__empty">拖到此列，或添加任务</div>
                       ) : null}
+                      <div
+                        ref={(el) => {
+                          insertSlotRefs.current[status] = el;
+                        }}
+                        className="pm-board-insert-slot"
+                        hidden
+                        aria-hidden
+                      >
+                        <span>放这里</span>
+                      </div>
                       {visibleInCol.map((task, index) => (
                         <Draggable key={task.id} draggableId={task.id} index={index}>
-                          {(dragProvided, snapshot) => {
-                            const tilted = cardTilted(snapshot.isDragging, snapshot.isDropAnimating);
-                            return (
-                              <article
-                                ref={dragProvided.innerRef}
-                                {...dragProvided.draggableProps}
-                                {...dragProvided.dragHandleProps}
-                                className={[
-                                  "pm-task-card",
-                                  snapshot.isDragging && "is-dragging",
-                                  tilted && (tiltSide === "right" ? "is-tilted-right" : "is-tilted-left"),
-                                ]
-                                  .filter(Boolean)
-                                  .join(" ")}
-                                style={dragProvided.draggableProps.style}
-                              >
-                                <div className="pm-task-card__tilt">
-                                  <div
-                                    className="pm-task-card__title"
-                                    style={{
-                                      display: "flex",
-                                      alignItems: "center",
-                                      flexWrap: "wrap",
-                                      gap: 6,
-                                    }}
-                                  >
-                                    <span>{task.title}</span>
-                                    {task.priority ? (
-                                      <Tag bordered={false} className="pm-task-card__priority">
-                                        {PM_TASK_PRIORITY_LABEL[task.priority]}
-                                      </Tag>
-                                    ) : null}
-                                  </div>
-                                  <div className="pm-task-card__id">{task.id}</div>
-                                  <div className="pm-task-card__meta">
-                                    <span>{task.assignee}</span>
-                                    {task.start && task.end ? (
-                                      <span>
-                                        {task.start} ~ {task.end}
-                                      </span>
-                                    ) : null}
-                                  </div>
-                                  <div className="pm-task-card__actions">
-                                    <Tooltip title="编辑">
-                                      <Button
-                                        type="link"
-                                        size="small"
-                                        icon={<EditOutlined />}
-                                        aria-label="编辑"
-                                        onMouseDown={(e) => e.stopPropagation()}
-                                        onClick={() =>
-                                          setModal({
-                                            open: true,
-                                            mode: "edit",
-                                            status: task.status,
-                                            task,
-                                          })
-                                        }
-                                      />
-                                    </Tooltip>
-                                    <Tooltip title="复制">
-                                      <Button
-                                        type="link"
-                                        size="small"
-                                        icon={<CopyOutlined />}
-                                        aria-label="复制"
-                                        onMouseDown={(e) => e.stopPropagation()}
-                                        onClick={() =>
-                                          setModal({
-                                            open: true,
-                                            mode: "copy",
-                                            status: "todo",
-                                            task,
-                                          })
-                                        }
-                                      />
-                                    </Tooltip>
-                                    <DangerConfirm
-                                      title={`删除任务「${task.title}」？`}
-                                      onConfirm={() => {
-                                        removeTask(task.id);
-                                        message.success("已删除");
-                                      }}
-                                    >
-                                      <Tooltip title="删除">
-                                        <Button
-                                          type="link"
-                                          size="small"
-                                          danger
-                                          icon={<DeleteOutlined />}
-                                          aria-label="删除"
-                                          onMouseDown={(e) => e.stopPropagation()}
-                                        />
-                                      </Tooltip>
-                                    </DangerConfirm>
-                                    <Tooltip title="更多">
-                                      <Button
-                                        type="link"
-                                        size="small"
-                                        icon={<EllipsisOutlined />}
-                                        aria-label="更多"
-                                        onMouseDown={(e) => e.stopPropagation()}
-                                        onClick={() => setMoreTaskId(task.id)}
-                                      />
-                                    </Tooltip>
-                                  </div>
-                                </div>
-                              </article>
-                            );
-                          }}
+                          {(dragProvided, snapshot) => (
+                            <BoardTaskCard
+                              task={task}
+                              dragProvided={dragProvided}
+                              snapshot={snapshot}
+                              tiltSide={tiltSide}
+                              onEdit={(row) =>
+                                setModal({ open: true, mode: "edit", status: row.status, task: row })
+                              }
+                              onCopy={(row) =>
+                                setModal({ open: true, mode: "copy", status: "todo", task: row })
+                              }
+                              onMore={setMoreTaskId}
+                            />
+                          )}
                         </Draggable>
                       ))}
                       {provided.placeholder}

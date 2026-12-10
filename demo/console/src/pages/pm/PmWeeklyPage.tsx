@@ -175,7 +175,7 @@ export function PmWeeklyPage() {
               <div className="pm-weekly-change">
                 本周变更（{weeklySeed?.changeNew ?? 0} 新建 / {weeklySeed?.changeEdit ?? 0} 变更 /{" "}
                 {weeklySeed?.changeDelete ?? 0} 删除）
-                <Link className="pm-weekly-change__link" to={`/pm/board?id=${encodeURIComponent(project.id)}`}>
+                <Link className="pm-weekly-change__link" to={`/pm/board-jira?id=${encodeURIComponent(project.id)}`}>
                   查看看板
                 </Link>
               </div>

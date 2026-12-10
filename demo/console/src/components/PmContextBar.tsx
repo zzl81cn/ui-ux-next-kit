@@ -7,6 +7,7 @@ type Active = "overview" | "board" | "weekly";
 
 function activeFromPath(pathname: string): Active | null {
   if (pathname.includes("/pm/weekly")) return "weekly";
+  // /pm/board*（含 jira / dndkit）同属看板情境
   if (pathname.includes("/pm/board")) return "board";
   if (pathname.includes("/pm/overview")) return "overview";
   return null;
@@ -27,7 +28,7 @@ export function PmContextBar({
   const q = `?id=${encodeURIComponent(project.id)}`;
   const items: { key: Active; label: string; to: string }[] = [
     { key: "overview", label: "概览", to: `/pm/overview${q}` },
-    { key: "board", label: "看板", to: `/pm/board${q}` },
+    { key: "board", label: "看板", to: `/pm/board-jira${q}` },
     { key: "weekly", label: "周报", to: `/pm/weekly${q}` },
   ];
 

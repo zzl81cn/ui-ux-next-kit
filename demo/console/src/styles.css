@@ -1000,19 +1000,16 @@ html[data-console-theme="dark"] .ant-pro-sider .ant-menu-item-selected {
   display: none;
 }
 
-.ant-pro-sider .ant-menu-submenu-open.ant-menu-submenu-selected > .ant-menu-submenu-title {
-  color: #3b82f6 !important;
-  background: rgba(59, 130, 246, 0.18) !important;
-}
-
-.ant-pro-sider .ant-menu-submenu-selected:not(.ant-menu-submenu-open) > .ant-menu-submenu-title {
+/* 子项选中时：父级标题一律白字 + 实心主色底（展开 / 收起同款，避免展开时主色字） */
+.ant-pro-sider .ant-menu-submenu-selected > .ant-menu-submenu-title {
   color: #fff !important;
   background: #3b82f6 !important;
   box-shadow: 0 6px 16px rgba(59, 130, 246, 0.42);
 }
 
-.ant-pro-sider .ant-menu-submenu-selected:not(.ant-menu-submenu-open) > .ant-menu-submenu-title a,
-.ant-pro-sider .ant-menu-submenu-selected:not(.ant-menu-submenu-open) > .ant-menu-submenu-title .ant-menu-submenu-arrow {
+.ant-pro-sider .ant-menu-submenu-selected > .ant-menu-submenu-title a,
+.ant-pro-sider .ant-menu-submenu-selected > .ant-menu-submenu-title .ant-menu-item-icon,
+.ant-pro-sider .ant-menu-submenu-selected > .ant-menu-submenu-title .ant-menu-submenu-arrow {
   color: #fff !important;
 }
 
@@ -2802,8 +2799,12 @@ html[data-console-theme="dark"] .activity-log__item {
   min-width: 0;
 }
 
-.stats-actions .ant-btn-link {
-  border: 0;
+/* 勿写 border:0：antd link 悬停会设回 1px solid var(--border-color-hover)，
+ * Button 默认 transition:all 会把「0 → 1px」插值闪出一帧可见描边，随后才落到透明。 */
+.stats-actions .ant-btn-link,
+.stats-actions .ant-btn-link:not(:disabled):not(.ant-btn-disabled):hover,
+.stats-actions .ant-btn-link:not(:disabled):not(.ant-btn-disabled):active {
+  border-color: transparent;
   box-shadow: none;
 }
 
@@ -9598,6 +9599,510 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   color: var(--ant-color-text-tertiary);
 }
 
+.pm-board-engine-switch {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ant-color-bg-container);
+}
+
+.pm-board-engine-switch__item {
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 22px;
+  color: var(--ant-color-text-secondary);
+  text-decoration: none;
+  border-right: 1px solid var(--ant-color-border-secondary);
+}
+
+.pm-board-engine-switch__item:last-child {
+  border-right: none;
+}
+
+.pm-board-engine-switch__item:hover {
+  color: var(--ant-color-primary);
+  background: color-mix(in srgb, var(--ant-color-primary) 6%, transparent);
+}
+
+.pm-board-engine-switch__item.is-active {
+  color: var(--ant-color-primary);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--ant-color-primary) 10%, transparent);
+}
+
+/* hello-pangea 的 Jira 试皮：只作用于 .pm-board-page--jira，不改原看板 */
+.pm-board-page--jira .pm-board-columns {
+  align-items: start;
+}
+
+.pm-board-page--jira .pm-board-column {
+  background: #f4f5f7;
+  border: none;
+  box-shadow: none;
+  border-radius: 12px;
+  min-height: 280px;
+}
+
+.pm-board-page--jira .pm-board-column.is-drop-target {
+  background: #ebecf0;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.pm-board-page--jira .pm-jira-column__head {
+  padding: 12px 8px 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+.pm-board-page--jira .pm-jira-column__head em {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgba(9, 30, 66, 0.06);
+  color: #44546f;
+  text-align: center;
+  line-height: 20px;
+}
+
+.pm-board-page--jira .pm-board-column__body {
+  padding: 0 8px 8px;
+}
+
+.pm-board-page--jira .pm-jira-column__foot {
+  border-top: none;
+  padding: 0 8px 8px;
+}
+
+.pm-board-page--jira .pm-jira-column__foot .ant-btn {
+  color: #44546f;
+  padding-inline: 8px;
+  font-weight: 500;
+}
+
+.pm-board-page--jira .pm-task-card {
+  margin: 0 0 8px;
+}
+
+/* 外壳：灰底向下延出；白主区叠在上面 */
+.pm-board-page--jira .pm-jira-card {
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: #ebebeb;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.pm-board-page--jira .pm-jira-card__body {
+  position: relative;
+  z-index: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #dfe1e6;
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(9, 30, 66, 0.08);
+}
+
+.pm-board-page--jira .pm-task-card.is-dragging .pm-jira-card {
+  box-shadow: 0 8px 16px rgba(9, 30, 66, 0.18);
+}
+
+.pm-board-page--jira .pm-task-card.is-dragging .pm-jira-card__body {
+  border-color: #b3b9c4;
+}
+
+.pm-board-page--jira .pm-jira-card__rail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 6px 6px 10px;
+  background: #ebebeb;
+}
+
+.pm-board-page--jira .pm-jira-card__rail-spacer {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pm-board-page--jira .pm-jira-card__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #172b4d;
+}
+
+.pm-board-page--jira .pm-jira-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.pm-board-page--jira .pm-jira-label {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 3px;
+  border: 1px solid;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pm-board-page--jira .pm-jira-label--tone0 {
+  color: #44546f;
+  border-color: #8590a2;
+  background: #f7f8f9;
+}
+
+.pm-board-page--jira .pm-jira-label--tone1 {
+  color: #206e4e;
+  border-color: #7ee2b8;
+  background: #dcfff1;
+}
+
+.pm-board-page--jira .pm-jira-label--tone2 {
+  color: #5e4db2;
+  border-color: #b8acf6;
+  background: #f3f0ff;
+}
+
+.pm-board-page--jira .pm-jira-label--tone3 {
+  color: #ae2e24;
+  border-color: #fd9891;
+  background: #ffeceb;
+}
+
+.pm-board-page--jira .pm-jira-label--tone4 {
+  color: #0055cc;
+  border-color: #85b8ff;
+  background: #e9f2ff;
+}
+
+.pm-board-page--jira .pm-jira-card__parent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.pm-board-page--jira .pm-jira-card__parent-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #626f86;
+  line-height: 1.2;
+}
+
+.pm-board-page--jira .pm-jira-card__parent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 2px 6px 2px 4px;
+  border: 1px solid #c0b6f2;
+  border-radius: 3px;
+  background: #fff;
+  color: #172b4d;
+}
+
+.pm-board-page--jira .pm-jira-card__parent-epic {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #6e5dc6;
+}
+
+.pm-board-page--jira .pm-jira-card__parent-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pm-board-page--jira .pm-jira-card__parent-caret {
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: #626f86;
+}
+
+.pm-board-page--jira .pm-jira-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pm-board-page--jira .pm-jira-card__meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pm-board-page--jira .pm-jira-type-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+
+.pm-board-page--jira .pm-jira-type-icon--task {
+  background: #4bce97;
+  clip-path: polygon(12% 0, 72% 0, 100% 28%, 100% 100%, 0 100%, 0 0);
+}
+
+.pm-board-page--jira .pm-jira-type-icon--task::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  width: 7px;
+  height: 4px;
+  border-left: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  transform: rotate(-45deg);
+}
+
+.pm-board-page--jira .pm-jira-type-icon--story {
+  background: #4bce97;
+  border-radius: 3px;
+}
+
+.pm-board-page--jira .pm-jira-type-icon--story::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: #fff;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.pm-board-page--jira .pm-jira-type-icon--bug {
+  background: #e34935;
+  border-radius: 50%;
+}
+
+.pm-board-page--jira .pm-jira-type-icon--bug::after {
+  content: "!";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pm-board-page--jira .pm-jira-card__key {
+  font-size: 12px;
+  font-weight: 600;
+  color: #44546f;
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-board-page--jira .pm-jira-priority-icon {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  position: relative;
+}
+
+.pm-board-page--jira .pm-jira-priority-icon--p0::before,
+.pm-board-page--jira .pm-jira-priority-icon--p0::after,
+.pm-board-page--jira .pm-jira-priority-icon--p1::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid #cf1322;
+  transform: translateX(-50%);
+}
+
+.pm-board-page--jira .pm-jira-priority-icon--p0::before {
+  top: 0;
+}
+
+.pm-board-page--jira .pm-jira-priority-icon--p0::after {
+  top: 5px;
+}
+
+.pm-board-page--jira .pm-jira-priority-icon--p1::before {
+  top: 3px;
+}
+
+.pm-board-page--jira .pm-jira-priority-icon--p2::before,
+.pm-board-page--jira .pm-jira-priority-icon--p2::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  height: 2px;
+  border-radius: 1px;
+  background: #fa8c16;
+}
+
+.pm-board-page--jira .pm-jira-priority-icon--p2::before {
+  top: 3px;
+}
+
+.pm-board-page--jira .pm-jira-priority-icon--p2::after {
+  top: 7px;
+}
+
+.pm-board-page--jira .pm-jira-priority-icon--p3::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #1677ff;
+  transform: translateX(-50%);
+}
+
+.pm-board-page--jira .pm-jira-card__avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #dfe1e6;
+  color: #172b4d;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.pm-board-page--jira .pm-jira-card__needs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #44546f;
+}
+
+.pm-board-page--jira .pm-jira-card__needs-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pm-board-page--jira .pm-jira-card__needs-icon > span {
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 4px solid #0c66e4;
+}
+
+.pm-board-page--jira .pm-jira-card__needs-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pm-board-page--jira .pm-jira-card__needs-info {
+  color: #0c66e4;
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+
+.pm-board-page--jira .pm-jira-card__actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  margin: 0;
+  margin-left: auto;
+  gap: 0;
+}
+
+.pm-board-page--jira .pm-jira-card__actions .ant-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: #44546f;
+}
+
+.pm-board-page--jira .pm-jira-card__actions .ant-btn-dangerous {
+  color: var(--ant-color-error);
+}
+
+html[data-console-theme="dark"] .pm-board-page--jira .pm-board-column {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+html[data-console-theme="dark"] .pm-board-page--jira .pm-board-column.is-drop-target {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-column__head,
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__title {
+  color: var(--ant-color-text);
+}
+
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card,
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__rail {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__body {
+  background: var(--ant-color-bg-container);
+  border-color: var(--ant-color-border-secondary);
+  box-shadow: none;
+}
+
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-label,
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__parent-pill {
+  background: transparent;
+  color: var(--ant-color-text-secondary);
+}
+
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__key,
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__parent-label,
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__needs-text,
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__actions .ant-btn,
+html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-column__foot .ant-btn {
+  color: var(--ant-color-text-secondary);
+}
+
 .pm-board-columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -9616,6 +10121,18 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   background: var(--ant-color-fill-quaternary, rgba(0, 0, 0, 0.02));
   border: 1px solid var(--ant-color-border-secondary);
   overflow: hidden;
+  /* Jira 投放区背景：350ms · cubic-bezier(0.15, 1, 0.3, 1)（atlaskit easeInOut / medium） */
+  transition:
+    border-color 350ms cubic-bezier(0.15, 1, 0.3, 1),
+    box-shadow 350ms cubic-bezier(0.15, 1, 0.3, 1),
+    background-color 350ms cubic-bezier(0.15, 1, 0.3, 1);
+}
+
+/* 未释放：目标泳道「可吸入」态 */
+.pm-board-column.is-drop-target {
+  border-color: color-mix(in srgb, var(--ant-color-primary) 55%, var(--ant-color-border-secondary));
+  background: color-mix(in srgb, var(--ant-color-primary) 6%, var(--ant-color-fill-quaternary, rgba(0, 0, 0, 0.02)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ant-color-primary) 22%, transparent);
 }
 
 .pm-board-column__head {
@@ -9625,6 +10142,10 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   padding: 12px 14px;
   font-weight: 600;
   font-size: 13px;
+}
+
+.pm-board-column.is-drop-target .pm-board-column__head {
+  color: var(--ant-color-primary);
 }
 
 .pm-board-column__head em {
@@ -9641,7 +10162,8 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   padding: 0 10px 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  /* 禁止 gap：@hello-pangea/dnd 量尺寸不含 gap，会导致落点下标/占位永远偏到列尾 */
+  gap: 0;
   position: relative;
 }
 
@@ -9663,6 +10185,64 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   border-top: 1px solid var(--ant-color-border-secondary);
 }
 
+/*
+ * 库 placeholder 只负责撑开滚动高度，DOM 永远在列尾——不能当插入指示器。
+ * 「放这里」改由 .pm-board-insert-slot 叠在被挤开的布局空档上。
+ */
+.pm-board-column__body > [data-rfd-placeholder-context-id] {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  visibility: hidden;
+  transition:
+    height 0.1s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.1s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.pm-board-insert-slot {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  z-index: 2;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1.5px dashed color-mix(in srgb, var(--ant-color-primary) 70%, transparent);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ant-color-primary) 14%, transparent),
+      color-mix(in srgb, var(--ant-color-primary) 6%, transparent)
+    );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ant-color-primary) 12%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  margin: 0;
+}
+
+.pm-board-insert-slot[hidden] {
+  display: none !important;
+}
+
+.pm-board-insert-slot span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ant-color-primary);
+  animation: pm-drop-slot-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes pm-drop-slot-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .pm-task-card {
   /* 外层只承接库的位移 transform；视觉与倾斜在 __tilt，松手回正才不会和落点动画抢同一条 transform */
   padding: 0;
@@ -9670,6 +10250,8 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   background: transparent;
   box-shadow: none;
   cursor: grab;
+  /* 用 margin 代替父级 gap，供 dnd 正确计量插入位置 */
+  margin: 0 0 8px;
 }
 
 .pm-task-card__tilt {
@@ -9679,9 +10261,10 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   box-shadow: var(--console-elevation-1);
   border: 1px solid transparent;
   transform: rotate(0deg);
+  transform-origin: 50% 50%;
   transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease;
+    box-shadow 0.18s ease,
+    border-color 0.16s ease;
 }
 
 .pm-task-card.is-dragging .pm-task-card__tilt {
@@ -9689,19 +10272,56 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   opacity: 1;
 }
 
-/* 拖起默认向右倾；悬停到更左泳道时改向左倾。松手去掉 class 后 0.3s 缓回正 */
+/* 悬停在可投放泳道上：卡片略收，提示即将被吸入 */
+.pm-task-card.is-dragging.is-over-target .pm-task-card__tilt {
+  border-color: color-mix(in srgb, var(--ant-color-primary) 45%, transparent);
+  box-shadow:
+    var(--console-elevation-2, 0 8px 24px rgba(15, 23, 42, 0.18)),
+    0 0 0 1px color-mix(in srgb, var(--ant-color-primary) 28%, transparent);
+}
+
+.pm-task-card.is-dragging.is-over-target.is-tilted-left .pm-task-card__tilt {
+  transform: rotate(-2.5deg) scale(0.97);
+}
+
+.pm-task-card.is-dragging.is-over-target.is-tilted-right .pm-task-card__tilt {
+  transform: rotate(2.5deg) scale(0.97);
+}
+
+/* 拖起倾斜：只在「进入倾斜」时过渡；松手摘 class 必须瞬间回正，避免 transform transitionend 冒泡干扰库收尾 */
 .pm-task-card.is-tilted-left .pm-task-card__tilt {
   transform: rotate(-2.5deg);
   transition:
     transform 0.14s ease-out,
-    box-shadow 0.22s ease;
+    box-shadow 0.18s ease,
+    border-color 0.16s ease;
 }
 
 .pm-task-card.is-tilted-right .pm-task-card__tilt {
   transform: rotate(2.5deg);
   transition:
     transform 0.14s ease-out,
-    box-shadow 0.22s ease;
+    box-shadow 0.18s ease,
+    border-color 0.16s ease;
+}
+
+.pm-task-card.is-drop-animating .pm-task-card__tilt {
+  transition: none;
+  transform: none;
+}
+
+/* Jira post-move flash：700ms · cubic-bezier(0.25, 0.1, 0.25, 1) · color.background.selected */
+@keyframes pm-jira-post-move-flash {
+  0% {
+    background-color: color-mix(in srgb, var(--ant-color-primary) 18%, var(--ant-color-bg-container));
+  }
+  100% {
+    background-color: var(--ant-color-bg-container);
+  }
+}
+
+.pm-task-card.is-post-move-flash .pm-task-card__tilt {
+  animation: pm-jira-post-move-flash 700ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -9710,6 +10330,16 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   .pm-task-card.is-tilted-right .pm-task-card__tilt {
     transition: none;
     transform: none;
+  }
+
+  .pm-board-insert-slot span,
+  .pm-task-card.is-post-move-flash .pm-task-card__tilt {
+    animation: none;
+  }
+
+  .pm-board-column,
+  .pm-board-column__body > [data-rfd-placeholder-context-id] {
+    transition: none !important;
   }
 }
 

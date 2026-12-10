@@ -31,7 +31,7 @@ export const MENU_PAGES = [
   { path: "/pm/projects", label: "项目列表" },
   { path: "/pm/gantt", label: "进度总览" },
   { path: "/pm/overview", label: "项目概览" },
-  { path: "/pm/board", label: "看板" },
+  { path: "/pm/board-jira", label: "看板" },
   { path: "/pm/weekly", label: "个人周报" },
   { path: "/charts/keyboard", label: "键盘图" },
   { path: "/charts/line", label: "折线图" },

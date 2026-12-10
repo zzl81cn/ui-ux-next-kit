@@ -480,7 +480,7 @@ export function PmProjectsPage() {
       render: (_, row) =>
         row.rowType === "group" ? null : (
           <Space className="console-row-actions" size={16}>
-            <Button type="link" size="small" onClick={() => navigate(`/pm/board?id=${encodeURIComponent(row.id)}`)}>
+            <Button type="link" size="small" onClick={() => navigate(`/pm/board-jira?id=${encodeURIComponent(row.id)}`)}>
               看板
             </Button>
             <Button type="link" size="small" onClick={() => navigate(`/pm/weekly?id=${encodeURIComponent(row.id)}`)}>

@@ -38,6 +38,8 @@ const LOCKED = new Set([
   "/pm/projects",
   "/pm/gantt",
   "/pm/board",
+  "/pm/board-dndkit",
+  "/pm/board-jira",
   "/pm/weekly",
   "/charts/keyboard",
   "/charts/line",

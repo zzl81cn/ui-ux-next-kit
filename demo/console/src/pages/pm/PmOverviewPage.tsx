@@ -178,7 +178,7 @@ export function PmOverviewPage() {
         <section className="pm-overview-card">
           <div className="pm-overview-card__head">
             <h2 className="pm-overview-card__title">近期任务</h2>
-            <Link to={`/pm/board${q}`}>全部看板</Link>
+            <Link to={`/pm/board-jira${q}`}>全部看板</Link>
           </div>
           {tasks.length === 0 ? (
             <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无任务" />

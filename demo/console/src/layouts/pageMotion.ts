@@ -30,7 +30,8 @@ const depth = (path: string) => path.split("/").filter(Boolean).length;
  */
 function pmMotionRank(path: string): number | null {
   if (path === "/pm/projects") return 0;
-  if (path === "/pm/overview" || path === "/pm/board") return 1;
+  if (path === "/pm/overview" || path === "/pm/board" || path === "/pm/board-dndkit" || path === "/pm/board-jira")
+    return 1;
   return null;
 }
 

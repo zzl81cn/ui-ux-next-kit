@@ -2,7 +2,7 @@ import { Button, Form, Input, Space, Typography, message, type InputRef } from "
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import feishuMark from "../assets/feishu-logo.png";
-import { PRODUCT_LOGO, PRODUCT_NAME } from "../brand";
+import { PRODUCT_LOGO, PRODUCT_LOGO_INK, PRODUCT_NAME } from "../brand";
 import { BootSplash } from "../components/BootSplash";
 import { loadCaptchaSettings } from "../lib/consolePrefs";
 import { useSiteBrand } from "../lib/siteBrand";
@@ -185,6 +185,10 @@ export function LoginPage() {
     }
   }
 
+  // 试用墨底白栅：默认导航标或未配置时用 ink；自传 Logo 仍跟品牌配置
+  const loginLogo =
+    brand.logo_url && brand.logo_url !== PRODUCT_LOGO ? brand.logo_url : PRODUCT_LOGO_INK;
+
   return (
     <div className={fxReady ? "console-login is-fx-ready" : "console-login"}>
       {fxReady ? (
@@ -210,11 +214,11 @@ export function LoginPage() {
         </div>
       ) : null}
       <div className="console-login-card" ref={cardRef} onMouseMove={trackPointer} onMouseLeave={leavePointer}>
-        {brand.logo_url ? (
-          <img src={brand.logo_url} alt={brand.site_name || PRODUCT_NAME} style={{ height: 40, width: "auto" }} />
-        ) : (
-          <img src={PRODUCT_LOGO} alt={PRODUCT_NAME} style={{ height: 40, width: 40, display: "block" }} />
-        )}
+        <img
+          src={loginLogo}
+          alt={brand.site_name || PRODUCT_NAME}
+          style={{ height: 40, width: "auto", display: "block", borderRadius: 8 }}
+        />
         <Typography.Title level={3} className="console-login-title">
           <span className="console-login-title__text">{brand.site_name || PRODUCT_NAME}</span>
           {brand.site_tag ? <span className="console-brand-tag">{brand.site_tag}</span> : null}

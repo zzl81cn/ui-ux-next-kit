@@ -22,6 +22,8 @@ import { LoginPage } from "./pages/LoginPage";
 import { MenusPage } from "./pages/MenusPage";
 import { MissingPage } from "./pages/MissingPage";
 import { PermissionsPage } from "./pages/PermissionsPage";
+import { PmBoardDndKitPage } from "./pages/pm/PmBoardDndKitPage";
+import { PmBoardJiraPage } from "./pages/pm/PmBoardJiraPage";
 import { PmBoardPage } from "./pages/pm/PmBoardPage";
 import { PmGanttPage } from "./pages/pm/PmGanttPage";
 import { PmOverviewPage } from "./pages/pm/PmOverviewPage";
@@ -60,6 +62,8 @@ export function App() {
               <Route path="/pm/gantt" element={<PmGanttPage />} />
               <Route path="/pm/overview" element={<PmOverviewPage />} />
               <Route path="/pm/board" element={<PmBoardPage />} />
+              <Route path="/pm/board-dndkit" element={<PmBoardDndKitPage />} />
+              <Route path="/pm/board-jira" element={<PmBoardJiraPage />} />
               <Route path="/pm/weekly" element={<PmWeeklyPage />} />
               <Route path="/charts" element={<Navigate to="/charts/keyboard" replace />} />
               <Route path="/charts/keyboard" element={<ChartsKeyboardPage />} />

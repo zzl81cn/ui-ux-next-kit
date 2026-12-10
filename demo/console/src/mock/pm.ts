@@ -36,6 +36,8 @@ export const PM_DEMO_CREATOR = "演示-安然";
 
 export type PmTaskPriority = "P0" | "P1" | "P2" | "P3";
 export type PmStaffScope = "team" | "company";
+/** Jira 主题卡片用的工作项类型 */
+export type PmIssueType = "task" | "story" | "bug";
 export type PmTaskAttachment = { id: string; name: string; size: number; mime: string };
 export type PmTaskNote = { id: string; text: string; author: string; createdAt: string };
 
@@ -54,6 +56,16 @@ export type PmTask = {
   attachments?: PmTaskAttachment[];
   /** 本机备注（「更多」抽屉）；随 demo-pm-tasks 持久化 */
   notes?: PmTaskNote[];
+  /** Jira 主题：彩色标签 */
+  labels?: string[];
+  /** Jira 主题：父级 Epic / 主题名（优先于里程碑展示） */
+  parentTitle?: string;
+  /** Jira 主题：工作项类型图标 */
+  issueType?: PmIssueType;
+  /** Jira 主题：展示用短 Key，如 RTSM-5；缺省时由 id 推导 */
+  issueKey?: string;
+  /** Jira 主题：卡片底部 Needs input 条 */
+  needsInput?: boolean;
 };
 
 export type PmWeekly = {
@@ -212,6 +224,35 @@ export const PM_TASK_PRIORITY_LABEL: Record<PmTaskPriority, string> = {
   P2: "P2 - 中",
   P3: "P3 - 低",
 };
+
+export const PM_ISSUE_TYPE_LABEL: Record<PmIssueType, string> = {
+  task: "Task",
+  story: "Story",
+  bug: "Bug",
+};
+
+/** 看板卡片上的短 Key：优先 issueKey，否则取 id 末段 */
+export function formatPmIssueKey(task: Pick<PmTask, "id" | "issueKey">) {
+  if (task.issueKey?.trim()) return task.issueKey.trim();
+  const parts = task.id.split("-");
+  const tail = parts[parts.length - 1] ?? task.id;
+  return `TASK-${Number(tail) || tail}`;
+}
+
+export function resolvePmParentTitle(
+  task: Pick<PmTask, "projectId" | "milestoneId" | "parentTitle">,
+): string | undefined {
+  if (task.parentTitle?.trim()) return task.parentTitle.trim();
+  if (!task.milestoneId) return undefined;
+  return getProjectMilestones(task.projectId).find((m) => m.id === task.milestoneId)?.label;
+}
+
+/** 标签色板索引（稳定哈希） */
+export function labelToneIndex(label: string, toneCount = 5) {
+  let h = 0;
+  for (let i = 0; i < label.length; i += 1) h = (h * 31 + label.charCodeAt(i)) >>> 0;
+  return h % toneCount;
+}
 
 export function comparePersonName(a: string, b: string) {
   return a.localeCompare(b, "zh-Hans-CN");
@@ -406,6 +447,11 @@ const SEED_TASKS: PmTask[] = [
     end: "2026-12-31",
     priority: "P1",
     description: "覆盖核算下载主链路与失败重试告警。",
+    labels: ["ops", "backend", "alert"],
+    parentTitle: "流程运维稳态",
+    issueType: "task",
+    issueKey: "FLOW-9",
+    needsInput: true,
   },
   {
     id: "T-20261201-0010",
@@ -415,6 +461,11 @@ const SEED_TASKS: PmTask[] = [
     assignee: "演示-北辰",
     start: "2026-12-01",
     end: "2026-12-15",
+    priority: "P2",
+    labels: ["backend", "validation"],
+    parentTitle: "流程运维稳态",
+    issueType: "story",
+    issueKey: "FLOW-10",
   },
   {
     id: "T-20261120-0001",
@@ -424,6 +475,10 @@ const SEED_TASKS: PmTask[] = [
     assignee: "演示-北辰",
     start: "2026-11-20",
     end: "2026-11-27",
+    priority: "P3",
+    labels: ["report"],
+    issueType: "task",
+    issueKey: "FLOW-1",
   },
   {
     id: "T-20261202-0003",
@@ -435,6 +490,10 @@ const SEED_TASKS: PmTask[] = [
     end: "2026-12-10",
     priority: "P0",
     milestoneId: "PRJ-2026-028-ms-2",
+    labels: ["catalog", "bugfix"],
+    issueType: "bug",
+    issueKey: "OPS-3",
+    needsInput: true,
   },
   {
     id: "T-20261203-0001",
@@ -444,6 +503,11 @@ const SEED_TASKS: PmTask[] = [
     assignee: "演示-安然",
     start: "2026-12-08",
     end: "2026-12-12",
+    priority: "P1",
+    labels: ["qa", "release"],
+    parentTitle: "分类上架闭环",
+    issueType: "task",
+    issueKey: "OPS-1",
   },
   {
     id: "T-20261201-0020",
@@ -453,6 +517,11 @@ const SEED_TASKS: PmTask[] = [
     assignee: "演示-成渝",
     start: "2026-12-01",
     end: "2026-12-20",
+    priority: "P2",
+    labels: ["poc", "orchestration"],
+    parentTitle: "编排能力预研",
+    issueType: "story",
+    issueKey: "ORCH-20",
   },
   {
     id: "T-20261204-0002",
@@ -462,6 +531,11 @@ const SEED_TASKS: PmTask[] = [
     assignee: "演示-飞白",
     start: "2026-12-04",
     end: "2026-12-18",
+    priority: "P1",
+    labels: ["security", "collab"],
+    parentTitle: "协作权限治理",
+    issueType: "task",
+    issueKey: "COL-2",
   },
 ];
 
@@ -510,8 +584,11 @@ const PROJECTS_KEY = "demo-pm-projects";
 export type PmBoardOrderStore = Record<string, Partial<Record<PmTaskStatus, string[]>>>;
 
 const listeners = new Set<() => void>();
+/** 廉价快照：避免 getSnapshot 里 JSON.stringify 全量任务拖垮 onDragEnd（会卡住落位动画开场） */
+let pmRevision = 0;
 
 function emit() {
+  pmRevision += 1;
   listeners.forEach((fn) => fn());
 }
 
@@ -538,14 +615,46 @@ function writeJson(key: string, value: unknown) {
   }
 }
 
-let tasks: PmTask[] = readJson(TASKS_KEY, SEED_TASKS);
+/** 把种子里的 Jira 展示字段补进已持久化任务（不覆盖用户已填值） */
+function mergeSeedJiraFields(list: PmTask[]): PmTask[] {
+  const byId = new Map(SEED_TASKS.map((t) => [t.id, t]));
+  let changed = false;
+  const next = list.map((task) => {
+    const seed = byId.get(task.id);
+    if (!seed) return task;
+    const patch: Partial<PmTask> = {};
+    if (task.labels === undefined && seed.labels) patch.labels = seed.labels;
+    if (task.parentTitle === undefined && seed.parentTitle) patch.parentTitle = seed.parentTitle;
+    if (task.issueType === undefined && seed.issueType) patch.issueType = seed.issueType;
+    if (task.issueKey === undefined && seed.issueKey) patch.issueKey = seed.issueKey;
+    if (task.needsInput === undefined && seed.needsInput !== undefined) patch.needsInput = seed.needsInput;
+    if (Object.keys(patch).length === 0) return task;
+    changed = true;
+    return { ...task, ...patch };
+  });
+  return changed ? next : list;
+}
+
+const loadedTasks = readJson(TASKS_KEY, SEED_TASKS);
+let tasks: PmTask[] = mergeSeedJiraFields(loadedTasks);
+if (tasks !== loadedTasks) {
+  writeJson(TASKS_KEY, tasks);
+}
 let boardOrder: PmBoardOrderStore = readJson(BOARD_ORDER_KEY, {} as PmBoardOrderStore);
 let weeklies: PmWeekly[] = readJson(WEEKLY_KEY, SEED_WEEKLIES);
 let customProjects: PmProject[] = readJson(PROJECTS_KEY, [] as PmProject[]);
 
-function persistBoardOrder() {
+function persistBoardOrder(shouldEmit = true) {
   writeJson(BOARD_ORDER_KEY, boardOrder);
-  emit();
+  if (shouldEmit) emit();
+}
+
+function patchBoardColumnOrder(projectId: string, status: PmTaskStatus, ids: string[]) {
+  const prev = boardOrder[projectId] ?? {};
+  boardOrder = {
+    ...boardOrder,
+    [projectId]: { ...prev, [status]: ids.slice() },
+  };
 }
 
 export function getBoardColumnOrder(projectId: string, status: PmTaskStatus): string[] {
@@ -553,16 +662,16 @@ export function getBoardColumnOrder(projectId: string, status: PmTaskStatus): st
 }
 
 export function setBoardColumnOrder(projectId: string, status: PmTaskStatus, ids: string[]) {
-  const prev = boardOrder[projectId] ?? {};
-  boardOrder = {
-    ...boardOrder,
-    [projectId]: { ...prev, [status]: ids.slice() },
-  };
+  patchBoardColumnOrder(projectId, status, ids);
   persistBoardOrder();
 }
 
-/** 以该列「项目内全部该状态任务 id」为真源，清理/补齐映射并返回规范化 id[] */
-export function ensureBoardColumnOrder(projectId: string, status: PmTaskStatus, taskIdsInColumn: string[]): string[] {
+/** 纯计算列序（不写 storage / 不 emit），供渲染期使用 */
+export function resolveBoardColumnOrder(
+  projectId: string,
+  status: PmTaskStatus,
+  taskIdsInColumn: string[],
+): string[] {
   const allowed = new Set(taskIdsInColumn);
   const stored = getBoardColumnOrder(projectId, status);
   const raw: string[] = [];
@@ -573,7 +682,12 @@ export function ensureBoardColumnOrder(projectId: string, status: PmTaskStatus, 
     raw.push(id);
   }
   const missing = taskIdsInColumn.filter((id) => !seen.has(id));
-  const next = [...raw, ...missing];
+  return [...raw, ...missing];
+}
+
+/** 以该列「项目内全部该状态任务 id」为真源，清理/补齐映射并返回规范化 id[] */
+export function ensureBoardColumnOrder(projectId: string, status: PmTaskStatus, taskIdsInColumn: string[]): string[] {
+  const next = resolveBoardColumnOrder(projectId, status, taskIdsInColumn);
   const prev = getBoardColumnOrder(projectId, status);
   if (prev.length !== next.length || prev.some((id, i) => id !== next[i])) {
     setBoardColumnOrder(projectId, status, next);
@@ -626,20 +740,31 @@ export function applyBoardDrag(input: {
     destVisibleAfter,
   } = input;
 
+  // 同一次松手只写盘 / emit 一次，避免多次 getSnapshot 与 localStorage 堵住落位动画开场
   if (sourceStatus === destStatus) {
-    const full = ensureBoardColumnOrder(
+    const full = resolveBoardColumnOrder(
       projectId,
       sourceStatus,
       getTasksByProject(projectId)
         .filter((t) => t.status === sourceStatus)
         .map((t) => t.id),
     );
-    const merged = mergeColumnOrder(full, sourceVisibleBefore, sourceVisibleAfter);
-    setBoardColumnOrder(projectId, sourceStatus, merged);
+    patchBoardColumnOrder(
+      projectId,
+      sourceStatus,
+      mergeColumnOrder(full, sourceVisibleBefore, sourceVisibleAfter),
+    );
+    persistBoardOrder();
     return;
   }
 
-  moveTask(movedId, destStatus);
+  const hit = tasks.find((t) => t.id === movedId);
+  if (hit && hit.status !== destStatus) {
+    const next = tasks.slice();
+    const idx = next.findIndex((t) => t.id === movedId);
+    if (idx >= 0) next[idx] = { ...hit, status: destStatus };
+    tasks = next;
+  }
 
   const sourceAll = getTasksByProject(projectId)
     .filter((t) => t.status === sourceStatus)
@@ -648,15 +773,22 @@ export function applyBoardDrag(input: {
     .filter((t) => t.status === destStatus)
     .map((t) => t.id);
 
-  const sourceFull = ensureBoardColumnOrder(projectId, sourceStatus, sourceAll);
-  const destFull = ensureBoardColumnOrder(projectId, destStatus, destAll).filter((id) => id !== movedId);
+  const sourceFull = resolveBoardColumnOrder(projectId, sourceStatus, sourceAll);
+  const destFull = resolveBoardColumnOrder(projectId, destStatus, destAll).filter((id) => id !== movedId);
 
-  setBoardColumnOrder(
+  patchBoardColumnOrder(
     projectId,
     sourceStatus,
     mergeColumnOrder(sourceFull, sourceVisibleBefore, sourceVisibleAfter),
   );
-  setBoardColumnOrder(projectId, destStatus, mergeColumnOrder(destFull, destVisibleBefore, destVisibleAfter));
+  patchBoardColumnOrder(
+    projectId,
+    destStatus,
+    mergeColumnOrder(destFull, destVisibleBefore, destVisibleAfter),
+  );
+
+  writeJson(TASKS_KEY, tasks);
+  persistBoardOrder();
 }
 
 const BOARD_COLUMN_STATUSES: PmTaskStatus[] = ["todo", "doing", "done"];
@@ -697,7 +829,7 @@ export function getProject(id: string | null | undefined) {
 }
 
 export function getPmRevision() {
-  return JSON.stringify({ projects: customProjects, tasks, weeklies });
+  return String(pmRevision);
 }
 
 export function nextProjectId(date = new Date()) {

@@ -1,8 +1,9 @@
 import { DeleteOutlined, InboxOutlined, PaperClipOutlined } from "@ant-design/icons";
-import { Button, DatePicker, Form, Input, Modal, Radio, Select, message, type InputRef } from "antd";
+import { Button, Checkbox, DatePicker, Form, Input, Modal, Radio, Select, message, type InputRef } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
 import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import {
+  PM_ISSUE_TYPE_LABEL,
   PM_OWNERS,
   PM_TASK_PRIORITY_LABEL,
   PM_TASK_STATUS_LABEL,
@@ -11,6 +12,7 @@ import {
   getProjectMilestones,
   sortPersonOptions,
   updateTask,
+  type PmIssueType,
   type PmStaffScope,
   type PmTask,
   type PmTaskAttachment,
@@ -33,6 +35,11 @@ type FormValues = {
   assignee: string;
   description?: string;
   milestoneId?: string;
+  labels?: string[];
+  parentTitle?: string;
+  issueType?: PmIssueType;
+  issueKey?: string;
+  needsInput?: boolean;
   range?: [Dayjs, Dayjs];
   targetStatus?: PmTaskStatus;
 };
@@ -90,6 +97,11 @@ export function PmTaskModal({
     label: PM_TASK_PRIORITY_LABEL[value],
   }));
 
+  const issueTypeOptions = (Object.keys(PM_ISSUE_TYPE_LABEL) as PmIssueType[]).map((value) => ({
+    value,
+    label: PM_ISSUE_TYPE_LABEL[value],
+  }));
+
   const milestoneOptions = useMemo(() => {
     const rows = getProjectMilestones(projectId).map((m) => ({ value: m.id, label: m.label }));
     return [{ value: "", label: "不关联" }, ...rows];
@@ -111,6 +123,11 @@ export function PmTaskModal({
         assignee: undefined,
         description: "",
         milestoneId: "",
+        labels: [],
+        parentTitle: "",
+        issueType: "task",
+        issueKey: "",
+        needsInput: false,
         range: [dayjs(), dayjs()],
       });
       return;
@@ -130,6 +147,11 @@ export function PmTaskModal({
       assignee: task.assignee,
       description: task.description ?? "",
       milestoneId: task.milestoneId ?? "",
+      labels: task.labels ?? [],
+      parentTitle: task.parentTitle ?? "",
+      issueType: task.issueType ?? "task",
+      issueKey: task.issueKey ?? "",
+      needsInput: Boolean(task.needsInput),
       range: [start, end],
       ...(mode === "copy" ? { targetStatus: "todo" as PmTaskStatus } : {}),
     });
@@ -142,6 +164,14 @@ export function PmTaskModal({
       if (!startDay || !endDay) return;
       const start = startDay.format("YYYY-MM-DD");
       const end = endDay.format("YYYY-MM-DD");
+      const labels = (v.labels ?? []).map((x) => x.trim()).filter(Boolean);
+      const jiraFields = {
+        labels: labels.length ? labels : undefined,
+        parentTitle: v.parentTitle?.trim() || undefined,
+        issueType: v.issueType ?? "task",
+        issueKey: v.issueKey?.trim() || undefined,
+        needsInput: Boolean(v.needsInput),
+      };
       if (mode === "edit" && task) {
         const next: PmTask = {
           ...task,
@@ -154,6 +184,7 @@ export function PmTaskModal({
           start,
           end,
           attachments,
+          ...jiraFields,
         };
         updateTask(next);
         message.success("已保存");
@@ -172,6 +203,7 @@ export function PmTaskModal({
           start,
           end,
           attachments,
+          ...jiraFields,
         });
         message.success(mode === "copy" ? "已复制添加" : "已添加任务");
         onDone?.(created);
@@ -256,6 +288,26 @@ export function PmTaskModal({
 
         <Form.Item name="priority" label="优先级">
           <Select allowClear placeholder="请选择" options={priorityOptions} />
+        </Form.Item>
+
+        <Form.Item name="issueType" label="工作项类型" initialValue="task">
+          <Select options={issueTypeOptions} />
+        </Form.Item>
+
+        <Form.Item name="issueKey" label="Issue Key">
+          <Input placeholder="如 FLOW-9（可选，Jira 主题卡片展示）" maxLength={24} />
+        </Form.Item>
+
+        <Form.Item name="labels" label="标签">
+          <Select mode="tags" placeholder="输入后回车添加" tokenSeparators={[","]} />
+        </Form.Item>
+
+        <Form.Item name="parentTitle" label="Parent">
+          <Input placeholder="父级 Epic / 主题名（Jira 主题卡片）" maxLength={80} />
+        </Form.Item>
+
+        <Form.Item name="needsInput" valuePropName="checked">
+          <Checkbox>Needs input（进行中等待输入）</Checkbox>
         </Form.Item>
 
         <Form.Item name="staffScope" label="人员范围" initialValue="team">

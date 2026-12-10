@@ -1,0 +1,56 @@
+---
+description: PM 看板拖拽手感（对标 Jira）；改看板 DnD / 列序 / 落点反馈时必读
+globs: "**/pm/**/*Board*.{tsx,ts},**/pmBoard*.{ts,tsx},**/PmBoard*.{tsx,ts}"
+alwaysApply: false
+---
+
+# PM 看板拖拽手感（对标 Jira）
+
+目标：**无限接近 Jira 看板**——拖着走时目标列卡片持续让位；**松手瞬间**卡片已在目标队列指定位置，**禁止**在释放点悬空停顿再跳入。
+
+套件为 kit + showcase：两套引擎并联对比（工具条切换），**产品手感以 `@dnd-kit` 为准**；`hello-pangea/dnd` 仅作对照，其「先落位动画再 onDragEnd」的架构天然有收尾闸门，不要再堆强制收尾 / 藏飞行层来硬拧成 Jira。
+
+| 路由 | 引擎 | 定位 |
+| --- | --- | --- |
+| `#/pm/board` | `@hello-pangea/dnd` | 对照：库默认落位动画后再写数据 |
+| `#/pm/board-dndkit` | `@dnd-kit` | **主推手感**：拖中让位 · 松手即写入 |
+
+数据仍共用：`demo-pm-tasks` + `demo-pm-board-order`（列序与任务分家）、`applyBoardDrag`。
+
+## 主推（@dnd-kit）硬规则
+
+1. **拖中让位**：用本地 `draftItems`（列 → id[]）在 `onDragOver` 里即时跨列/同列重排；`SortableContext` + `verticalListSortingStrategy` 负责位移过渡。不要只靠静态「放这里」文案槽冒充落点。
+2. **松手零停顿**：
+   - `DragOverlay` 用 **200ms** 落位滑入槽位（`cubic-bezier(0.2, 0, 0, 1)`），`sideEffects` 让原位在动画期间保持透明。数据仍先写入，动画只负责视觉，不挡 `onDragEnd`。
+   - 被拖原卡拖拽中 `opacity: 0`，且 `transition` 在 `isDragging` 时关掉，避免松手「缓回旧位」。
+   - `draftItems` 用 **ref 同步镜像**（`draftItemsRef`），`onDragEnd` 读 ref，避免读到未 commit 的旧 state。
+   - **`flushSync`：先 `applyBoardDrag`，再清 `activeId` / draft**。禁止先清 draft 再写 store（会先闪回旧序再跳到新序，体感即「原地停一下」）。
+3. **落点示意**：dnd-kit 方案**不要**加「放这里」虚线槽；让位本身即反馈。泳道 `is-drop-target` 高亮可保留。
+4. **测量**：列 body **禁止 `gap`**，卡片间距用 `margin`（与 pangea 同源坑：gap 会搞乱插入下标）。
+5. **性能**：拖拽中避免整板无意义 `setState`（应用 ref + 必要的 draft 更新）；`getPmRevision` 等订阅快照保持廉价（计数器），禁止在 getSnapshot 里全量 `JSON.stringify`。
+6. **无障碍 / 减弱动效**：`prefers-reduced-motion` 时关掉落点闪烁；让位与即时写入仍保留。
+7. **对齐 Jira（Atlassian Pragmatic DnD 设计规范，驱动现网 Jira）**，主推方案按下面参数，不要另起一套时长：
+
+| 项 | Jira 参数 | 本方案 |
+| --- | --- | --- |
+| 卡片预览旋转 | **不旋转**（Trello 才是 4°） | overlay 不倾斜 |
+| 抓取点 | 从抓住的位置拖，卡片不额外偏移 | overlay 跟指针 |
+| 让路 | 列表项位移约 **200ms** `cubic-bezier(0.2, 0, 0, 1)` | 非拖拽卡 `transform 200ms` 同曲线 |
+| 投放列背景 | **350ms** `cubic-bezier(0.15, 1, 0.3, 1)` | `.is-drop-target` |
+| 松手 | **乐观更新，立刻落位**（禁止先播完落位再改数据） | `flushSync` 先写 store；跟手层再 **200ms** `cubic-bezier(0.2, 0, 0, 1)` 滑入该槽。禁止改回 `0.33–0.55s` 闸门 |
+| 落点确认 | 背景闪 **700ms** `cubic-bezier(0.25, 0.1, 0.25, 1)`，色为 selected | `.is-post-move-flash` |
+| 原卡透明度 | 规范写原卡留在原地并 `opacity: 0.4` | 看板用「让位 + overlay」，原位节点保持 `opacity: 0`，避免和预览叠成双影 |
+
+来源：[Atlassian Pragmatic drag and drop · Design guidelines](https://atlassian.design/components/pragmatic-drag-and-drop/design-guidelines)。
+
+## 对照（hello-pangea）约束
+
+- 保持库默认落位动画与 `onDragEnd` 时序；**不要**再引入：强制 `onTransitionEnd`、落位中 `visibility:hidden`、为「消灭停顿」而 `flushSync` 抢帧。
+- 可保留：margin 代 gap、倾斜在内层、命令式「放这里」叠在挤开空档（库 placeholder 在 DOM 末尾，不能当插入指示器）、批量 persist。
+
+## 验收（手感）
+
+- [ ] dnd-kit：拖入目标列时，已有卡片持续让出插入缝（无「放这里」文案亦可感知落点）
+- [ ] dnd-kit：松手后卡片**不**在释放点停顿，下一帧已在目标列指定下标
+- [ ] 两套路由可切换、共用同一项目数据；刷新后状态与列序仍在
+- [ ] 编辑/复制/删除/更多按钮阻拖；删除走 `DangerConfirm`

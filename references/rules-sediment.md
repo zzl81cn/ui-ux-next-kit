@@ -5,7 +5,7 @@
 | A Token | 颜色/间距/圆角只用 Token | Stylelint `color-no-hex`、`declaration-no-important` |
 | 推荐栈 | 实施时复制 `frontend-stack.mdc` 和 `figma-handoff.mdc` 到目标 `.cursor/rules/`。前者锁版本和 antd 6 API，并写明 UI、UX 规范未尽事宜严格按照 antd 的规范实现。后者预防把 Arco 硬套成代码 | 范本 `pnpm verify:console-antd`；新项目拷扫描脚本后改目录 |
 | B 组件 | 桌面列表只用一套 DataTable，筛选只用一套筛选条，操作列只用一套间距 | `no-restricted-imports` 禁桌面再引第二套 UI 库 |
-| 列表 | 筛选控件高 34px；**筛选卡默认不挂底部长 `hint`**（字段标签即可）；空状态文案说明是没数据还是筛选为空；满高表用剩余高度，不靠内容撑高反推；**新列表路由必须进壳 `LOCKED`（`is-lock`）**，表卡高度塌了先查壳，不要再套 ProCard | 代码评审；路由对照 `LOCKED`；有条件再加 verify |
+| 列表 | 筛选控件高 34px；**筛选卡默认不挂底部长 `hint`**（字段标签即可）；空状态文案说明是没数据还是筛选为空；满高表用剩余高度，不靠内容撑高反推；**视口高 ≥ 900 才锁视口撑满**，&lt; 900 放弃撑满（表卡保底 ~420 / 表体 230）、内容区滚；**新列表路由必须进壳 `LOCKED`（`is-lock`）**，表卡高度塌了先查壳，不要再套 ProCard | 代码评审；路由对照 `LOCKED`；矮屏压到 &lt;900 验表卡仍在；有条件再加 verify |
 | 满高表 × 侧栏 | 侧栏只改 `collapsed`，内容区自然过渡；**禁止**侧栏动画期冻宽 / 藏 `.ant-table-measure-row` / 整表 / `is-sider-sliding` 伪装；`scroll.y` 不回写表体 `min-height`；筛选展开才用 `filterSlide` 错峰，侧栏收起不要照搬 | 对照 `public-components.md`「筛选列表 · 侧栏收起 / 展开 × 满高表」；参考 `JobsPage` + `ConsoleLayout` |
 | 表密度 | 行高跟 antd Table size（宽松 16 / 中等 12 / 紧凑 8）；**禁止**全局 CSS 写死表体纵向 padding；**禁止** `ConfigProvider` 把 `cellPaddingBlock` 与 `cellPaddingBlockMD` 写成同一值（否则宽松=中等） | `scripts/check-globals.sh`；对照 `public-components.md`「筛选列表 · 密度」、`frontend-stack.mdc`「Table 密度」 |
 | 概览 KPI | 顶栏「标签 + 大数字 + 单位胶囊」用 `SummaryCard`；数字 28px、`align-items: baseline`、单位胶囊 `translateY(1px)`；圆角/阴影走 `--console-radius-card` / `--console-elevation-1`，与筛选卡一致；勿页面私有再抄一套 | 对照 `public-components.md`「概览卡」；代码评审 |

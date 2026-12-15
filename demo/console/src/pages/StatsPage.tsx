@@ -1,7 +1,7 @@
 import { InfoCircleOutlined, QuestionCircleOutlined } from "@ant-design/icons";
 import { Alert, Button, Card, DatePicker, Drawer, Popconfirm, Radio, Select, Spin, Tooltip, Typography } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { DurationRing } from "../charts/DurationRing";
 import { TrendChart } from "../charts/TrendChart";
@@ -28,6 +28,7 @@ import {
 } from "../mock/stats";
 import { RATE_ROWS } from "../mock/data";
 import { sortRobotMembers, useRobots } from "../mock/robots";
+import { AlertTwinBreathCard } from "../components/AlertTwinBreathCard";
 import { ActivityPanel } from "./ActivityPanel";
 
 const DAYS_KEY = "demo-stats-days";
@@ -128,6 +129,78 @@ function RatePercent({ percent, grown, reduce, replayKey }: { percent: number; g
   );
 }
 
+/** 划过放大后右端最多外扩 6px：比例 = min(1.02, 1 + 6 ÷ 行宽)，宽卡片自动收小，不越出卡片内边距 */
+function useRateHoverScale() {
+  const [scale, setScale] = useState(1.02);
+  const observer = useRef<ResizeObserver | null>(null);
+  const ref = useCallback((el: HTMLDivElement | null) => {
+    observer.current?.disconnect();
+    observer.current = null;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    observer.current = new ResizeObserver(([entry]) => {
+      const width = entry?.contentRect.width ?? 0;
+      if (width > 0) setScale(Math.min(1.02, 1 + 6 / width));
+    });
+    observer.current.observe(el);
+  }, []);
+  return [ref, scale] as const;
+}
+
+/** 条目上浮 440ms，第 i 项延迟 200 + i × 55ms；播完再留 60ms 撤掉，免得 fill-mode both 压住悬停的 transform / opacity */
+function riseMs(count: number) {
+  return 200 + 440 + Math.max(0, count - 1) * 55 + 60;
+}
+
+/**
+ * 卡片自己的开跑开关：页面就绪（grown）且卡片滚进视口（底边留 40px）才开跑，首屏以外的卡片不在看不见的地方长完。
+ * 就绪后才开始观察：骨架比正文矮，挂载时就观察会把之后被正文挤出首屏的卡片误判成首屏。
+ * 观察的第一次回调就在视口里 = 首屏，跟页面同一刻开跑；之后滚进来的，补等一次图表延迟。
+ * rising：开跑后这段时间里卡片内的行 / 小卡播条目上浮，到点撤掉。
+ */
+function useGrowInView(grown: boolean, delayMs: number, animate: boolean, risingMs: number) {
+  const [el, setEl] = useState<HTMLElement | null>(null);
+  const [on, setOn] = useState(!animate);
+  const [rising, setRising] = useState(false);
+
+  useEffect(() => {
+    if (on || !grown || !el) return;
+    const start = () => {
+      setOn(true);
+      if (animate) setRising(true);
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      start();
+      return;
+    }
+    let first = true;
+    let timer = 0;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const firstCall = first;
+        first = false;
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        io.disconnect();
+        if (firstCall) start();
+        else timer = window.setTimeout(start, delayMs);
+      },
+      { rootMargin: "0px 0px -40px 0px" },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [on, grown, el, delayMs, animate]);
+
+  useEffect(() => {
+    if (!rising) return;
+    const timer = window.setTimeout(() => setRising(false), risingMs);
+    return () => window.clearTimeout(timer);
+  }, [rising, risingMs]);
+
+  return [setEl, on, rising] as const;
+}
+
 /** 7 天窗口的示例数，条目和 30 天相同，数字不同，用来看切窗口时条的过渡 */
 const RATE_ROWS_7 = [
   { name: "对账回写", rate: 0, ok: 0, fail: 2 },
@@ -176,6 +249,7 @@ export function StatsPage() {
   const bodyRef = useRef<HTMLDivElement>(null);
   const [rowsEnter, setRowsEnter] = useState(!seen && !reduce);
   useCardQueue(gridRef, loadMotion().cardGapMs);
+  const [ratesRef, rateHoverScale] = useRateHoverScale();
   const rates = useMemo(
     () =>
       [...(days <= 7 ? RATE_ROWS_7 : RATE_ROWS)]
@@ -192,6 +266,10 @@ export function StatsPage() {
   const runRecords = RUNNING_RECORDS[task];
 
   const chartDelay = reduce ? 0 : loadMotion().chartDelayMs;
+  const cardMotion = !seen && !reduce;
+  const [healthRef, healthOn, healthRising] = useGrowInView(grown, chartDelay, cardMotion, riseMs(3));
+  const [rateCardRef, ratesOn, ratesRising] = useGrowInView(grown, chartDelay, cardMotion, riseMs(rates.length));
+  const [storageRef, storageOn] = useGrowInView(grown, chartDelay, cardMotion, 0);
 
   // 数据到了（骨架换成内容，色条是空轨道）→ 再等「图表进场延迟」→ 开跑
   // 就绪后正文按行依次进场，只播一次；记下正文的实际高度给下次的骨架用
@@ -386,6 +464,36 @@ export function StatsPage() {
         </div>
         </section>
       </div>
+
+      <section className="stats-twin-breath-demo" aria-label="双角呼吸描边示范">
+        <div className="stats-twin-breath-demo__head">
+          <h2>
+            双角呼吸描边 <span className="stats-twin-breath-demo__en">Twin-Corner Breath</span>
+          </h2>
+          <p>对角底框 + 右上/左下半拍交替呼吸（只动 opacity）。告警 / 降级容器用。</p>
+        </div>
+        <div className="stats-twin-breath-demo__grid">
+          <AlertTwinBreathCard
+            tone="error"
+            title="成功率尖刺"
+            value="96.2%"
+            hint="近 1h 相对基线骤降"
+          />
+          <AlertTwinBreathCard
+            tone="warning"
+            title="服务降级"
+            value="checkout-api"
+            hint="探活降级 · 24h 可用率 97%"
+          />
+          <AlertTwinBreathCard
+            tone="error"
+            title="故障节点"
+            value="3"
+            hint="健康矩阵 · 待处理"
+          />
+        </div>
+      </section>
+
       <div className="stats-grid" ref={gridRef}>
         <article className="stats-card stats-current-card">
           <div className="stats-current__head">
@@ -472,7 +580,7 @@ export function StatsPage() {
               <SkelBody height={200} lines={5} />
             )}
           </article>
-          <div className="stats-health">
+          <div className="stats-health" ref={healthRef}>
             {(() => {
               const failTotal = FAIL_QUEUES.reduce((sum, row) => sum + row.failed, 0);
               const failNames = FAIL_QUEUES.filter((row) => row.failed > 0).map((row) => row.name);
@@ -484,7 +592,7 @@ export function StatsPage() {
                   label: "失败待处理",
                   icon: failTotal > 0 ? "#ec489918" : "#22c55e18",
                   bar: "#ec4899",
-                  value: failTotal > 0 ? <TweenNumber value={grown ? 3 : 0} /> : 0,
+                  value: failTotal > 0 ? <TweenNumber value={healthOn ? 3 : 0} /> : 0,
                   note: failTotal > 0 ? failNames.join("、") : "没有失败行",
                   to: failTo,
                   empty: true,
@@ -493,7 +601,7 @@ export function StatsPage() {
                   label: "排队中",
                   icon: "#3b82f618",
                   bar: "#3b82f6",
-                  value: <TweenNumber value={grown ? QUEUED_COUNT : 0} />,
+                  value: <TweenNumber value={healthOn ? QUEUED_COUNT : 0} />,
                   note: QUEUED_PENDING_EFFECT > 0 ? `另有 ${QUEUED_PENDING_EFFECT} 个待生效` : "等执行机领走",
                   to: QUEUE_PATH,
                 },
@@ -510,8 +618,8 @@ export function StatsPage() {
               return cards.map((card, index) => (
                 <article
                   key={card.label}
-                  className={[enter && grown ? "stats-item" : "", "stats-health-card"].filter(Boolean).join(" ")}
-                  style={enter && grown ? { animationDelay: `${200 + index * 55}ms` } : undefined}
+                  className={[healthRising ? "stats-rise" : "", "stats-health-card"].filter(Boolean).join(" ")}
+                  style={healthRising ? { animationDelay: `${200 + index * 55}ms` } : undefined}
                   role="link"
                   tabIndex={0}
                   onClick={() => navigate(card.to)}
@@ -534,7 +642,7 @@ export function StatsPage() {
                     ) : (
                       <i
                         className="stats-health-bar grow-bar"
-                        style={{ background: card.bar, width: grown ? (card.width ?? "100%") : 0, transitionDelay: `${index * 55}ms` }}
+                        style={{ background: card.bar, width: healthOn ? (card.width ?? "100%") : 0, transitionDelay: `${index * 55}ms` }}
                       />
                     )
                   ) : (
@@ -579,29 +687,29 @@ export function StatsPage() {
               <SkelBody height={168} lines={4} />
             )}
           </article>
-          <article className="stats-card">
+          <article className="stats-card" ref={rateCardRef}>
             <h2>各任务一次成功率</h2>
             {!ready ? (
               <SkelBody lines={5} />
             ) : rates.length === 0 ? (
               <p className="rate-empty">这段窗口没有已结束的首次运行</p>
             ) : (
-              <div className="rates">
+              <div className="rates" ref={ratesRef} style={{ ["--rate-hover-scale" as string]: rateHoverScale }}>
                 {rates.map((row, index) => {
                   const hasRate = row.ok + row.fail > 0;
                   const percent = hasRate ? Math.round(row.rate * 100) : null;
-                  const width = percent == null ? "0px" : percent === 0 ? "36px" : `${Math.max(percent, 8)}%`;
+                  const width = percent == null ? "0px" : percent === 0 ? "36px" : `max(36px, ${Math.max(percent, 8)}%)`;
                   return (
                     <div
-                      className={enter ? "rate-row stats-item" : "rate-row"}
+                      className={ratesRising ? "rate-row stats-rise" : "rate-row"}
                       key={row.name}
-                      style={{ ["--bar" as string]: row.color, animationDelay: enter ? `${200 + index * 55}ms` : undefined }}
+                      style={{ ["--bar" as string]: row.color, animationDelay: ratesRising ? `${200 + index * 55}ms` : undefined }}
                     >
                       <span className="rate-name">{row.name}</span>
                       <div className="rate-track">
                         {percent == null ? null : (
-                          <i className="grow-bar" style={{ width: grown ? width : 0, backgroundColor: row.color, transitionDelay: `${index * 55}ms` }}>
-                            <RatePercent percent={percent} grown={grown} reduce={reduce} replayKey={days} />
+                          <i className={percent < 100 ? "grow-bar is-flow" : "grow-bar"} style={{ width: ratesOn ? width : 0, backgroundColor: row.color, transitionDelay: `${index * 55}ms` }}>
+                            <RatePercent percent={percent} grown={ratesOn} reduce={reduce} replayKey={days} />
                           </i>
                         )}
                       </div>
@@ -624,7 +732,7 @@ export function StatsPage() {
               auditState={listState("audit")}
             />
           </article>
-          <article className="stats-card">
+          <article className="stats-card" ref={storageRef}>
             <h2>
               存储占用
               {ready ? (
@@ -641,7 +749,7 @@ export function StatsPage() {
                     <li key={row.name}>
                       <span title={row.name}>{row.name}</span>
                       <i>
-                        <b className="dash-bar-grow" style={{ width: grown ? `${(row.bytes / TABLE_MAX) * 100}%` : 0, transitionDelay: `${index * 55}ms` }} />
+                        <b className="dash-bar-grow" style={{ width: storageOn ? `${(row.bytes / TABLE_MAX) * 100}%` : 0, transitionDelay: `${index * 55}ms` }} />
                       </i>
                       <em>{formatBytes(row.bytes)}</em>
                     </li>

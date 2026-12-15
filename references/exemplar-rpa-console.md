@@ -96,7 +96,7 @@ Figma 若交付 Arco，不要按那套组件硬套。视觉规格用手绘的色
 | 先有一套组合，再填页面 | 可复用的是上面筛选 + 下面满高表（`public-components.md`「筛选列表」）。`#/jobs?record=api` 只是填进去的一页，列和文案不往别的列表抄 |
 | 一种职责一个组件 | 桌面表只用 `DataTable`，不在页面里再铺裸 `ProTable` 或 `<table>`。筛选只用公共筛选组件（`public-components.md`，DESIGN.md §3.1）。操作列只用 `RowActions`（间距 16px）。分页文案用统一的 `listShowTotal` |
 | 尺寸可量、改一处就改齐 | 筛选输入、选择、主按钮高 **34px**（`--ant-control-height: 34px`），圆角 5px。满高表卡底内边距 16px，分页与表体间距 8px。改高度时 CSS 和 `useTableScrollY` 一起改 |
-| 表吃剩余高度，页不跟着滚 | `fullHeight` 由 `useTableScrollY` 算 `scroll.y`。不要用内容撑开的外壳反推表高 |
+| 表吃剩余高度；矮屏改页面滚 | 视口高 ≥ **900**：满高表 + `useTableScrollY` 撑满、只滚表体。&lt; 900：放弃撑满，表卡保底约 420 / 表体 230，内容区纵向滚（对位门店管理） |
 | 空状态说明原因 | `emptyText` 传文案，由 `DataTable` 包成 `Empty`（`PRESENTED_IMAGE_SIMPLE`）。文案区分「没有数据」和「当前筛选为空」，不写死「暂无数据」 |
 | 桌面和手机拆开 | 手机页是 `*Mobile` 加共用 hook，详情用 `MobileSheet`。不要在同一个组件里堆一长串 `isMobile ?` |
 | 动效可关 | 进场动画包在 `prefers-reduced-motion: reduce` 里，用户关掉系统动效后不再播 |

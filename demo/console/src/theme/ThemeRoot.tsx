@@ -5,7 +5,11 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 const FONT = '"IBM Plex Sans", "Noto Sans SC", system-ui, sans-serif';
 const THEME_KEY = "demo-console-theme";
+/** 与 references/public-components.md「色板 · 界面语义」一致 */
 const BRAND_BLUE = "#3b82f6";
+const COLOR_SUCCESS = "#22c55e";
+const COLOR_WARNING = "#faad14";
+const COLOR_ERROR = "#ff4d4f";
 
 const lockPrimary: typeof theme.darkAlgorithm = (seed, mapped) =>
   ({
@@ -72,6 +76,9 @@ export function ThemeRoot({ children }: { children: ReactNode }) {
             colorPrimary: BRAND_BLUE,
             colorInfo: BRAND_BLUE,
             colorLink: BRAND_BLUE,
+            colorSuccess: COLOR_SUCCESS,
+            colorWarning: COLOR_WARNING,
+            colorError: COLOR_ERROR,
             borderRadius: 6,
             fontFamily: FONT,
             colorBgLayout: dark ? "#000" : "#f5f5f5",

@@ -849,16 +849,35 @@ html[data-console-theme="dark"] {
 .robot-member-overflow {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
   min-width: 200px;
   max-width: 280px;
 }
 
+/* 划过同 antd 下拉菜单项：圆角 6px 的浅填充底；左右 8px 内边距用负外边距抵回，头像、名称与底部链接仍左对齐 */
 .robot-member-overflow__row {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
+  margin-inline: -8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.robot-member-overflow__row:hover {
+  background: var(--ant-color-fill-tertiary, rgba(0, 0, 0, 0.04));
+}
+
+.robot-member-overflow > .ant-typography {
+  margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-member-overflow__row {
+    transition: none;
+  }
 }
 
 .robot-member-overflow__name {
@@ -1188,10 +1207,11 @@ html[data-console-theme="dark"] .console-login-feishu:hover {
   overflow-y: auto;
 }
 
+/*
+ * 满高列表：视口够高（≥900）才锁视口、flex 撑满；矮屏放弃撑满，表卡保底、内容区滚。
+ * 门槛对位门店管理（顶栏+筛选+表卡保底约 900）。flex:1 1 0 + 裁切只在锁视口里加。
+ */
 .console-main-content.is-lock {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
   padding-bottom: 16px;
 }
 
@@ -1199,9 +1219,55 @@ html[data-console-theme="dark"] .console-login-feishu:hover {
 .console-executions-pane {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 0;
   gap: 16px;
+}
+
+@media (min-width: 768px) and (min-height: 900px) {
+  .console-main-content.is-lock {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .console-page,
+  .console-executions-pane {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+/* 视口高度不足 900：不锁列表区，表卡固定保底高度，内容区纵向滚动 */
+@media (min-width: 768px) and (max-height: 899.98px) {
+  .console-main-content.is-lock {
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .console-page,
+  .console-executions-pane {
+    flex: none;
+    min-height: 0;
+  }
+
+  .console-executions-pane > .console-pro-table {
+    flex: none;
+    min-height: 420px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .console-executions-pane > .console-pro-table > .ant-pro-card,
+  .console-executions-pane > .console-pro-table .ant-pro-card-body,
+  .console-executions-pane > .console-pro-table .ant-table-wrapper,
+  .console-executions-pane > .console-pro-table .ant-spin,
+  .console-executions-pane > .console-pro-table .ant-spin-container,
+  .console-executions-pane > .console-pro-table .ant-spin-container > .ant-table,
+  .console-executions-pane > .console-pro-table .ant-table-container {
+    flex: none;
+    min-height: 0;
+    height: auto;
+  }
 }
 
 /* 图表演示页：与数据统计卡片同一套壳，满高柱图画布 */
@@ -1436,10 +1502,8 @@ html[data-console-theme="dark"] .console-login-feishu:hover {
   overflow: auto;
 }
 
-/* 列表卡吃掉筛选下面的高度，分页贴在卡底，整页不再留一大截空白 */
+/* 列表卡纵列壳；吃剩余高度只在 ≥900 锁视口里加 */
 .console-executions-pane > .console-pro-table {
-  flex: 1 1 0;
-  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -1451,10 +1515,31 @@ html[data-console-theme="dark"] .console-login-feishu:hover {
 .console-executions-pane > .console-pro-table .ant-spin-container,
 .console-executions-pane > .console-pro-table .ant-spin-container > .ant-table,
 .console-executions-pane > .console-pro-table .ant-table-container {
-  flex: 1 1 0;
-  min-height: 0;
   display: flex;
   flex-direction: column;
+}
+
+@media (min-width: 768px) and (min-height: 900px) {
+  /* 列表卡吃掉筛选下面的高度，分页贴在卡底，整页不再留一大截空白 */
+  .console-executions-pane > .console-pro-table {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .console-executions-pane > .console-pro-table > .ant-pro-card,
+  .console-executions-pane > .console-pro-table .ant-pro-card-body,
+  .console-executions-pane > .console-pro-table .ant-table-wrapper,
+  .console-executions-pane > .console-pro-table .ant-spin,
+  .console-executions-pane > .console-pro-table .ant-spin-container,
+  .console-executions-pane > .console-pro-table .ant-spin-container > .ant-table,
+  .console-executions-pane > .console-pro-table .ant-table-container {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .console-executions-pane > .console-pro-table .ant-table-body {
+    flex: 1 1 0;
+  }
 }
 
 .console-executions-pane > .console-pro-table .ant-pro-table-list-toolbar,
@@ -1518,7 +1603,6 @@ html[data-console-theme="dark"] .console-login-feishu:hover {
 }
 
 .console-executions-pane > .console-pro-table .ant-table-body {
-  flex: 1 1 0;
   min-height: 230px;
   max-height: none !important;
   overflow: auto !important;
@@ -2720,6 +2804,11 @@ html[data-console-theme="dark"] .activity-log__item {
   animation: stats-item-rise 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* 跟卡片自己的开跑开关走（页面就绪且卡片进了视口），播完由组件撤掉类名 */
+.stats-rise {
+  animation: stats-item-rise 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @keyframes stats-item-rise {
   from { opacity: 0; transform: translateY(16px) scale(0.97); }
   to { opacity: 1; transform: none; }
@@ -3159,7 +3248,7 @@ html[data-console-theme="dark"] .rate-row:hover .rate-detail {
 .rates:has(.rate-row:hover) .rate-row:hover {
   z-index: 1;
   opacity: 1;
-  transform: scale(1.02);
+  transform: scale(var(--rate-hover-scale, 1.02));
   background: color-mix(in srgb, var(--bar) 8%, transparent);
 }
 
@@ -3178,20 +3267,37 @@ html[data-console-theme="dark"] .rate-row:hover .rate-detail {
 }
 
 .rate-track i {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   height: 16px;
   max-width: 100%;
+  overflow: hidden;
   border-radius: 999px;
-  background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 28%) 0 5px, transparent 5px 10px);
-  transition:
-    width 600ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-image 0.2s ease;
+  transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.rate-row:hover .rate-track i {
+/* 斜纹层：-45deg、法向周期 10px，水平周期 = 10px × √2；左边多铺一个水平周期，整层右移一个周期即无缝 */
+.rate-track i::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -14.142px;
+  background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 28%) 0 5px, transparent 5px 10px);
+  pointer-events: none;
+}
+
+/* 未满 100% 才流动 */
+.rate-track i.is-flow::before {
+  animation: rate-flow 1s linear infinite;
+}
+
+.rate-row:hover .rate-track i::before {
   background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 50%) 0 5px, transparent 5px 10px);
+}
+
+@keyframes rate-flow {
+  to { transform: translateX(14.142px); }
 }
 
 .rate-empty {
@@ -3201,6 +3307,7 @@ html[data-console-theme="dark"] .rate-row:hover .rate-detail {
 }
 
 .rate-track b {
+  position: relative;
   flex: none;
   margin-inline: 4px;
   height: 14px;
@@ -3357,7 +3464,8 @@ html[data-console-theme="dark"] .rate-row:hover .rate-detail {
     animation: none;
   }
 
-  .stats-page.is-enter .stats-item {
+  .stats-page.is-enter .stats-item,
+  .stats-rise {
     animation: none;
   }
 
@@ -3370,6 +3478,10 @@ html[data-console-theme="dark"] .rate-row:hover .rate-detail {
 
   .rate-row:hover {
     transform: none;
+  }
+
+  .rate-track i.is-flow::before {
+    animation: none;
   }
 
   .stats-page.is-enter .stats-col > *,
@@ -4073,18 +4185,22 @@ html[data-console-theme="dark"] .console-summary-card__pill--violet {
   }
 }
 
-.console-main-content.is-lock {
-  padding-bottom: 16px;
-}
-
 .console-main-content.is-lock .console-page-stage,
 .console-main-content.is-settings .console-page-stage,
 .console-main-content.is-lock .console-page-motion,
 .console-main-content.is-settings .console-page-motion {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  min-height: 0;
+}
+
+@media (min-width: 768px) and (min-height: 900px) {
+  .console-main-content.is-lock .console-page-stage,
+  .console-main-content.is-settings .console-page-stage,
+  .console-main-content.is-lock .console-page-motion,
+  .console-main-content.is-settings .console-page-motion {
+    flex: 1;
+    min-height: 0;
+  }
 }
 
 .console-main-content.is-settings {
@@ -5342,6 +5458,7 @@ html[data-console-theme="dark"] .task-bar {
   flex: none;
   height: 100%;
   overflow: hidden;
+  border-radius: 0 8px 8px 0;
   transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -5355,23 +5472,11 @@ html[data-console-theme="dark"] .task-bar {
   min-width: 0;
 }
 
-/* 每段盖 7px 静态斜纹：20px 方格里四条斜带，每条垂直宽约 7px */
 .task-bar__seg {
   display: block;
   flex: none;
   min-width: 2px;
   height: 100%;
-  background-image: linear-gradient(
-    -45deg,
-    var(--task-stripe) 25%,
-    transparent 25%,
-    transparent 50%,
-    var(--task-stripe) 50%,
-    var(--task-stripe) 75%,
-    transparent 75%,
-    transparent
-  );
-  background-size: 20px 20px;
   transition: width 0.35s ease;
 }
 
@@ -5404,23 +5509,29 @@ html[data-console-theme="dark"] .task-bar {
   border-radius: 8px;
 }
 
-/* 执行机真在跑：整段有颜色的已处理部分一起向右流动。斜纹盖在外层上，各段交界处纹路连续；空轨道不动 */
-.task-bar__segs.is-flow::after {
+/* 斜纹只有外层这一层（20px 方格里四条斜带，每条垂直宽约 7px），各段交界处纹路连续；段上不再各画一层，否则流动时两层相位错开会叠出双纹 */
+.task-bar__segs::after {
+  --task-stripe-ink: var(--task-stripe);
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image: linear-gradient(
     -45deg,
-    var(--task-flow) 25%,
+    var(--task-stripe-ink) 25%,
     transparent 25%,
     transparent 50%,
-    var(--task-flow) 50%,
-    var(--task-flow) 75%,
+    var(--task-stripe-ink) 50%,
+    var(--task-stripe-ink) 75%,
     transparent 75%,
     transparent
   );
   background-size: 20px 20px;
+}
+
+/* 执行机真在跑：同一层斜纹换成流动色，向右流动；空轨道不动 */
+.task-bar__segs.is-flow::after {
+  --task-stripe-ink: var(--task-flow);
   animation: task-bar-flow 0.9s linear infinite;
 }
 
@@ -7627,13 +7738,13 @@ html[data-console-theme="dark"] .drawer-result-header {
 .exec-progress__track i.is-info { --bar: var(--ant-color-primary); }
 .exec-progress__track i.is-muted { --bar: var(--ant-color-text-quaternary); }
 
-/* 斜纹是盖在色条上的一层伪元素：左边多出一个 14px 周期，整层向右平移 14px 无缝循环 */
+/* 斜纹是盖在色条上的一层伪元素：-45deg、法向周期 14px，水平周期 = 14px × √2；左边多铺一个水平周期，整层右移一个周期无缝循环 */
 .exec-progress__track i::before {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -14px;
+  left: -19.799px;
   right: 0;
   background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 28%) 0 7px, transparent 7px 14px);
   pointer-events: none;
@@ -7642,7 +7753,7 @@ html[data-console-theme="dark"] .drawer-result-header {
 
 @keyframes exec-progress-flow {
   from { transform: translateX(0); }
-  to { transform: translateX(14px); }
+  to { transform: translateX(19.799px); }
 }
 
 .exec-progress__track b {
@@ -11185,4 +11296,180 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-column__foot .ant-
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
+}
+
+/* ---------- kit「双角呼吸描边」Twin-Corner Breath ----------
+ * 异常/告警容器描边：对角底框 + 右上/左下半拍交替呼吸（只动 opacity）。
+ * 周期 3.1s；半拍 -1.55s。色走 --alert-tone。
+ */
+.alert-twin-breath-card {
+  --alert-tone: var(--ant-color-error);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 16px;
+  overflow: hidden;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--console-radius-card, 12px);
+  background: var(--ant-color-bg-container);
+  box-shadow:
+    var(--console-elevation-1),
+    0 6px 18px -10px color-mix(in srgb, var(--alert-tone) 45%, transparent);
+}
+
+.alert-twin-breath-card::before,
+.alert-twin-breath-card::after,
+.alert-twin-breath-bl {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.alert-twin-breath-card::before {
+  content: "";
+  z-index: 1;
+  padding: 2.5px;
+  background: linear-gradient(
+    135deg,
+    var(--alert-tone) 0%,
+    color-mix(in srgb, var(--alert-tone) 35%, transparent) 16%,
+    transparent 34%,
+    transparent 66%,
+    color-mix(in srgb, var(--alert-tone) 35%, transparent) 84%,
+    var(--alert-tone) 100%
+  );
+}
+
+.alert-twin-breath-card::after,
+.alert-twin-breath-bl {
+  z-index: 2;
+  padding: 2.5px;
+  animation: alert-twin-breath 3.1s ease-in-out infinite;
+}
+
+.alert-twin-breath-card::after {
+  content: "";
+  background: linear-gradient(
+    to top right,
+    transparent 52%,
+    color-mix(in srgb, var(--alert-tone) 22%, transparent) 70%,
+    color-mix(in srgb, var(--alert-tone) 72%, transparent) 86%,
+    var(--alert-tone) 100%
+  );
+}
+
+.alert-twin-breath-bl {
+  display: block;
+  background: linear-gradient(
+    to bottom left,
+    transparent 52%,
+    color-mix(in srgb, var(--alert-tone) 22%, transparent) 70%,
+    color-mix(in srgb, var(--alert-tone) 72%, transparent) 86%,
+    var(--alert-tone) 100%
+  );
+  animation-delay: -1.55s;
+}
+
+@keyframes alert-twin-breath {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.alert-twin-breath-card__k {
+  position: relative;
+  z-index: 3;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.alert-twin-breath-card__v {
+  position: relative;
+  z-index: 3;
+  color: var(--ant-color-text);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.alert-twin-breath-card__d {
+  position: relative;
+  z-index: 3;
+  color: var(--alert-tone);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.stats-twin-breath-demo {
+  margin: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--console-radius-card, 12px);
+  background: var(--ant-color-bg-container);
+  box-shadow: var(--console-elevation-1);
+}
+
+.stats-twin-breath-demo__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.stats-twin-breath-demo__head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.stats-twin-breath-demo__head p {
+  margin: 0;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.stats-twin-breath-demo__en {
+  color: var(--ant-color-text-tertiary);
+  font-weight: 500;
+}
+
+.stats-twin-breath-demo__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .stats-twin-breath-demo__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-twin-breath-card::after,
+  .alert-twin-breath-bl {
+    animation: none;
+    opacity: 0.85;
+  }
 }

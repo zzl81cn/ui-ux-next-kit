@@ -1,5 +1,5 @@
 import { InfoCircleOutlined, QuestionCircleOutlined } from "@ant-design/icons";
-import { Alert, Button, Card, DatePicker, Drawer, Popconfirm, Radio, Select, Spin, Tooltip, Typography } from "antd";
+import { Alert, Button, DatePicker, Popconfirm, Radio, Select, Spin, Tooltip, Typography } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -7,6 +7,13 @@ import { DurationRing } from "../charts/DurationRing";
 import { TrendChart } from "../charts/TrendChart";
 import { RobotMemberAvatars } from "../components/RobotMemberAvatars";
 import { RunLogDrawer } from "../components/RunLogDrawer";
+import { StatsAlertStrip } from "../components/StatsAlertStrip";
+import { StatsGlossaryDrawer } from "../components/StatsGlossaryDrawer";
+import { StatsHealthMatrix } from "../components/StatsHealthMatrix";
+import { StatsHeatmap } from "../components/StatsHeatmap";
+import { StatsKpiRow, useKpiJump } from "../components/StatsKpiRow";
+import { StatsSloGauge } from "../components/StatsSloGauge";
+import { StatsTrafficChart } from "../components/StatsTrafficChart";
 import { TimelineCard } from "../components/TimelineCard";
 import { CurrentTaskBody, RecentCard, type ListState } from "../components/StatsBlocks";
 import { TweenNumber } from "../components/TweenNumber";
@@ -26,9 +33,9 @@ import {
   TASK_STATE_OPTIONS,
   type TaskState,
 } from "../mock/stats";
+import { buildStatsDashboardMock } from "../mock/statsDashboard";
 import { RATE_ROWS } from "../mock/data";
 import { sortRobotMembers, useRobots } from "../mock/robots";
-import { AlertTwinBreathCard } from "../components/AlertTwinBreathCard";
 import { ActivityPanel } from "./ActivityPanel";
 
 const DAYS_KEY = "demo-stats-days";
@@ -250,6 +257,8 @@ export function StatsPage() {
   const [rowsEnter, setRowsEnter] = useState(!seen && !reduce);
   useCardQueue(gridRef, loadMotion().cardGapMs);
   const [ratesRef, rateHoverScale] = useRateHoverScale();
+  const jumpTo = useKpiJump();
+  const dashMock = useMemo(() => buildStatsDashboardMock(days), [days]);
   const rates = useMemo(
     () =>
       [...(days <= 7 ? RATE_ROWS_7 : RATE_ROWS)]
@@ -465,34 +474,9 @@ export function StatsPage() {
         </section>
       </div>
 
-      <section className="stats-twin-breath-demo" aria-label="双角呼吸描边示范">
-        <div className="stats-twin-breath-demo__head">
-          <h2>
-            双角呼吸描边 <span className="stats-twin-breath-demo__en">Twin-Corner Breath</span>
-          </h2>
-          <p>对角底框 + 右上/左下半拍交替呼吸（只动 opacity）。告警 / 降级容器用。</p>
-        </div>
-        <div className="stats-twin-breath-demo__grid">
-          <AlertTwinBreathCard
-            tone="error"
-            title="成功率尖刺"
-            value="96.2%"
-            hint="近 1h 相对基线骤降"
-          />
-          <AlertTwinBreathCard
-            tone="warning"
-            title="服务降级"
-            value="checkout-api"
-            hint="探活降级 · 24h 可用率 97%"
-          />
-          <AlertTwinBreathCard
-            tone="error"
-            title="故障节点"
-            value="3"
-            hint="健康矩阵 · 待处理"
-          />
-        </div>
-      </section>
+      {ready ? <StatsAlertStrip alert={dashMock.alert} onJump={jumpTo} /> : null}
+      {ready ? <StatsKpiRow cards={dashMock.kpis} ready={grown} onJump={jumpTo} /> : null}
+      {ready ? <StatsTrafficChart traffic={dashMock.traffic} ready={grown} /> : null}
 
       <div className="stats-grid" ref={gridRef}>
         <article className="stats-card stats-current-card">
@@ -569,7 +553,7 @@ export function StatsPage() {
         </article>
         <TimelineCard loading={!grown} empty={params.get("timeline") === "empty"} />
         <div className="stats-col stats-col--left">
-          <article className="stats-card">
+          <article className="stats-card" id="stats-trend">
             <h2>运行趋势 · {days} 天</h2>
             {grown ? (
               <>
@@ -655,13 +639,16 @@ export function StatsPage() {
               ));
             })()}
           </div>
-          <RecentCard
-            loading={!ready}
-            batches={batches}
-            queues={queues}
-            batchState={listState("batches")}
-            queueState={listState("queues")}
-          />
+          <div id="stats-recent">
+            <RecentCard
+              loading={!ready}
+              batches={batches}
+              queues={queues}
+              batchState={listState("batches")}
+              queueState={listState("queues")}
+            />
+          </div>
+          {ready ? <StatsHealthMatrix workers={dashMock.workers} /> : null}
         </div>
         <div className="stats-col stats-col--mid">
           {runRecords.count > 0 ? (
@@ -672,7 +659,8 @@ export function StatsPage() {
               </Link>
             </article>
           ) : null}
-          <article className="stats-card">
+          {ready ? <StatsSloGauge slo={dashMock.slo} ready={grown} /> : null}
+          <article className="stats-card" id="stats-share">
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
               <h2 style={{ margin: 0 }}>各任务用时占比</h2>
               <Button size="small" type="link" style={{ paddingInline: 0 }} onClick={() => setRingReplay((n) => n + 1)}>
@@ -684,10 +672,10 @@ export function StatsPage() {
                 <DurationRing enter={enter} replayKey={ringReplay} />
               </div>
             ) : (
-              <SkelBody height={168} lines={4} />
+              <SkelBody height={220} lines={4} />
             )}
           </article>
-          <article className="stats-card" ref={rateCardRef}>
+          <article className="stats-card" id="stats-rates" ref={rateCardRef}>
             <h2>各任务一次成功率</h2>
             {!ready ? (
               <SkelBody lines={5} />
@@ -760,7 +748,8 @@ export function StatsPage() {
               <SkelBody lines={4} />
             )}
           </article>
-          <article className="stats-card">
+          {ready ? <StatsHeatmap heatmap={dashMock.heatmap} /> : null}
+          <article className="stats-card" id="stats-fails">
             <h2 className="stats-head-split">
               失败归因
               <Button type="link" size="small" href="#/failures">
@@ -801,32 +790,7 @@ export function StatsPage() {
         </div>
       </div>
       <RunLogDrawer open={logOpen} onClose={() => setLogOpen(false)} />
-      <Drawer title="指标口径" open={open} onClose={() => setOpen(false)} size="large">
-        <Typography.Paragraph>
-          问候卡只留一句。影子、重试、跳过为什么不进比率，电子税局四个任务为什么算正式交付，以及「没测」为什么不是 0，都在下面。
-        </Typography.Paragraph>
-        <Card size="small" title="不进比率" style={{ marginBottom: 16 }}>
-          <Typography.Paragraph>
-            <b>影子运行</b>：还在和影刀对同一笔任务、不回写 MIS。电子税局四个任务已经在这里跑完并上传，不算影子。
-          </Typography.Paragraph>
-          <Typography.Paragraph>
-            <b>重试</b>：新 Run 不覆盖历史；算进去等于多试几次把成功率试上去。
-          </Typography.Paragraph>
-          <Typography.Paragraph style={{ marginBottom: 0 }}>
-            <b>跳过 / 过期的白名单行</b>：没跑过。并进成功是假交付，并进失败是冤枉。
-          </Typography.Paragraph>
-        </Card>
-        <Card size="small" title="跟 MIS" style={{ marginBottom: 16 }}>
-          <Typography.Paragraph style={{ marginBottom: 0 }}>
-            现在 MIS 只能凭上传结果判断成败。后面补状态回写：开始、进行中、成功或失败及原因。文件上传照旧。
-          </Typography.Paragraph>
-        </Card>
-        <Card size="small" title="没样本时">
-          <Typography.Paragraph style={{ marginBottom: 0 }}>
-            维护工时一起事件都没有 →「没测」，不是 0。静默错误没断言 →「没证据」，不是 0%。
-          </Typography.Paragraph>
-        </Card>
-      </Drawer>
+      <StatsGlossaryDrawer open={open} onClose={() => setOpen(false)} />
     </div>
   );
 }

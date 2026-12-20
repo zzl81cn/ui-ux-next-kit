@@ -87,7 +87,7 @@ ProTable 工具栏密度：宽松 / 中等 / 紧凑 → `size` 为 `large` | `mi
 
 直出一整套后台时，先按套件 `references/public-components.md` 的「直出路由兜底」做菜单，不能只交登录和数据统计。系统配置的页签是：品牌标识、登录安全、登录验证码、列表刷新、界面动效、执行端发布。列表刷新和界面动效只存本机。「执行端发布」页签要在，不抄范本的发布命令。
 
-品牌标识和登录页、顶栏是同一份，见套件 `references/public-components.md` 的「品牌」（范本 `docs/UI_SPEC_EXTRACTION.md` §15、`docs/DESIGN.md` §3.12）。四个槽：`logo`（登录页高 40px，桌面顶栏 28px，手机列表顶栏 26px；说明里的 32px 不是这三处高度）、`logo_dark`（只换深色顶栏；不传时只对 SVG 自动改浅色字，位图必须另传；登录页不用）、`logo_collapsed`（侧栏收起才用，现在的壳不显示）、`favicon`（浏览器标签）。另有 `site_name`（最长 40，可空）、`site_tag`（最长 16，可空，登录页和顶栏同一枚）、`logo_alt`（必填，最长 40，兼作页面标题）。上传立刻生效，文字要点保存。
+品牌标识和登录页、顶栏是同一份，见套件 `references/public-components.md` 的「品牌」（范本 `docs/UI_SPEC_EXTRACTION.md` §15、`docs/DESIGN.md` §3.12）。五个槽：`logo`（登录页高 40px，桌面顶栏 28px，手机列表顶栏 26px；说明里的 32px 不是这三处高度）、`logo_inverse`（只用在桌面登录页左栏左上角，高 40px；没有默认图，没上传或图没解码完时留空，不用导航 Logo 顶上）、`logo_dark`（只换深色顶栏；不传时只对 SVG 自动改浅色字，位图必须另传；登录页不用）、`logo_collapsed`（侧栏收起才用，现在的壳不显示）、`favicon`（浏览器标签）。另有 `site_name`（最长 40，可空）、`site_tag`（最长 16，可空，登录页和顶栏同一枚）、`logo_alt`（必填，最长 40，兼作页面标题）、`login_hero_kicker`（登录页左栏眉题，最长 32，空则缺省句）、`login_hero_headline`（登录页左栏标题，一行一句，最多 4 行、80 字，空则缺省三行）。上传立刻生效，文字要点保存。
 
 - 公开 `GET /branding`。改文字 `PUT /settings/branding`。传图 `PUT /settings/branding/{slot}`。格式只收 SVG / PNG / JPG / WEBP / GIF / ICO。
 - 上传成功后通知壳重新取品牌，不要求重新登录。每个槽可恢复默认。上传区可点击、可拖拽，并有 `aria-label`。

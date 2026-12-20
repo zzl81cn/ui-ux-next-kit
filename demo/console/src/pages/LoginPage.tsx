@@ -1,11 +1,11 @@
 import { Button, Form, Input, Space, Typography, message, type InputRef } from "antd";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
-import feishuMark from "../assets/feishu-logo.png";
+import feishuMark from "../assets/feishu-logo.svg";
 import { PRODUCT_LOGO, PRODUCT_LOGO_INK, PRODUCT_NAME } from "../brand";
 import { BootSplash } from "../components/BootSplash";
 import { loadCaptchaSettings } from "../lib/consolePrefs";
-import { useSiteBrand } from "../lib/siteBrand";
+import { DEFAULT_LOGIN_HERO_KICKER, loginHeroLines, loginHeroMark, useSiteBrand } from "../lib/siteBrand";
 import { issueCaptcha, login } from "../mock/data";
 import { hasSession, saveSession } from "../lib/session";
 
@@ -25,14 +25,35 @@ export function LoginPage() {
   /** 极光画布延后挂载：先让登录卡可点，再在空闲时挂特效，避免移动端开页假死 */
   const [fxReady, setFxReady] = useState(false);
   const captchaInputRef = useRef<InputRef>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
+  /** 光晕坐标写在外壳上，窄屏单卡靠继承拿到同一对坐标 */
+  const shellRef = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
   const glowTarget = useRef({ x: 0, y: 0 });
   const glowShown = useRef({ x: 0, y: 0 });
   const glowArmed = useRef(false);
   const brand = useSiteBrand();
+  const heroMarkSrc = loginHeroMark(brand);
+  /** 反白标解码完才挂 img：地址没回来、加载中、失败都留空，不先闪导航 Logo */
+  const [heroMarkReady, setHeroMarkReady] = useState("");
+  const heroMarkShown = heroMarkSrc && heroMarkReady === heroMarkSrc ? heroMarkSrc : "";
   const captchaOn = loadCaptchaSettings().enabled;
   const redirect = params.get("redirect") || "/stats";
+
+  useEffect(() => {
+    if (!heroMarkSrc) return;
+    let cancelled = false;
+    const img = new Image();
+    img.onload = () => {
+      if (!cancelled) setHeroMarkReady(heroMarkSrc);
+    };
+    img.onerror = () => {
+      if (!cancelled) setHeroMarkReady("");
+    };
+    img.src = heroMarkSrc;
+    return () => {
+      cancelled = true;
+    };
+  }, [heroMarkSrc]);
 
   const reloadCaptcha = useCallback(() => {
     if (!loadCaptchaSettings().enabled) {
@@ -111,14 +132,14 @@ export function LoginPage() {
   /** 指针光晕：目标点跟鼠标，显示点每帧向目标插值（阻尼约 0.16），只写 CSS 变量，不 setState */
   function paintGlow() {
     frame.current = 0;
-    const card = cardRef.current;
-    if (!card) return;
+    const shell = shellRef.current;
+    if (!shell) return;
     const shown = glowShown.current;
     const target = glowTarget.current;
     shown.x += (target.x - shown.x) * 0.16;
     shown.y += (target.y - shown.y) * 0.16;
-    card.style.setProperty("--mouse-x", `${shown.x.toFixed(1)}px`);
-    card.style.setProperty("--mouse-y", `${shown.y.toFixed(1)}px`);
+    shell.style.setProperty("--mouse-x", `${shown.x.toFixed(1)}px`);
+    shell.style.setProperty("--mouse-y", `${shown.y.toFixed(1)}px`);
     const dx = target.x - shown.x;
     const dy = target.y - shown.y;
     if (glowArmed.current && dx * dx + dy * dy > 0.25) {
@@ -127,17 +148,17 @@ export function LoginPage() {
   }
 
   function trackPointer(event: MouseEvent<HTMLDivElement>) {
-    const card = cardRef.current;
-    if (!card) return;
-    const box = card.getBoundingClientRect();
+    const shell = shellRef.current;
+    if (!shell) return;
+    const box = shell.getBoundingClientRect();
     const x = event.clientX - box.left;
     const y = event.clientY - box.top;
     glowTarget.current = { x, y };
     if (!glowArmed.current) {
       glowArmed.current = true;
       glowShown.current = { x, y };
-      card.style.setProperty("--mouse-x", `${x.toFixed(1)}px`);
-      card.style.setProperty("--mouse-y", `${y.toFixed(1)}px`);
+      shell.style.setProperty("--mouse-x", `${x.toFixed(1)}px`);
+      shell.style.setProperty("--mouse-y", `${y.toFixed(1)}px`);
       return;
     }
     if (!frame.current) frame.current = window.requestAnimationFrame(paintGlow);
@@ -213,59 +234,71 @@ export function LoginPage() {
           <span className="console-login__orb console-login__orb--b" />
         </div>
       ) : null}
-      <div className="console-login-card" ref={cardRef} onMouseMove={trackPointer} onMouseLeave={leavePointer}>
-        <img
-          src={loginLogo}
-          alt={brand.site_name || PRODUCT_NAME}
-          style={{ height: 40, width: "auto", display: "block", borderRadius: 8 }}
-        />
-        <Typography.Title level={3} className="console-login-title">
-          <span className="console-login-title__text">{brand.site_name || PRODUCT_NAME}</span>
-          {brand.site_tag ? <span className="console-brand-tag">{brand.site_tag}</span> : null}
-        </Typography.Title>
-        <Typography.Paragraph type="secondary" className="console-login-sub">
-          使用账号密码登录
-        </Typography.Paragraph>
-        <Form
-          form={form}
-          layout="vertical"
-          requiredMark={false}
-          initialValues={{ username: "demo", password: "demo" }}
-          onFinish={onFinish}
-        >
-          <Form.Item name="username" label="账号" rules={[{ required: true, message: "请输入账号" }]}>
-            <Input size="large" autoComplete="username" />
-          </Form.Item>
-          <Form.Item name="password" label="密码" rules={[{ required: true, message: "请输入密码" }]}>
-            <Input.Password size="large" autoComplete="current-password" />
-          </Form.Item>
-          {captchaOn ? (
-            <Form.Item label="验证码" required>
-              <Space.Compact style={{ width: "100%" }}>
-                <Form.Item name="captcha_code" noStyle rules={[{ required: true, message: "请输入验证码" }]}>
-                  <Input ref={captchaInputRef} size="large" autoComplete="off" maxLength={6} />
-                </Form.Item>
-                <button
-                  type="button"
-                  className="console-login-captcha"
-                  onClick={() => {
-                    reloadCaptcha();
-                    captchaInputRef.current?.focus();
-                  }}
-                >
-                  {captcha?.image ? <img src={captcha.image} alt="验证码，点击刷新" /> : <span>刷新</span>}
-                </button>
-              </Space.Compact>
+      <div className="console-login-shell" ref={shellRef} onMouseMove={trackPointer} onMouseLeave={leavePointer}>
+        <aside className="console-login-hero" aria-hidden="true">
+          <span className="console-login-hero__drift" />
+          {heroMarkShown ? <img className="console-login-hero__mark" src={heroMarkShown} alt="" draggable={false} /> : null}
+          <div className="console-login-hero__copy">
+            <p className="console-login-hero__kicker">{brand.login_hero_kicker || DEFAULT_LOGIN_HERO_KICKER}</p>
+            <p className="console-login-hero__headline">
+              {loginHeroLines(brand).map((line, index) => (
+                <span key={`${index}-${line}`}>{line}</span>
+              ))}
+            </p>
+          </div>
+        </aside>
+        <div className="console-login-card">
+          <img
+            src={loginLogo}
+            alt={brand.site_name || PRODUCT_NAME}
+            style={{ height: 40, width: "auto", display: "block", borderRadius: 8 }}
+          />
+          <Typography.Title level={3} className="console-login-title">
+            <span className="console-login-title__text">{brand.site_name || PRODUCT_NAME}</span>
+            {brand.site_tag ? <span className="console-brand-tag">{brand.site_tag}</span> : null}
+          </Typography.Title>
+          <Form
+            form={form}
+            layout="vertical"
+            requiredMark={false}
+            initialValues={{ username: "demo", password: "demo" }}
+            onFinish={onFinish}
+          >
+            <Form.Item name="username" label="账号" rules={[{ required: true, message: "请输入账号" }]}>
+              <Input size="large" autoComplete="username" />
             </Form.Item>
-          ) : null}
-          <Button type="primary" htmlType="submit" size="large" block loading={submitting}>
-            登录
-          </Button>
-          <button type="button" className="console-login-feishu" onClick={() => message.info("飞书登录暂未开通")}>
-            <img src={feishuMark} alt="" width={18} height={18} />
-            飞书登录
-          </button>
-        </Form>
+            <Form.Item name="password" label="密码" rules={[{ required: true, message: "请输入密码" }]}>
+              <Input.Password size="large" autoComplete="current-password" />
+            </Form.Item>
+            {captchaOn ? (
+              <Form.Item label="验证码" required>
+                <Space.Compact style={{ width: "100%" }}>
+                  <Form.Item name="captcha_code" noStyle rules={[{ required: true, message: "请输入验证码" }]}>
+                    <Input ref={captchaInputRef} size="large" autoComplete="off" maxLength={6} />
+                  </Form.Item>
+                  <button
+                    type="button"
+                    className="console-login-captcha"
+                    onClick={() => {
+                      reloadCaptcha();
+                      captchaInputRef.current?.focus();
+                    }}
+                  >
+                    {captcha?.image ? <img src={captcha.image} alt="验证码，点击刷新" /> : <span>刷新</span>}
+                  </button>
+                </Space.Compact>
+              </Form.Item>
+            ) : null}
+            <Button type="primary" htmlType="submit" size="large" block loading={submitting}>
+              登录
+            </Button>
+            {/* 未接通前禁用；接通后改回可点并整页跳转 */}
+            <Button className="console-login-feishu" disabled>
+              <img src={feishuMark} alt="" width={18} height={18} />
+              飞书登录
+            </Button>
+          </Form>
+        </div>
       </div>
     </div>
   );

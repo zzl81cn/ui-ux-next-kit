@@ -1,12 +1,21 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { PRODUCT_FAVICON, PRODUCT_LOGO, PRODUCT_LOGO_COLLAPSED, PRODUCT_LOGO_DARK, PRODUCT_NAME } from "../brand";
+import {
+  PRODUCT_FAVICON,
+  PRODUCT_LOGO,
+  PRODUCT_LOGO_COLLAPSED,
+  PRODUCT_LOGO_DARK,
+  PRODUCT_LOGO_INVERSE,
+  PRODUCT_NAME,
+} from "../brand";
 
 /** 登录页和顶栏共用的一份品牌。入口是系统配置「品牌标识」。 */
 
-export type BrandSlot = "logo" | "logo_dark" | "logo_collapsed" | "favicon";
+export type BrandSlot = "logo" | "logo_inverse" | "logo_dark" | "logo_collapsed" | "favicon";
 
 export type Brand = {
   logo_url: string | null;
+  /** 桌面登录页左栏反白标。空则左上角留空，不用导航 Logo 顶上。 */
+  logo_inverse_url: string | null;
   logo_dark_url: string | null;
   logo_collapsed_url: string | null;
   favicon_url: string | null;
@@ -15,10 +24,17 @@ export type Brand = {
   logo_alt: string;
   /** 顶栏 Logo / 站名点击跳转。空字符串表示默认首页 `/`。可填站内路径或 http(s) 外链。 */
   home_url: string;
+  /** 登录页左栏眉题。留空保存后回到缺省句。 */
+  login_hero_kicker: string;
+  /** 登录页左栏标题，一行一句。留空保存后回到缺省三行。 */
+  login_hero_headline: string;
 };
 
 /** 品牌链接留空时的默认首页（与路由 `/` → 统计首页一致）。 */
 export const DEFAULT_BRAND_HOME = "/";
+
+export const DEFAULT_LOGIN_HERO_KICKER = "你可以轻松";
+export const DEFAULT_LOGIN_HERO_HEADLINE = "把任务、流程\n和执行收进\n一处工作台";
 
 function svgDataUrl(svg: string) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
@@ -29,9 +45,10 @@ function darkSvgDataUrl(svg: string) {
   return svgDataUrl(lightenDarkSvg(svg) ?? svg);
 }
 
-/** 演示初始态：四槽来自 branding/logo-kit-h-tilt/console-slots（H-v3a3 tile / favicon）。 */
+/** 演示初始态：五槽来自 branding/logo-kit-h-tilt/console-slots（H-v3a3 tile / favicon / 反白横版）。 */
 const SEED_BRAND: Brand = {
   logo_url: PRODUCT_LOGO,
+  logo_inverse_url: PRODUCT_LOGO_INVERSE,
   logo_dark_url: PRODUCT_LOGO_DARK,
   logo_collapsed_url: PRODUCT_LOGO_COLLAPSED,
   favicon_url: PRODUCT_FAVICON,
@@ -39,10 +56,13 @@ const SEED_BRAND: Brand = {
   site_tag: __KIT_VERSION__,
   logo_alt: PRODUCT_NAME,
   home_url: "",
+  login_hero_kicker: DEFAULT_LOGIN_HERO_KICKER,
+  login_hero_headline: DEFAULT_LOGIN_HERO_HEADLINE,
 };
 
-/** 「恢复默认」写回套件四槽，而不是清空。 */
-export function seedBrandSlot(slot: BrandSlot): string {
+/** 「恢复默认」写回套件预置的五槽，而不是清空。真实项目的反白 Logo 没有默认图，恢复即删除。 */
+export function seedBrandSlot(slot: BrandSlot): string | null {
+  if (slot === "logo_inverse") return PRODUCT_LOGO_INVERSE;
   if (slot === "logo") return PRODUCT_LOGO;
   if (slot === "logo_dark") return PRODUCT_LOGO_DARK;
   if (slot === "logo_collapsed") return PRODUCT_LOGO_COLLAPSED;
@@ -68,9 +88,49 @@ export function subscribeBrand(listener: () => void) {
   };
 }
 
-export function saveBrandText(next: Pick<Brand, "site_name" | "site_tag" | "logo_alt" | "home_url">) {
-  brand = { ...brand, ...next };
+/** 与范本 API 同一套规整：去首尾空格，超长抛出接口原文。空串存缺省句。 */
+export function normalizeLoginHeroKicker(raw: string) {
+  const text = raw.trim();
+  if ([...text].length > 32) throw new Error("登录页左栏眉题最多 32 字");
+  return text || DEFAULT_LOGIN_HERO_KICKER;
+}
+
+/** `\r\n` / `\r` 统一成 `\n`，每行去首尾空格、丢空行，再查 4 行和 80 字。空串存缺省三行。 */
+export function normalizeLoginHeroHeadline(raw: string) {
+  const lines = raw
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (lines.length > 4) throw new Error("登录页左栏标题最多 4 行");
+  const joined = lines.join("\n");
+  if ([...joined].length > 80) throw new Error("登录页左栏标题最多 80 字");
+  return joined || DEFAULT_LOGIN_HERO_HEADLINE;
+}
+
+export function saveBrandText(
+  next: Pick<Brand, "site_name" | "site_tag" | "logo_alt" | "home_url" | "login_hero_kicker" | "login_hero_headline">,
+) {
+  brand = {
+    ...brand,
+    ...next,
+    login_hero_kicker: normalizeLoginHeroKicker(next.login_hero_kicker),
+    login_hero_headline: normalizeLoginHeroHeadline(next.login_hero_headline),
+  };
   emit();
+}
+
+/** 登录页左栏反白标。只认「反白 Logo」；没上传时返回空，页面不画占位图。 */
+export function loginHeroMark(value: Brand = brand) {
+  return value.logo_inverse_url || "";
+}
+
+/** 左栏标题按行拆开，去首尾空格、丢空行。 */
+export function loginHeroLines(value: Brand = brand) {
+  return (value.login_hero_headline || DEFAULT_LOGIN_HERO_HEADLINE)
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
 }
 
 /** 顶栏品牌区实际跳转地址；空配置回首页。 */
@@ -95,7 +155,14 @@ export function saveBrandSlot(slot: BrandSlot, url: string | null) {
     emit();
     return;
   }
-  const key = slot === "logo_dark" ? "logo_dark_url" : slot === "logo_collapsed" ? "logo_collapsed_url" : "favicon_url";
+  const key =
+    slot === "logo_inverse"
+      ? "logo_inverse_url"
+      : slot === "logo_dark"
+        ? "logo_dark_url"
+        : slot === "logo_collapsed"
+          ? "logo_collapsed_url"
+          : "favicon_url";
   brand = { ...brand, [key]: url };
   emit();
 }

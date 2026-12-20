@@ -506,7 +506,9 @@ export function StatsPage() {
               {ready && running ? (
                 <>
                   <Popconfirm title="确定停止当前任务？" okText="停止" okButtonProps={{ danger: true }} cancelText="取消">
-                    <Button danger>停止</Button>
+                    <Button type="link" danger>
+                      停止
+                    </Button>
                   </Popconfirm>
                   <Button type="link" onClick={() => setLogOpen(true)}>
                     运行日志

@@ -1,6 +1,7 @@
 import favicon from "./assets/favicon.svg";
 import logoDark from "./assets/logo-dark.svg";
 import logoInk from "./assets/logo-ink.svg";
+import logoInverse from "./assets/logo-inverse.svg";
 import logoSlim from "./assets/logo-slim.svg";
 import logo from "./assets/logo.svg";
 
@@ -15,6 +16,9 @@ export const PRODUCT_LOGO = logo;
 
 /** 墨底白栅（备用 A）：`#0D0D0D` 底板 + 白射线。登录页试用。 */
 export const PRODUCT_LOGO_INK = logoInk;
+
+/** 桌面登录页左栏左上角的反白标（透明底白标，console-slots/logo_inverse.svg）。演示预置，模拟已上传。 */
+export const PRODUCT_LOGO_INVERSE = logoInverse;
 
 /** 深色顶栏专用；与导航同为右上焦点等角强弧栅彩色稿。 */
 export const PRODUCT_LOGO_DARK = logoDark;

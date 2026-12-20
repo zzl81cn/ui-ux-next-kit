@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 256" width="820" height="256" role="img" aria-labelledby="title">
+  <title id="title">ui-ux-next-kit 横版反白标 · 透明底白标 · 登录页左栏</title>
+  <!-- 图形同 masters/next-kit-symbol-white.svg（中心白区镂空、圆点实色）；字标放大到 40px 高仍可读 -->
+  <defs>
+    <mask id="inverseHollow" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#FFFFFF"/>
+      <g transform="translate(118 44) rotate(-6 50 50)">
+        <rect x="0" y="0" width="108" height="108" rx="36" fill="#000000"/>
+      </g>
+    </mask>
+  </defs>
+  <g id="symbol" mask="url(#inverseHollow)">
+    <g transform="translate(8 66) rotate(-16 100 90)">
+      <g transform="translate(20 176) scale(1.28) translate(-20 -176)">
+        <path fill="#FFFFFF" fill-rule="evenodd" d="
+          M20 20
+          H160 A36 36 0 0 1 196 56
+          V140 A36 36 0 0 1 160 176
+          H48 A28 28 0 0 1 20 148
+          V56 A36 36 0 0 1 56 20
+          H20 Z
+          M72 64
+          H140 A18 18 0 0 1 158 82
+          V118 A18 18 0 0 1 140 136
+          H88 A12 12 0 0 1 76 124
+          V82 A18 18 0 0 1 94 64
+          H72 Z"/>
+      </g>
+    </g>
+    <g transform="translate(88 8) rotate(14 70 70)">
+      <rect x="0" y="0" width="148" height="148" rx="48" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <g transform="translate(118 44) rotate(-6 50 50)">
+    <ellipse cx="58" cy="54" rx="28" ry="34" fill="#FFFFFF"/>
+  </g>
+  <text id="wordmark" x="300" y="170" fill="#FFFFFF" font-family="SF Pro Display, Inter, Helvetica Neue, Arial, sans-serif" font-size="124" font-weight="700" letter-spacing="-2">next-kit</text>
+</svg>

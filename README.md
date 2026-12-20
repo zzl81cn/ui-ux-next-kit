@@ -20,7 +20,7 @@ Cursor Agent Skill。同事打开本文件。Cursor 读 `SKILL.md`。写界面�
 | --- | --- | --- | --- |
 | ![纵版](branding/logo-kit-h-tilt/masters/next-kit-stacked.svg) | ![Tile](branding/logo-kit-h-tilt/masters/next-kit-symbol-tile.svg) | ![黑](branding/logo-kit-h-tilt/masters/next-kit-symbol-black.svg) | ![白](branding/logo-kit-h-tilt/masters/next-kit-symbol-white.svg) |
 
-控制台上传用四槽（已同步到 `demo/console` 资源）：`console-slots/logo.svg`、`logo_dark.svg`、`logo_collapsed.svg`、`favicon.svg`。
+控制台上传用五槽（已同步到 `demo/console` 资源）：`console-slots/logo.svg`、`logo_inverse.svg`（桌面登录页左栏反白标，透明底白标）、`logo_dark.svg`、`logo_collapsed.svg`、`favicon.svg`。
 
 ## 效果预览
 

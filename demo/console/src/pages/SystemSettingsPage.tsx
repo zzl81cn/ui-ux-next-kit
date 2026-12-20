@@ -22,7 +22,17 @@ import {
   type ShellLayoutSettings,
 } from "../lib/consolePrefs";
 import { useDeleteConfirmMode, type DeleteConfirmMode } from "../lib/deleteConfirmMode";
-import { saveBrandSlot, saveBrandText, seedBrandSlot, svgForDark, useSiteBrand, type BrandSlot } from "../lib/siteBrand";
+import {
+  DEFAULT_LOGIN_HERO_HEADLINE,
+  DEFAULT_LOGIN_HERO_KICKER,
+  getBrand,
+  saveBrandSlot,
+  saveBrandText,
+  seedBrandSlot,
+  svgForDark,
+  useSiteBrand,
+  type BrandSlot,
+} from "../lib/siteBrand";
 import { previewCaptcha } from "../mock/data";
 
 const ACCEPT = ".svg,.png,.jpg,.jpeg,.webp,.gif,.ico";
@@ -61,7 +71,15 @@ function UploadSlot({
 }) {
   const brand = useSiteBrand();
   const stored =
-    slot === "logo" ? brand.logo_url : slot === "logo_dark" ? brand.logo_dark_url : slot === "logo_collapsed" ? brand.logo_collapsed_url : brand.favicon_url;
+    slot === "logo"
+      ? brand.logo_url
+      : slot === "logo_inverse"
+        ? brand.logo_inverse_url
+        : slot === "logo_dark"
+          ? brand.logo_dark_url
+          : slot === "logo_collapsed"
+            ? brand.logo_collapsed_url
+            : brand.favicon_url;
   const preview = stored || (slot === "logo_dark" ? svgForDark(brand.logo_url) : null);
   const canRestore = Boolean(stored && stored !== seedBrandSlot(slot));
   const [over, setOver] = useState(false);
@@ -178,9 +196,11 @@ function UploadSlot({
 
 function BrandTab() {
   const brand = useSiteBrand();
+  const [form] = Form.useForm();
   const [saving, setSaving] = useState(false);
   return (
     <Form
+      form={form}
       className="console-settings-form"
       layout="vertical"
       initialValues={{
@@ -188,8 +208,17 @@ function BrandTab() {
         site_tag: brand.site_tag,
         logo_alt: brand.logo_alt || PRODUCT_NAME,
         home_url: brand.home_url,
+        login_hero_kicker: brand.login_hero_kicker || DEFAULT_LOGIN_HERO_KICKER,
+        login_hero_headline: brand.login_hero_headline || DEFAULT_LOGIN_HERO_HEADLINE,
       }}
-      onFinish={async (values: { site_name: string; site_tag: string; logo_alt: string; home_url: string }) => {
+      onFinish={async (values: {
+        site_name: string;
+        site_tag: string;
+        logo_alt: string;
+        home_url: string;
+        login_hero_kicker?: string;
+        login_hero_headline?: string;
+      }) => {
         if (!values.logo_alt?.trim()) {
           message.error("请填写 Logo 替代文字");
           return;
@@ -202,10 +231,17 @@ function BrandTab() {
             site_tag: values.site_tag.trim(),
             logo_alt: values.logo_alt.trim(),
             home_url: values.home_url.trim(),
+            login_hero_kicker: values.login_hero_kicker ?? "",
+            login_hero_headline: values.login_hero_headline ?? "",
+          });
+          const saved = getBrand();
+          form.setFieldsValue({
+            login_hero_kicker: saved.login_hero_kicker,
+            login_hero_headline: saved.login_hero_headline,
           });
           message.success("已保存");
-        } catch {
-          message.error("保存失败");
+        } catch (err) {
+          message.error(err instanceof Error ? err.message : "保存失败");
         } finally {
           setSaving(false);
         }
@@ -214,6 +250,12 @@ function BrandTab() {
       <div className="console-settings-form-body">
         <div className="brand-uploads">
           <UploadSlot slot="logo" label="导航 Logo" note="登录页和侧栏展开时显示，按高度 32px 显示。建议 SVG；用 PNG 请传 2～3 倍图，否则高清屏会发虚。" />
+          <UploadSlot
+            slot="logo_inverse"
+            label="反白 Logo"
+            dark
+            note="桌面登录页左侧渲染卡左上角，按高度 40px 显示。请传透明底白标。没上传或还没加载出来时，这个位置留空。窄屏不显示。演示已预置一张套件反白标。"
+          />
           <UploadSlot
             slot="logo_dark"
             label="深色模式 Logo"
@@ -233,6 +275,31 @@ function BrandTab() {
         </Form.Item>
         <Form.Item name="site_tag" label="站点角标" extra="短标签，显示在顶栏站点名称后面，底色在红橙黄绿青蓝紫之间循环。可留空。">
           <Input maxLength={16} />
+        </Form.Item>
+        <Form.Item
+          name="login_hero_kicker"
+          label="登录页左栏眉题"
+          extra="桌面登录页左侧渲染卡左下角的小字。留空保存后恢复「你可以轻松」。窄屏不显示这块。"
+        >
+          <Input maxLength={32} />
+        </Form.Item>
+        <Form.Item
+          name="login_hero_headline"
+          label="登录页左栏标题"
+          extra="左下角大字，一行一句，最多 4 行、80 字。留空保存后恢复默认三行。"
+          rules={[
+            {
+              validator: (_, value: string | undefined) => {
+                const lines = (value ?? "")
+                  .split(/\r\n?|\n/)
+                  .map((line) => line.trim())
+                  .filter(Boolean);
+                return lines.length > 4 ? Promise.reject(new Error("最多 4 行")) : Promise.resolve();
+              },
+            },
+          ]}
+        >
+          <Input.TextArea rows={3} maxLength={80} />
         </Form.Item>
         <Form.Item name="logo_alt" label="Logo 替代文字" rules={[{ required: true, message: "请填写 Logo 替代文字" }]} extra="图片加载失败时的说明，同时用作浏览器标签标题。">
           <Input maxLength={40} />

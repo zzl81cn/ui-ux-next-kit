@@ -238,30 +238,34 @@ html[data-console-theme="dark"] .console-login__orb--b::after {
   to { opacity: 1; }
 }
 
+/* 外壳：窄屏只是一层透明包裹，宽度同单卡；≥768px 变成分栏磨砂壳。
+   isolation 让光晕 ::before 的 z-index:-1 落在壳底之上、两栏之下 */
+.console-login-shell {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(400px, 100%);
+}
+
+.console-login-hero {
+  display: none;
+}
+
 .console-login-card {
   position: relative;
   z-index: 1;
   isolation: isolate;
   box-sizing: border-box;
   width: min(400px, 100%);
-  background: rgb(255 255 255 / 86%);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  backdrop-filter: blur(18px) saturate(1.2);
-  border: 1px solid rgb(255 255 255 / 70%);
   border-radius: 12px;
   padding: 32px 28px 28px;
-  box-shadow: 0 12px 40px rgb(15 23 42 / 10%);
 }
 
-html[data-console-theme="dark"] .console-login-card {
-  background: rgb(31 31 31 / 78%);
-  border-color: rgb(255 255 255 / 8%);
-  box-shadow: 0 16px 48px rgb(0 0 0 / 35%);
-}
-
-/* 指针光晕：在卡片背景之上、内容之下，随圆角裁切；进出 0.3s 淡入淡出；无悬停设备和减弱动效不画。
-   半径 400px，中心略亮、外缘更软；位置由 --mouse-x/--mouse-y 带阻尼跟随 */
-.console-login-card::before {
+/* 指针光晕：半径 400px，中心略亮、外缘更软；位置由外壳上的 --mouse-x/--mouse-y 带阻尼跟随。
+   窄屏画在单卡上（坐标继承自外壳，两者原点重合），桌面画在外壳上 */
+.console-login-card::before,
+.console-login-shell::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -279,7 +283,8 @@ html[data-console-theme="dark"] .console-login-card {
   );
 }
 
-html[data-console-theme="dark"] .console-login-card::before {
+html[data-console-theme="dark"] .console-login-card::before,
+html[data-console-theme="dark"] .console-login-shell::before {
   background: radial-gradient(
     circle 400px at var(--mouse-x, 50%) var(--mouse-y, 50%),
     rgb(91 141 239 / 30%) 0%,
@@ -289,13 +294,162 @@ html[data-console-theme="dark"] .console-login-card::before {
   );
 }
 
-.console-login-card:hover::before {
-  opacity: 1;
+/* 窄屏单卡：底、边、影都在卡上，不开 backdrop-filter（窄屏一律静帧实底）。
+   不要写成「先加磨砂、再 none」：生产压缩会把 none 和 -webkit- 版合并只留前缀版，卡片又糊一层 */
+@media (max-width: 767.98px) {
+  .console-login-card {
+    background: rgb(255 255 255 / 94%);
+    border: 1px solid rgb(255 255 255 / 70%);
+    box-shadow: 0 12px 40px rgb(15 23 42 / 10%);
+  }
+
+  html[data-console-theme="dark"] .console-login-card {
+    background: rgb(31 31 31 / 92%);
+    border-color: rgb(255 255 255 / 8%);
+    box-shadow: 0 16px 48px rgb(0 0 0 / 35%);
+  }
+
+  .console-login-shell::before {
+    display: none;
+  }
+
+  .console-login-card:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .console-login-shell {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.92fr) minmax(340px, 1fr);
+    align-items: stretch;
+    width: min(1040px, 100%);
+    min-height: 600px;
+    padding: 14px;
+    border-radius: 28px;
+    background: rgb(255 255 255 / 94%);
+    border: 1px solid rgb(255 255 255 / 70%);
+    box-shadow: 0 12px 40px rgb(15 23 42 / 10%);
+  }
+
+  html[data-console-theme="dark"] .console-login-shell {
+    background: rgb(31 31 31 / 92%);
+    border-color: rgb(255 255 255 / 8%);
+    box-shadow: 0 16px 48px rgb(0 0 0 / 35%);
+  }
+
+  /* 左栏不透明，盖住外壳光晕；表单卡底透明、不单独发光 */
+  .console-login-card::before {
+    display: none;
+  }
+
+  .console-login-shell:hover::before {
+    opacity: 1;
+  }
+
+  .console-login-card {
+    margin: auto;
+  }
+
+  .console-login-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 560px;
+    padding: 28px 32px 36px;
+    overflow: hidden;
+    border-radius: 20px;
+    color: #fff;
+    background:
+      radial-gradient(ellipse 72% 78% at 22% 78%, #1d4ed8 0%, rgb(29 78 216 / 0%) 60%),
+      radial-gradient(ellipse 80% 70% at 78% 12%, #f5d0fe 0%, rgb(245 208 254 / 0%) 58%),
+      radial-gradient(ellipse 64% 58% at 42% 42%, #7c3aed 0%, rgb(124 58 237 / 0%) 62%),
+      radial-gradient(ellipse 58% 64% at 96% 72%, #e9d5ff 0%, rgb(233 213 255 / 0%) 64%),
+      linear-gradient(155deg, #ddd6fe 0%, #818cf8 26%, #6d28d9 52%, #2563eb 76%, #c4b5fd 100%);
+  }
+
+  /* 漂移色块：径向渐变软边，只动 transform */
+  .console-login-hero__drift {
+    position: absolute;
+    left: -8%;
+    bottom: -12%;
+    width: 78%;
+    height: 78%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(37 99 235 / 72%) 0%, rgb(37 99 235 / 0%) 68%);
+    pointer-events: none;
+    animation: console-login-hero-drift 18s ease-in-out infinite alternate;
+  }
+
+  /* 只画已上传且已解码的反白 Logo；没图时留空，不拿导航 Logo 顶上 */
+  .console-login-hero__mark {
+    position: absolute;
+    z-index: 1;
+    top: 28px;
+    left: 32px;
+    height: 40px;
+    width: auto;
+    max-width: min(180px, 46%);
+    object-fit: contain;
+    object-position: left center;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .console-login-hero__copy {
+    position: relative;
+    z-index: 1;
+    max-width: 22em;
+  }
+
+  .console-login-hero__kicker,
+  .console-login-hero__headline {
+    margin: 0;
+  }
+
+  .console-login-hero__kicker {
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: rgb(255 255 255 / 88%);
+  }
+
+  .console-login-hero__headline {
+    display: flex;
+    flex-direction: column;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+}
+
+/* 桌面细指针才开外壳磨砂；粗指针触屏（平板）留在上面的实底。逗号三支合起来正好是
+   「不是 (hover: none) and (pointer: coarse)」，同样不写「先加再 none」 */
+@media (min-width: 768px) and (hover: hover), (min-width: 768px) and (pointer: fine), (min-width: 768px) and (pointer: none) {
+  .console-login-shell {
+    background: rgb(255 255 255 / 86%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+  }
+
+  html[data-console-theme="dark"] .console-login-shell {
+    background: rgb(31 31 31 / 78%);
+  }
+}
+
+@keyframes console-login-hero-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(14%, -10%, 0) scale(1.08); }
 }
 
 /* 触屏无悬停、减少动效：不画指针光晕。光球和标题渐变只跟减少动效停，不跟 (hover: none) */
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .console-login-card::before {
+  .console-login-card::before,
+  .console-login-shell::before {
     display: none;
   }
 }
@@ -326,7 +480,8 @@ html[data-console-theme="dark"] .console-login-title__text {
   .console-login__orb,
   .console-login__orb::before,
   .console-login__orb::after,
-  .console-login-title__text {
+  .console-login-title__text,
+  .console-login-hero__drift {
     animation: none;
   }
 
@@ -355,15 +510,17 @@ html[data-console-theme="dark"] .console-login-title__text {
 }
 
 /*
- * 窄屏 / 触屏粗指针：静帧极光 + 关掉 backdrop-filter。
- * 构图与减弱动效相同，卡片改用不透明实底，避免毛玻璃每帧重采样导致开页假死。
+ * 窄屏 / 触屏粗指针：静帧极光 + 不开 backdrop-filter。
+ * 构图与减弱动效相同；窄屏单卡和粗指针外壳都是实底（见上方各自的媒体查询，磨砂只在满足条件时才加），
+ * 避免毛玻璃每帧重采样导致开页假死。
  */
 @media (max-width: 767.98px), ((hover: none) and (pointer: coarse)) {
   .console-login__tone,
   .console-login__orb,
   .console-login__orb::before,
   .console-login__orb::after,
-  .console-login-title__text {
+  .console-login-title__text,
+  .console-login-hero__drift {
     animation: none;
   }
 
@@ -383,16 +540,6 @@ html[data-console-theme="dark"] .console-login-title__text {
 
   .console-login__orb::after {
     opacity: 0;
-  }
-
-  .console-login-card {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: rgb(255 255 255 / 94%);
-  }
-
-  html[data-console-theme="dark"] .console-login-card {
-    background: rgb(31 31 31 / 92%);
   }
 
   .console-login.is-fx-ready .console-login__canvas {
@@ -1143,10 +1290,6 @@ html[data-console-theme="dark"] .ant-pro-sider .ant-menu-item-selected {
   margin-bottom: 4px !important;
 }
 
-.console-login-sub {
-  margin-bottom: 24px !important;
-}
-
 .console-login-captcha {
   width: 112px;
   height: 40px;
@@ -1163,25 +1306,16 @@ html[data-console-theme="dark"] .ant-pro-sider .ant-menu-item-selected {
   object-fit: cover;
 }
 
-.console-login-feishu {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* 飞书登录是 antd Button（当前禁用），这里只管尺寸；颜色、禁用态、悬停走 antd。
+   多一层 .console-login 是为了压过 antd 同权重、后注入的 padding / 圆角 */
+.console-login .console-login-feishu {
   gap: 8px;
   width: 100%;
   min-height: 44px;
   margin-top: 12px;
   padding: 0 16px;
-  border: 1px solid #e5e6eb;
   border-radius: 8px;
-  background: #fff;
-  color: #1d2129;
   font-size: 15px;
-  cursor: pointer;
-}
-
-.console-login-feishu:hover {
-  background: #f7f8fa;
 }
 
 .console-login-feishu img {
@@ -1191,14 +1325,36 @@ html[data-console-theme="dark"] .ant-pro-sider .ant-menu-item-selected {
   object-fit: contain;
 }
 
-html[data-console-theme="dark"] .console-login-feishu {
-  border-color: #484849;
-  background: #232324;
-  color: rgba(255, 255, 255, 0.9);
+/* Chrome / Safari 把已保存的账号、密码涂成浅蓝。UA 的 background-color 带 !important，
+   改 background 压不住，用内阴影铺回输入框自己的底色。
+   密码框焦点环在外层 affix 上，内层 antd 写了 box-shadow: none !important，所以内层单独压回去 */
+html[data-console-theme="light"] .console-login input.ant-input:-webkit-autofill,
+html[data-console-theme="light"] .console-login input.ant-input:-webkit-autofill:hover,
+html[data-console-theme="light"] .console-login input.ant-input:-webkit-autofill:active,
+html[data-console-theme="light"] .console-login input.ant-input:autofill {
+  -webkit-text-fill-color: var(--ant-color-text);
+  caret-color: var(--ant-color-text);
+  transition: background-color 99999s ease-out 0s;
+  box-shadow: 0 0 0 1000px var(--ant-color-bg-container) inset;
 }
 
-html[data-console-theme="dark"] .console-login-feishu:hover {
-  background: #2a2a2b;
+html[data-console-theme="light"] .console-login input.ant-input:-webkit-autofill:focus,
+html[data-console-theme="light"] .console-login input.ant-input:autofill:focus {
+  -webkit-text-fill-color: var(--ant-color-text);
+  caret-color: var(--ant-color-text);
+  transition: background-color 99999s ease-out 0s;
+  box-shadow:
+    0 0 0 1000px var(--ant-color-bg-container) inset,
+    0 0 0 var(--ant-control-outline-width) var(--ant-control-outline);
+}
+
+html[data-console-theme="light"] .console-login .ant-input-affix-wrapper > input.ant-input:-webkit-autofill,
+html[data-console-theme="light"] .console-login .ant-input-affix-wrapper > input.ant-input:-webkit-autofill:hover,
+html[data-console-theme="light"] .console-login .ant-input-affix-wrapper > input.ant-input:-webkit-autofill:focus,
+html[data-console-theme="light"] .console-login .ant-input-affix-wrapper > input.ant-input:-webkit-autofill:active,
+html[data-console-theme="light"] .console-login .ant-input-affix-wrapper > input.ant-input:autofill,
+html[data-console-theme="light"] .console-login .ant-input-affix-wrapper > input.ant-input:autofill:focus {
+  box-shadow: 0 0 0 1000px var(--ant-color-bg-container) inset !important;
 }
 
 .console-main-content {

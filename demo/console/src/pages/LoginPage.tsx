@@ -259,6 +259,7 @@ export function LoginPage() {
           </Typography.Title>
           <Form
             form={form}
+            className="console-login-form"
             layout="vertical"
             requiredMark={false}
             initialValues={{ username: "demo", password: "demo" }}

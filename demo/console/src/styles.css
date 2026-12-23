@@ -248,6 +248,82 @@ html[data-console-theme="dark"] .console-login__orb--b::after {
   width: min(400px, 100%);
 }
 
+/*
+ * 进场：外壳浮起淡入 → 左侧品牌区文案逐行上浮 → 右侧 Logo + 标题、表单分两批上浮。
+ * 只动 opacity / transform。默认静止终态；完整动效只在未要求减弱时播放。
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .console-login-shell {
+    animation: console-login-shell-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .console-login-card > *,
+  .console-login-hero__mark,
+  .console-login-hero__kicker,
+  .console-login-hero__headline > span {
+    animation: console-login-item-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--login-enter-delay, 0s);
+  }
+
+  /* 右侧分两批：Logo + 标题一起 → 整个表单 */
+  .console-login-card > * {
+    --login-enter-delay: 0.2s;
+  }
+
+  .console-login-card > .console-login-form {
+    --login-enter-delay: 0.34s;
+  }
+
+  /* 左侧品牌区：Logo → 小标题 → 主标题逐行 */
+  .console-login-hero__mark {
+    --login-enter-delay: 0.22s;
+  }
+
+  .console-login-hero__kicker {
+    --login-enter-delay: 0.3s;
+  }
+
+  .console-login-hero__headline > span:nth-child(1) {
+    --login-enter-delay: 0.38s;
+  }
+
+  .console-login-hero__headline > span:nth-child(2) {
+    --login-enter-delay: 0.46s;
+  }
+
+  .console-login-hero__headline > span:nth-child(3) {
+    --login-enter-delay: 0.54s;
+  }
+
+  .console-login-hero__headline > span:nth-child(4) {
+    --login-enter-delay: 0.62s;
+  }
+}
+
+@keyframes console-login-shell-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes console-login-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .console-login-hero {
   display: none;
 }
@@ -321,9 +397,10 @@ html[data-console-theme="dark"] .console-login-shell::before {
 @media (min-width: 768px) {
   .console-login-shell {
     display: grid;
-    grid-template-columns: minmax(280px, 0.92fr) minmax(340px, 1fr);
+    /* 表单卡仍 400px；右侧栏收到 440，卡左右各留 20px。 */
+    grid-template-columns: minmax(280px, 1fr) minmax(400px, 440px);
     align-items: stretch;
-    width: min(1040px, 100%);
+    width: min(884px, 100%);
     min-height: 600px;
     padding: 14px;
     border-radius: 28px;
@@ -349,6 +426,9 @@ html[data-console-theme="dark"] .console-login-shell::before {
 
   .console-login-card {
     margin: auto;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
   }
 
   .console-login-hero {
@@ -1285,18 +1365,31 @@ html[data-console-theme="dark"] .ant-pro-sider .ant-menu-item-selected {
   color: var(--ant-color-text-tertiary);
 }
 
+@media (max-width: 380px) {
+  .console-login-card {
+    padding: 24px 16px 20px;
+  }
+}
+
 .console-login-title {
-  margin-top: 12px !important;
-  margin-bottom: 4px !important;
+  margin: 12px 0 20px !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  white-space: nowrap;
 }
 
 .console-login-captcha {
   width: 112px;
   height: 40px;
+  margin: 0;
   padding: 0;
   border: 0;
   background: #f5f5f5;
   cursor: pointer;
+  line-height: 0;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .console-login-captcha img {

@@ -19,7 +19,7 @@ export function BootSplash({ hint }: Props) {
   return (
     <div className="console-boot-splash" role="status" aria-live="polite" aria-busy="true">
       <div className="console-boot-splash__logo">
-        <img src={src} alt="" style={{ height: 40, width: "auto" }} />
+        <img src={src} alt="" style={{ height: 80, width: "auto" }} />
       </div>
       {hint ? <p className="console-boot-splash__hint">{hint}</p> : null}
     </div>

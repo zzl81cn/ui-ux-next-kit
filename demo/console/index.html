@@ -12,6 +12,76 @@
       rel="stylesheet"
     />
     <title>管理控制台</title>
+    <script>
+      // GitHub Pages 发版会整站替换，上一版带 hash 的 JS/CSS 立刻 404。
+      // 标签页若拿着旧 index.html 恢复（重开浏览器、还原刚关的 tab），入口脚本加载失败，页面会一直空白。
+      // 手动刷新能好，是因为重新拿到了新入口页。这里在同源构建资源失败时自动再取一次。
+      (function () {
+        var KEY = "console-stale-asset-reload";
+        function flagged() {
+          try {
+            return sessionStorage.getItem(KEY) === "1";
+          } catch (e) {
+            return true;
+          }
+        }
+        function mark() {
+          try {
+            sessionStorage.setItem(KEY, "1");
+          } catch (e) {}
+        }
+        function clear() {
+          try {
+            sessionStorage.removeItem(KEY);
+          } catch (e) {}
+        }
+        function isBuildAsset(el) {
+          if (!el || (el.tagName !== "SCRIPT" && el.tagName !== "LINK")) return false;
+          var raw = el.src || el.href || "";
+          if (!raw) return false;
+          try {
+            var url = new URL(raw, location.href);
+            return url.origin === location.origin && /\/assets\/.+\.(js|css)$/.test(url.pathname);
+          } catch (e) {
+            return false;
+          }
+        }
+        function recover() {
+          if (flagged()) return;
+          mark();
+          var next = new URL(location.href);
+          next.searchParams.set("_r", String(Date.now()));
+          location.replace(next.pathname + next.search + next.hash);
+        }
+        window.addEventListener(
+          "error",
+          function (event) {
+            if (isBuildAsset(event.target)) recover();
+          },
+          true,
+        );
+        function settle() {
+          var root = document.getElementById("root");
+          if (!root || root.childElementCount === 0) return false;
+          clear();
+          if (location.search.indexOf("_r=") !== -1) {
+            var clean = new URL(location.href);
+            clean.searchParams.delete("_r");
+            history.replaceState(null, "", clean.pathname + clean.search + clean.hash);
+          }
+          return true;
+        }
+        window.addEventListener("load", function () {
+          if (settle()) return;
+          var root = document.getElementById("root");
+          if (!root) return;
+          var obs = new MutationObserver(function () {
+            if (settle()) obs.disconnect();
+          });
+          obs.observe(root, { childList: true });
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

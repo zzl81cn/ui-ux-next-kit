@@ -2,7 +2,7 @@
 
 新项目默认走这条。本机 `docker build`、把 `dist` 拷到机器上，都不是正式发版。
 
-源流程对齐范本 `jenkins/Jenkinsfile`、`Dockerfile`、`docker-compose.prod.yml`、`docs/deploy-jenkins.md`。下面只保留「控制面镜像」这一层。执行端、浏览器、队列不进这只镜像。
+源流程按范本 `jenkins/Jenkinsfile`、`Dockerfile`、`docker-compose.prod.yml`、`docs/deploy-jenkins.md` 做。下面只保留「控制面镜像」这一层。执行端、浏览器、队列不进这只镜像。
 
 可运行的一份在 `demo/console`：`jenkins/Jenkinsfile`、`Dockerfile`、`docker-compose.prod.yml`。纯前端新项目复制这三份，改镜像名和部署目录。同仓还有 API 时，流水线阶段不变，镜像里改成下面的「一个服务」。
 
@@ -68,5 +68,5 @@ curl -fsS http://127.0.0.1/healthz
 ## 构建时不要做的
 
 - 不要在 Dockerfile 里写死仓库密码、库地址、密钥。
-- 不要为了「对齐」把执行端进程打进控制面镜像。
+- 不要为了和范本保持一致把执行端进程打进控制面镜像。
 - 不要在基础镜像参数之外再从 Docker Hub 拉一套运行时。构建机访问不到 `registry-1.docker.io`。

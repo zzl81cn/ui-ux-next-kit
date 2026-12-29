@@ -29,7 +29,7 @@ alwaysApply: false
 4. **测量**：列 body **禁止 `gap`**，卡片间距用 `margin`（与 pangea 同源坑：gap 会搞乱插入下标）。
 5. **性能**：拖拽中避免整板无意义 `setState`（应用 ref + 必要的 draft 更新）；`getPmRevision` 等订阅快照保持廉价（计数器），禁止在 getSnapshot 里全量 `JSON.stringify`。
 6. **无障碍 / 减弱动效**：`prefers-reduced-motion` 时关掉落点闪烁；让位与即时写入仍保留。
-7. **对齐 Jira（Atlassian Pragmatic DnD 设计规范，驱动现网 Jira）**，主推方案按下面参数，不要另起一套时长：
+7. **按 Jira 做（Atlassian Pragmatic DnD 设计规范，驱动现网 Jira）**，主推方案按下面参数，不要另起一套时长：
 
 | 项 | Jira 参数 | 本方案 |
 | --- | --- | --- |

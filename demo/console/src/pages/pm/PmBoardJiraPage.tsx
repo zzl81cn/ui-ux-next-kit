@@ -1,10 +1,11 @@
-import {
-  CopyOutlined,
+import Icon, {
   DeleteOutlined,
   DownOutlined,
   EditOutlined,
   EllipsisOutlined,
+  EyeInvisibleOutlined,
   InfoCircleOutlined,
+  MoreOutlined,
   PlusOutlined,
 } from "@ant-design/icons";
 import {
@@ -17,8 +18,8 @@ import {
   type DragUpdate,
   type DropResult,
 } from "@hello-pangea/dnd";
-import { Button, Input, Select, Space, Tooltip, message } from "antd";
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { App, Button, Dropdown, Input, Select, Space, Tooltip, message } from "antd";
+import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { DangerConfirm } from "../../components/DangerConfirm";
 import { PmBoardEngineSwitch } from "../../components/PmBoardEngineSwitch";
@@ -27,6 +28,7 @@ import { PmTaskModal, type PmTaskModalMode } from "../../components/PmTaskModal"
 import { PmTaskMoreDrawer } from "../../components/PmTaskMoreDrawer";
 import { prefersReducedMotion } from "../../lib/motion";
 import { orderTasksByIds } from "../../lib/pmBoardOrder";
+import { usePmBoardJiraEnter } from "./usePmBoardJiraEnter";
 import {
   applyBoardDrag,
   ensureBoardColumnOrder,
@@ -52,6 +54,28 @@ import {
 
 const COLUMNS: PmTaskStatus[] = ["todo", "doing", "done"];
 
+/** 列隐藏持久化键 */
+const HIDDEN_COLS_KEY = "pm-jira-hidden-cols";
+
+function loadHiddenCols(): PmTaskStatus[] {
+  try {
+    const raw = localStorage.getItem(HIDDEN_COLS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((c) => COLUMNS.includes(c)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHiddenCols(cols: PmTaskStatus[]) {
+  try {
+    localStorage.setItem(HIDDEN_COLS_KEY, JSON.stringify(cols));
+  } catch {
+    // 写不进去本次会话仍生效
+  }
+}
+
 type CardTiltSide = "left" | "right";
 
 /** 拖起倾斜；落点动画开始即回正，角度走内层 CSS，不塞进库的 transform。 */
@@ -68,6 +92,20 @@ function tiltSideForColumns(sourceStatus: PmTaskStatus, destStatus: PmTaskStatus
 
 function IssueTypeIcon({ type }: { type: PmIssueType }) {
   return <span className={`pm-jira-type-icon pm-jira-type-icon--${type}`} aria-hidden />;
+}
+
+/** GitHub Octicon copy：两块叠放的圆角方框。走 antd Icon，尺寸跟旁边的图标同一档。 */
+function CopyOcticonSvg() {
+  return (
+    <svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z" />
+      <path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z" />
+    </svg>
+  );
+}
+
+function CopyOcticon() {
+  return <Icon component={CopyOcticonSvg} />;
 }
 
 function PriorityIcon({ priority }: { priority?: PmTaskPriority }) {
@@ -168,7 +206,7 @@ function BoardTaskCard(props: {
         </div>
 
         {/* 灰底下延：状态条 + 操作；白主卡叠在上面 */}
-        <div className="pm-jira-card__rail">
+        <footer className="pm-jira-card__rail">
           {task.needsInput ? (
             <span className="pm-jira-card__needs">
               <span className="pm-jira-card__needs-icon" aria-hidden>
@@ -182,7 +220,7 @@ function BoardTaskCard(props: {
           ) : (
             <span className="pm-jira-card__rail-spacer" />
           )}
-          <div className="pm-task-card__actions pm-jira-card__actions">
+          <div className="pm-jira-card__actions">
             <Tooltip title="编辑">
               <Button
                 type="link"
@@ -197,8 +235,8 @@ function BoardTaskCard(props: {
               <Button
                 type="link"
                 size="small"
-                icon={<CopyOutlined />}
-                aria-label="复制"
+                icon={<CopyOcticon />}
+                aria-label={`复制 ${task.title}`}
                 onMouseDown={(e) => e.stopPropagation()}
                 onClick={() => onCopy(task)}
               />
@@ -232,7 +270,7 @@ function BoardTaskCard(props: {
               />
             </Tooltip>
           </div>
-        </div>
+        </footer>
       </div>
     </article>
   );
@@ -261,6 +299,35 @@ export function PmBoardJiraPage() {
   const [tiltSide, setTiltSide] = useState<CardTiltSide>("right");
   const [dragOverStatus, setDragOverStatus] = useState<PmTaskStatus | null>(null);
   const dragSourceStatus = useRef<PmTaskStatus | null>(null);
+  const [hiddenCols, setHiddenCols] = useState<PmTaskStatus[]>(loadHiddenCols);
+  const pmBoardJiraRootRef = useRef<HTMLDivElement | null>(null);
+  usePmBoardJiraEnter(pmBoardJiraRootRef);
+
+  const { message: messageApi } = App.useApp();
+
+  const persistHidden = useCallback((next: PmTaskStatus[]) => {
+    setHiddenCols(next);
+    saveHiddenCols(next);
+  }, []);
+
+  const hideColumn = useCallback(
+    (id: PmTaskStatus) => {
+      if (hiddenCols.includes(id)) return;
+      if (COLUMNS.length - hiddenCols.length <= 1) {
+        messageApi.warning("至少留一列");
+        return;
+      }
+      persistHidden([...hiddenCols, id]);
+    },
+    [hiddenCols, persistHidden, messageApi],
+  );
+
+  const showColumn = useCallback(
+    (id: PmTaskStatus) => {
+      persistHidden(hiddenCols.filter((c) => c !== id));
+    },
+    [hiddenCols, persistHidden],
+  );
 
   const tasks = useMemo(() => {
     if (!projectId) return [];
@@ -366,7 +433,7 @@ export function PmBoardJiraPage() {
   }
 
   return (
-    <div className="console-page pm-page pm-board-page pm-board-page--jira">
+    <div ref={pmBoardJiraRootRef} className="console-page pm-page pm-board-page pm-board-page--jira">
       <PmContextBar project={project} />
       <div className="pm-board-toolbar">
         <Space wrap>
@@ -393,8 +460,13 @@ export function PmBoardJiraPage() {
       </div>
 
       <DragDropContext onDragStart={onDragStart} onDragUpdate={onDragUpdate} onDragEnd={onDragEnd}>
-        <div className="pm-board-columns">
-          {COLUMNS.map((status) => {
+        <div
+          className="pm-board-columns"
+          style={{
+            gridTemplateColumns: `repeat(${dragOverStatus ? COLUMNS.length : COLUMNS.filter((c) => !hiddenCols.includes(c)).length}, minmax(0, 1fr))${dragOverStatus ? "" : hiddenCols.length ? " auto" : ""}`,
+          }}
+        >
+          {(dragOverStatus ? COLUMNS : COLUMNS.filter((c) => !hiddenCols.includes(c))).map((status) => {
             const visibleInCol = visibleTasksFor(status);
             const isDropTarget = dragOverStatus === status;
             return (
@@ -404,7 +476,32 @@ export function PmBoardJiraPage() {
               >
                 <header className="pm-board-column__head pm-jira-column__head">
                   <span>{PM_TASK_STATUS_LABEL[status]}</span>
-                  <em>{visibleInCol.length}</em>
+                  <span className="pm-jira-column__head-end">
+                    <em>{visibleInCol.length}</em>
+                    <Dropdown
+                      trigger={["click"]}
+                      menu={{
+                        items: [
+                          {
+                            key: "hide",
+                            icon: <EyeInvisibleOutlined />,
+                            label: "隐藏此列",
+                            disabled: COLUMNS.length - hiddenCols.length <= 1 && !dragOverStatus,
+                          },
+                        ],
+                        onClick: ({ key }) => {
+                          if (key === "hide") hideColumn(status);
+                        },
+                      }}
+                    >
+                      <Button
+                        type="text"
+                        size="small"
+                        icon={<MoreOutlined />}
+                        aria-label={`${PM_TASK_STATUS_LABEL[status]} 列操作`}
+                      />
+                    </Dropdown>
+                  </span>
                 </header>
                 <Droppable droppableId={status}>
                   {(provided, dropSnapshot) => (
@@ -457,6 +554,25 @@ export function PmBoardJiraPage() {
               </section>
             );
           })}
+          {!dragOverStatus && hiddenCols.length > 0 ? (
+            <aside className="pm-jira__hidden" aria-label="已隐藏的列">
+              <div className="pm-jira__hidden-title">已隐藏</div>
+              {hiddenCols.map((col) => {
+                const n = getTasksByProject(project.id).filter((t) => t.status === col).length;
+                return (
+                  <button
+                    key={col}
+                    type="button"
+                    className="pm-jira__hidden-item"
+                    onClick={() => showColumn(col)}
+                  >
+                    <span>{PM_TASK_STATUS_LABEL[col]}</span>
+                    <em>{n}</em>
+                  </button>
+                );
+              })}
+            </aside>
+          ) : null}
         </div>
       </DragDropContext>
 

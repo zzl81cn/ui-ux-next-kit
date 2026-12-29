@@ -45,9 +45,9 @@ Cursor Agent Skill。同事打开本文件。Cursor 读 `SKILL.md`。写界面�
 | **只做设计规范对齐**（壳/表/分页样式；业务不动） | 「XX 页只做设计规范对齐『筛选列表』/『执行记录』（或本仓库已还原的样板页），**业务规则一律不动**。」 |
 | 查样式污染 / 硬编码色 / `.ant-*` 全局覆盖 | 「用 ui-ux-next-kit 检查样式污染」 |
 
-**「设计对齐」vs「还原/抄功能」：** 只说「对齐 XX」容易被理解成状态 Tab、筛选字段、操作显隐、接口也一起改。要**只换皮**时，必须带上 **「只做设计规范对齐」+「业务规则一律不动」**。
+**「只换设计壳」vs「还原/抄功能」：** 只说「对齐 XX」容易被理解成状态 Tab、筛选字段、操作显隐、接口也一起改。要**只换皮**时，必须带上 **「只做设计规范对齐」+「业务规则一律不动」**。
 
-- **要对齐的（设计壳）**：状态 Tabs 壳、筛选卡外观、ProCard / `.console-pro-table`、满高表 / 动态表高、分页文案与布局、操作列右固定 + link 按钮、深浅主题 token。
+- **要按规范改的（设计壳）**：状态 Tabs 壳、筛选卡外观、ProCard / `.console-pro-table`、满高表 / 动态表高、分页文案与布局、操作列右固定 + link 按钮、深浅主题 token。
 - **不要动的（业务规则）**：状态枚举与默认 Tab、筛选项集合、何时可点操作、接口参数与返回语义、权限与轮询策略。
 
 需要收窄时再补一句，例如：「筛选和操作逻辑保持现状。」
@@ -153,14 +153,14 @@ cd demo/console && pnpm install && pnpm dev
 ### 图表（演示）
 
 - 侧栏一级 **图表**（演示数据与文案自有，不复用公开示例原文）：
-  - **键盘图**（`#/charts/keyboard`）：双轴柱 + 色带；入场 / 交互对齐「每日操作量」。
+  - **键盘图**（`#/charts/keyboard`）：双轴柱 + 色带；入场 / 交互按「每日操作量」改。
   - **折线图**（二级目录）：
     - **折线图**（`#/charts/line`）：近两小时派单量三线平滑面积；主题色、tooltip 跟手、重播 / 减少动效。
     - **预测趋势**（`#/charts/forecast`）：历史 / 切分日 / 预测三段，带波动区间与滑块控制，可单图或双图对比；规范见 `references/forecast-trend-spec.md`。
   - **混合图**（`#/charts/mix`）：全年计划 / 手动堆叠柱 + 合计折线，带底部 dataZoom。
   - **各任务用时占比**（`#/charts/duration`）、**执行时间轴**（`#/charts/timeline`）：与数据统计页同一组件。
 
-### 尚未对齐契约
+### 尚未按契约改完
 
 - 数据统计「当前任务 → 运行日志」窄屏仍是桌面抽屉宽度，未改底部弹层。
 - 「管理机器人」穿梭弹层已按契约做了（执行机页点组内头像进入）。
@@ -231,7 +231,7 @@ cp .cursor/skills/ui-ux-next-kit/templates/cursor-rules/*.mdc .cursor/rules/
 
 把《UI/UX 审计套件》打包成开源、可一键安装的 **Agent Skill Kit**：对前端项目做只读 UI/UX 审计，在**项目根目录**落盘结构化报告，并输出可直接交给修复 Agent 的分组 Prompt。
 
-**Kit** 表示这是可扩展的工程资产包——当前主能力是审计与修复分组；后续可在同一仓库下增加脚手架、DESIGN 对齐检查等 Skill，而不改品牌名。
+**Kit** 表示这是可扩展的工程资产包——当前主能力是审计与修复分组；后续可在同一仓库下增加脚手架、按 DESIGN 核对等 Skill，而不改品牌名。
 
 这样做不只是方便团队在多项目里复用同一套规则，也契合现代 **Agentic Engineering**（AI 辅助工程）的趋势——把审计基准、扫描脚本和防翻车修复 Prompt 沉淀成工程资产，而不是散落在对话里的一次性提示词。
 
@@ -314,7 +314,7 @@ ui-ux-next-kit/                   # 仓库目录（Skill 名：ui-ux-next-kit）
     ├── report-template.md        # 审计报告模板
     ├── cursor-rules/             # 实施时复制到目标项目 .cursor/rules/
     │   ├── frontend-stack.mdc    # 框架版本与 antd 6 API（源自范本 console-antd-v6）
-    │   └── figma-handoff.mdc     # 预防：Arco 不硬套，token 对齐，保留 antd 交互
+    │   └── figma-handoff.mdc     # 预防：Arco 不硬套，按规格改 token，保留 antd 交互
     └── fix-prompts/              # 分组修复 Prompt（含防翻车底线）
         ├── base.md
         ├── P-A-tokens.md

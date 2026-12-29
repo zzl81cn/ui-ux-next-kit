@@ -13,7 +13,7 @@
 | `apps/console` | Vite SPA | 只做界面。不读数据库，不写 SQL |
 | `apps/api` | Rust + Axum + utoipa | 接口、鉴权、落库。不渲染页面 |
 | `contracts/openapi.yaml` | 契约 | 两边唯一的接口说明 |
-| `apps/worker`、`packages/core` | 执行面 | 只有带执行端的产品才有。新的管理后台不要为了「对齐架构」把它们带上 |
+| `apps/worker`、`packages/core` | 执行面 | 只有带执行端的产品才有。新的管理后台不要为了和范本架构保持一致把它们带上 |
 
 pnpm workspace 把 `apps/*` 和 `packages/*` 放在同一个仓库，方便一起克隆、一起发版。控制台和 API 仍然是两个应用：开发时各起各的进程，类型通过契约对接，不通过互相 import 源码对接。
 

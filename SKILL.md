@@ -13,6 +13,27 @@ description: >-
 
 还原界面时先读本节，再往下看审计。审计才是只读。
 
+## 话术
+
+回复用户、写审计报告、写修复 Prompt 和规范条目时，不要用“对齐”表示“改成一致”。
+做界面时它容易和左对齐、居中对齐混淆。按实际意思改用：
+
+| 实际意思 | 用词 | 例句 |
+|---|---|---|
+| 照着标准做 | 照着做、按……改 | 按 kit 改用户区 |
+| 两边要相同 | 和……保持一致 | 用户区和 kit 保持一致 |
+| 缺了几项 | 补齐 | 补齐 kit 里还缺的三项 |
+| 多处写法不同 | 统一 | 顶栏样式统一成 kit 那套 |
+| 照设计稿或规范实现 | 还原 | 按设计稿还原登录页 |
+| 让人知道 | 同步 | 进度同步给大家 |
+| 核实理解 | 确认 | 这个需求再确认一下 |
+| 消除分歧 | 达成一致、统一口径 | 对外说法先统一口径 |
+
+要求：
+- 说清楚改什么、以哪份为准。写“把用户名改成字重 600，以 kit 为准”，不要只写“和 kit 保持一致”。
+- “对齐”只用于版面位置，例如左对齐、居中对齐、基线对齐。
+- 用户说“对齐”时照常理解和执行，不用纠正用户。
+
 ## 还原界面
 
 用户要还原、对齐、实现某一页时：
@@ -66,7 +87,7 @@ description: >-
 
 1. 读 `package.json`、主题/Token 文件、公共组件目录、Layout、`.cursor/rules` / lint。
 2. 对照 `references/tech-stacks.md` 与 `references/exemplar-rpa-console.md` 划定三档之一。新项目以参考控制台为范本：框架版本看「要沿用的」，列表 / 筛选 / 空状态 / 动效看「已经验证、新项目要写成规范的」。仓库要不要前后端同仓，看 `references/exemplar-rpa-architecture.md`，那是可选项。发版默认 Jenkins 打 Docker 镜像，见 `references/exemplar-deploy.md`。规范正文不写具体公司或产品名。
-3. 有 Figma：用 MCP；`get_variable_defs` 传**具体帧** node-id，手机/PC 分开；空结果则 `get_design_context` 取色值，并写「设计稿未使用变量」。交付若是 Arco，按 `references/figma-handoff.md`：不要硬套成组件，代码仍是 antd v6，只取色、字号、间距、圆角做 token 对齐。
+3. 有 Figma：用 MCP；`get_variable_defs` 传**具体帧** node-id，手机/PC 分开；空结果则 `get_design_context` 取色值，并写「设计稿未使用变量」。交付若是 Arco，按 `references/figma-handoff.md`：不要硬套成组件，代码仍是 antd v6，只取色、字号、间距、圆角，按设计稿改 token。
 4. 仅有线上地址：用 DOM 前缀 / 脚本 / 样式体积与选择器重合 / 同类控件类名套数归档；源码项标「未覆盖」。
 
 基准缺失或互相矛盾（两套主色、两套 Layout、两个 UI 库、有 Token 无组件层）本身就是发现，通常 ≥ Medium。

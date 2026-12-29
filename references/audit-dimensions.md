@@ -59,7 +59,7 @@ message / notification / 确认用法；术语；中英混用；错误是否告�
 
 ## H. 框架适配
 
-弹层挂载与 z-index；表单受控混用；全局覆盖 `.ant-*` / `.el-*`；主题闪烁 / hydration；locale。Figma 交付是 Arco 时，不把「没用 Arco 组件」算进本维。全局改写 `.ant-btn` 导致 `loading`、`disabled`、`danger`、`type` 失效，记 High。其余大面积内部类名覆盖按 `references/figma-handoff.md` 记。修复方向是 token 对齐，覆盖分批删，按钮改回 antd `Button`。
+弹层挂载与 z-index；表单受控混用；全局覆盖 `.ant-*` / `.el-*`；主题闪烁 / hydration；locale。Figma 交付是 Arco 时，不把「没用 Arco 组件」算进本维。全局改写 `.ant-btn` 导致 `loading`、`disabled`、`danger`、`type` 失效，记 High。其余大面积内部类名覆盖按 `references/figma-handoff.md` 记。修复方向是按规格改 token，覆盖分批删，按钮改回 antd `Button`。
 
 ## I. 工程卡口
 

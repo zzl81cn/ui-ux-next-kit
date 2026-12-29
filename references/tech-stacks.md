@@ -7,7 +7,7 @@
 框架仍是 React 19 + Ant Design 6，并带上范本里的 ProComponents、ProLayout、React Router 7、TanStack Query、OpenAPI 类型生成。主色 `#1f6feb`，主题只走 `ConfigProvider`。
 
 - 新项目、从无组件库迁入的项目：按范本起，不另选 UI 库，不采用更低的 React / Ant Design 主版本。
-- 已在用 React + Ant Design 但低于 19 或 6，或没有 ProLayout / 统一主题：版本和壳的差距单独记一条，排期对齐范本。单次样式修复不顺手升级、不顺手换壳。
+- 已在用 React + Ant Design 但低于 19 或 6，或没有 ProLayout / 统一主题：版本和壳的差距单独记一条，排期按范本改。单次样式修复不顺手升级、不顺手换壳。
 
 ## 为什么固定这套
 

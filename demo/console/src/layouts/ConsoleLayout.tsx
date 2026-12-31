@@ -234,7 +234,7 @@ function DesktopShell() {
                   { key: "account", icon: <SettingOutlined />, label: "个人设置" },
                   { key: "password", icon: <LockOutlined />, label: "修改密码" },
                   { type: "divider" },
-                  { key: "out", icon: <LogoutOutlined />, label: "退出登录" },
+                  { key: "out", className: "console-user-trigger__logout", icon: <LogoutOutlined />, label: "退出登录" },
                 ],
                 onClick: ({ key }) => {
                   if (key === "account") {

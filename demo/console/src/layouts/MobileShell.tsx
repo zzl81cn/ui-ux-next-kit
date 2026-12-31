@@ -1,5 +1,5 @@
-import { LeftOutlined, MenuOutlined, UserOutlined } from "@ant-design/icons";
-import { Avatar } from "antd";
+import { LeftOutlined, LockOutlined, LogoutOutlined, MenuOutlined, SettingOutlined, UserOutlined } from "@ant-design/icons";
+import { Avatar, Tag } from "antd";
 import { Collapse, ConfigProvider, Popup, SafeArea } from "antd-mobile";
 import zhCN from "antd-mobile/es/locales/zh-CN";
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -216,11 +216,10 @@ export function MobileShell() {
         bodyClassName="mobile-shell__popup"
         destroyOnClose
       >
-        <SafeArea position="top" />
         <div className="mobile-shell__menu">
           <div className="mobile-shell__menu-head">
             <div className="mobile-shell__menu-name">demo</div>
-            <div className="mobile-shell__menu-role">管理员</div>
+            <Tag className="mobile-shell__menu-role">管理员</Tag>
           </div>
 
           <div className="mobile-shell__menu-section">
@@ -250,6 +249,9 @@ export function MobileShell() {
 
           <div className="mobile-shell__menu-section mobile-shell__menu-links">
             <button type="button" onClick={() => go("/account/settings")}>
+              <span className="mobile-shell__nav-icon">
+                <SettingOutlined />
+              </span>
               个人设置
             </button>
             <button
@@ -259,21 +261,27 @@ export function MobileShell() {
                 navigate("/account/settings?open=password");
               }}
             >
+              <span className="mobile-shell__nav-icon">
+                <LockOutlined />
+              </span>
               修改密码
             </button>
             <button
               type="button"
+              className="mobile-shell__menu-links-logout"
               onClick={() => {
                 setMenuOpen(false);
                 clearSession();
                 navigate("/login", { replace: true });
               }}
             >
+              <span className="mobile-shell__nav-icon">
+                <LogoutOutlined />
+              </span>
               退出登录
             </button>
           </div>
         </div>
-        <SafeArea position="bottom" />
       </Popup>
     </div>
     </ConfigProvider>

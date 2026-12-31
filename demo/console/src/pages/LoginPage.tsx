@@ -1,10 +1,12 @@
-import { Button, Form, Input, Space, Typography, message, type InputRef } from "antd";
+import { Button, Form, Input, Space, Tag, Typography, message, type InputRef } from "antd";
+import { CheckCircleFilled, LoadingOutlined } from "@ant-design/icons";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import feishuMark from "../assets/feishu-logo.svg";
 import { PRODUCT_LOGO, PRODUCT_LOGO_INK, PRODUCT_NAME } from "../brand";
 import { BootSplash } from "../components/BootSplash";
 import { loadCaptchaSettings } from "../lib/consolePrefs";
+import { prefersReducedMotion } from "../lib/motion";
 import { DEFAULT_LOGIN_HERO_KICKER, loginHeroLines, loginHeroMark, useSiteBrand } from "../lib/siteBrand";
 import { issueCaptcha, login } from "../mock/data";
 import { hasSession, saveSession } from "../lib/session";
@@ -14,12 +16,52 @@ function seal(value: string) {
   return btoa(unescape(encodeURIComponent(value)));
 }
 
+/** 登录成功后的分步补间时长（与 styles.css 各动画时长配套）：
+ *  0ms 登录框内元素集体退场（右侧 Logo+标题+表单 0.1s 退干净，左侧 hero 0.18s 退完）
+ *  → 140ms check-circle 结果卡进场（右侧退干净后，约 0.6s 播完）→ 停留 2.6s → 整壳淡出（0.3s）→ 跳转 */
+const LOGIN_SUCCESS_HOLD_MS = 2600;
+
+/** 结果卡进场时机：右侧批 0.1s 完全退干净后再进场，避免与表单淡出重叠产生残影 */
+const LOGIN_REVERSE_OUT_MS = 140;
+
+/** 整壳退场时长：结果卡停留结束后外壳淡出，淡完再跳转 */
+const LOGIN_LEAVE_MS = 300;
+
+/** 补间动画期间冻结按钮上的 loading 图标：成功后不再走 submitting，避免图标被重置 */
+function LoginButton({ loading }: { loading: boolean }) {
+  const [frozen, setFrozen] = useState(false);
+  const prev = useRef(false);
+  useEffect(() => {
+    if (prev.current && !loading) {
+      setFrozen(true);
+      return;
+    }
+    prev.current = loading;
+    if (loading) setFrozen(false);
+  }, [loading]);
+  return (
+    <Button type="primary" htmlType="submit" size="large" block loading={loading || frozen}>
+      登录
+    </Button>
+  );
+}
+
 export function LoginPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [form] = Form.useForm<{ username: string; password: string; captcha_code: string }>();
   const [captcha, setCaptcha] = useState<{ captcha_id: string; image: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  /** 登录成功的分步补间态：hero → " → " → 表单退场 → 结果卡进场 */
+  const [loginSucceeded, setLoginSucceeded] = useState(false);
+  const [loginHeroOut, setLoginHeroOut] = useState(false);
+  const [loginFormOut, setLoginFormOut] = useState(false);
+  /** 结果卡进场态：逆序退场播完后挂上，check-circle 结果卡出现并停留 */
+  const [loginSuccess, setLoginSuccess] = useState(false);
+  /** 整壳退场态：结果卡停留结束后外壳淡出，淡完再跳转 */
+  const [loginLeaving, setLoginLeaving] = useState(false);
+  const successTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const successTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   /** 已有会话时先 splash 再跳转，避免登录卡闪一下 */
   const [gate, setGate] = useState<"checking" | "login" | "in">(hasSession() ? "checking" : "login");
   /** 极光画布延后挂载：先让登录卡可点，再在空闲时挂特效，避免移动端开页假死 */
@@ -125,6 +167,12 @@ export function LoginPage() {
     () => () => {
       window.cancelAnimationFrame(frame.current);
       frame.current = 0;
+      if (successTimer.current != null) {
+        window.clearTimeout(successTimer.current);
+        successTimer.current = null;
+      }
+      for (const id of successTimers.current) window.clearTimeout(id);
+      successTimers.current = [];
     },
     [],
   );
@@ -200,7 +248,29 @@ export function LoginPage() {
         return;
       }
       saveSession();
-      navigate(redirect.startsWith("/") ? redirect : "/stats", { replace: true });
+      // 逆序退场：登录框内元素按进场逆序退场（表单 → Logo+标题 → hero 各元素），退完再 check-circle 进场，停留后整壳淡出跳转。
+      // 减弱动效时不播动画，直接跳转。
+      if (prefersReducedMotion()) {
+        navigate(redirect.startsWith("/") ? redirect : "/stats", { replace: true });
+        return;
+      }
+      setLoginSucceeded(true);
+      // 逆序退场：hero 与表单同时挂 is-out，各自按 CSS 错峰逆序退场；退完后结果卡进场
+      successTimers.current.push(
+        window.setTimeout(() => setLoginHeroOut(true), 0),
+        window.setTimeout(() => setLoginFormOut(true), 0),
+        // 逆序退场播完，结果卡进场并停留
+        window.setTimeout(() => setLoginSuccess(true), LOGIN_REVERSE_OUT_MS),
+      );
+      successTimer.current = window.setTimeout(() => {
+        successTimer.current = null;
+        // 整壳退场：淡出后再跳转，避免成功态硬切到目标页
+        setLoginLeaving(true);
+        successTimer.current = window.setTimeout(() => {
+          successTimer.current = null;
+          navigate(redirect.startsWith("/") ? redirect : "/stats", { replace: true });
+        }, LOGIN_LEAVE_MS);
+      }, LOGIN_REVERSE_OUT_MS + LOGIN_SUCCESS_HOLD_MS);
     } finally {
       setSubmitting(false);
     }
@@ -234,8 +304,17 @@ export function LoginPage() {
           <span className="console-login__orb console-login__orb--b" />
         </div>
       ) : null}
-      <div className="console-login-shell" ref={shellRef} onMouseMove={trackPointer} onMouseLeave={leavePointer}>
-        <aside className="console-login-hero" aria-hidden="true">
+      <div
+        className={
+          loginSucceeded
+            ? `console-login-shell${loginLeaving ? " is-success is-leaving" : ""}`
+            : "console-login-shell"
+        }
+        ref={shellRef}
+        onMouseMove={trackPointer}
+        onMouseLeave={leavePointer}
+      >
+        <aside className={loginHeroOut ? "console-login-hero is-out" : "console-login-hero"} aria-hidden="true">
           <span className="console-login-hero__drift" />
           {heroMarkShown ? <img className="console-login-hero__mark" src={heroMarkShown} alt="" draggable={false} /> : null}
           <div className="console-login-hero__copy">
@@ -247,7 +326,7 @@ export function LoginPage() {
             </p>
           </div>
         </aside>
-        <div className="console-login-card">
+        <div className={`console-login-card${loginFormOut ? " is-out" : ""}${loginSuccess ? " is-success" : ""}`}>
           <img
             src={loginLogo}
             alt={brand.site_name || PRODUCT_NAME}
@@ -290,9 +369,7 @@ export function LoginPage() {
                 </Space.Compact>
               </Form.Item>
             ) : null}
-            <Button type="primary" htmlType="submit" size="large" block loading={submitting}>
-              登录
-            </Button>
+            <LoginButton loading={submitting} />
             {/* 未接通前禁用；接通后改回可点并整页跳转 */}
             <Button className="console-login-feishu" disabled>
               <img src={feishuMark} alt="" width={18} height={18} />
@@ -300,6 +377,24 @@ export function LoginPage() {
             </Button>
           </Form>
         </div>
+        {/* 登录成功的补间终态：与「执行详情」抽屉顶部结果区同一套 check-circle 结果卡，
+            图标 → 标题 → 副标题 → 标签按抽屉的错峰顺序进场。
+            挂在 shell 下、盖住整个外壳（原 hero + 表单的位置），而不是只在表单卡里 */}
+        {loginSuccess ? (
+          <div className="console-login-success" role="status">
+            <span className="console-login-success__icon">
+              <CheckCircleFilled />
+            </span>
+            <div className="console-login-success__title">登录成功</div>
+            <div className="console-login-success__sub">
+              正在进入 {brand.site_name || PRODUCT_NAME}，即将跳转…
+            </div>
+            <div className="console-login-success__tags">
+              <Tag color="success">成功</Tag>
+              <Tag icon={<LoadingOutlined />}>进入工作台</Tag>
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );

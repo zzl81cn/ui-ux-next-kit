@@ -70,6 +70,8 @@ function buildCenterTitle(
     };
   }
   const pct = total > 0 ? Math.round((slice.value / total) * 100) : 0;
+  // 中心百分比数值放大 1.5 倍；% 与行高按原比例同步缩放
+  const pctNum = Math.round(titleNum * 1.5);
   return {
     text: `{n|${pct}}{p|%}\n{s|${slice.name}}`,
     left: "center" as const,
@@ -79,20 +81,20 @@ function buildCenterTitle(
         // 相对基线略抬高：仍用 bottom，给 % 加一点底内边距做光学校正（纯基线会显得沉）
         n: {
           fontFamily: NUM_FONT,
-          fontSize: titleNum,
+          fontSize: pctNum,
           fontWeight: 700,
           color: ink,
-          lineHeight: titleNum,
+          lineHeight: pctNum,
           align: "center" as const,
           verticalAlign: "bottom" as const,
         },
         p: {
           fontFamily: NUM_FONT,
-          fontSize: Math.round(titleNum * 0.55),
+          fontSize: Math.round(pctNum * 0.55),
           fontWeight: 650,
           color: ink,
-          lineHeight: titleNum,
-          padding: [0, 0, Math.max(2, Math.round(titleNum * 0.12)), 2] as [number, number, number, number],
+          lineHeight: pctNum,
+          padding: [0, 0, Math.max(2, Math.round(pctNum * 0.12)), 2] as [number, number, number, number],
           verticalAlign: "bottom" as const,
         },
         s: { fontSize: titleSub, fontWeight: 500, color: muted, lineHeight: titleSub + 8, align: "center" as const },

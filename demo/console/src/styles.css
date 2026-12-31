@@ -257,6 +257,13 @@ html[data-console-theme="dark"] .console-login__orb--b::after {
     animation: console-login-shell-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
+  /* 成功补间层不参与进场队列（它是登录成功后才挂上的）。
+     这条只清掉「进场动画」这一项；成功层的进场 / 图标 / 文字动画定义在文件后面，
+     那里用 .console-login-shell > .console-login-success（同权重、靠后）覆盖回来 */
+  .console-login-shell > .console-login-success {
+    animation: none;
+  }
+
   .console-login-card > *,
   .console-login-hero__mark,
   .console-login-hero__kicker,
@@ -321,6 +328,19 @@ html[data-console-theme="dark"] .console-login__orb--b::after {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* 进场逆序退场：沿进场反方向（向上）上浮淡出 */
+@keyframes console-login-item-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
   }
 }
 
@@ -1465,6 +1485,189 @@ html[data-console-theme="light"] .console-login .ant-input-affix-wrapper > input
 html[data-console-theme="light"] .console-login .ant-input-affix-wrapper > input.ant-input:autofill,
 html[data-console-theme="light"] .console-login .ant-input-affix-wrapper > input.ant-input:autofill:focus {
   box-shadow: 0 0 0 1000px var(--ant-color-bg-container) inset !important;
+}
+
+/*
+ * 登录成功补间（逆序退场 → check-circle 进场 → 整壳退场跳转）。
+ * 登录框内元素按进场逆序退场：表单先退 → Logo + 标题退 → 左栏 hero 各元素逆序退
+ * （hero 子元素进场是 Logo→小标题→主标题逐行，退场即主标题行→小标题→Logo 逐行反向上浮），
+ * 全部退完后登录框原位换成「执行详情」抽屉顶部结果区同款的 check-circle 结果卡
+ * （大对勾 → 主标题 → 副标题 → 状态标签）。
+ * 只动 opacity / transform，缓动与登录卡进场一致。
+ * 停留 LOGIN_SUCCESS_HOLD_MS 后跳转；减弱动效时不播，直接跳转（JS 侧拦住了）。
+ */
+
+/* 整壳退场：只在最后 0.3s 淡出，露出底下的极光背景 */
+.console-login-shell.is-success.is-leaving {
+  animation: console-login-shell-leave 0.3s ease-in both;
+}
+
+/*
+ * 集体退场：右侧 Logo + 标题 + 表单 与 左侧 hero 整套元素同时上浮淡出，
+ * 不再逐元素错峰，避免右侧「闪一下」与 check-circle 进场冲突。
+ * 右侧批时长 0.1s（最快退干净），左侧 hero 批 0.18s；
+ * check-circle 结果卡在右侧批完全退干净后才进场，避免与表单淡出重叠产生残影。
+ */
+.console-login-card.is-out > .console-login-form,
+.console-login-card.is-out > img,
+.console-login-card.is-out > .console-login-title {
+  pointer-events: none;
+  animation: console-login-item-out 0.1s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+}
+
+/* 左栏 hero 整套（面板 + 各元素）一起退场 */
+@media (min-width: 768px) {
+  .console-login-hero.is-out,
+  .console-login-hero.is-out .console-login-hero__mark,
+  .console-login-hero.is-out .console-login-hero__kicker,
+  .console-login-hero.is-out .console-login-hero__headline > span {
+    animation: console-login-item-out 0.18s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+  }
+}
+
+/* 窄屏没有左栏，hero 直接淡出 */
+@media (max-width: 767px) {
+  .console-login-hero.is-out {
+    animation: console-login-success-out 0.32s ease-in both;
+  }
+}
+
+.console-login-card.is-success {
+  min-height: 320px;
+}
+
+/* 子元素已由 is-out 退场隐藏，is-success 不再重复挂退场动画（避免重启动画产生残影闪现） */
+
+.console-login-success {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+/* 成功层进场动画：写在隔离规则之后、用 .console-login-shell > 前缀保持同权重，靠后者胜出 */
+.console-login-shell > .console-login-success {
+  animation: console-login-success-in 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+}
+
+.console-login-success__icon {
+  font-size: 84px;
+  line-height: 1;
+  color: var(--ant-color-success, #52c41a);
+  animation: console-login-success-icon-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0s backwards;
+}
+
+.console-login-success__title {
+  margin-top: 16px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  color: var(--ant-color-text);
+  animation: console-login-success-up 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.07s backwards;
+}
+
+.console-login-success__sub {
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--ant-color-text-tertiary);
+  animation: console-login-success-up 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.13s backwards;
+}
+
+.console-login-success__tags {
+  margin-top: 16px;
+  font-size: 18px;
+  animation: console-login-success-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.19s backwards;
+}
+
+@keyframes console-login-success-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.985);
+  }
+}
+
+/* 整壳退场：只淡出，露出极光背景 */
+@keyframes console-login-shell-leave {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes console-login-success-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes console-login-success-icon-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes console-login-success-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 登录成功补间：减弱动效时不播，结果卡直接以终态出现（跳转由 JS 侧直接处理） */
+@media (prefers-reduced-motion: reduce) {
+  .console-login-shell.is-success,
+  .console-login-shell.is-success.is-leaving,
+  .console-login-hero.is-out,
+  .console-login-hero.is-out .console-login-hero__mark,
+  .console-login-hero.is-out .console-login-hero__kicker,
+  .console-login-hero.is-out .console-login-hero__headline > span,
+  .console-login-card.is-out > img,
+  .console-login-card.is-out > .console-login-title,
+  .console-login-card.is-out > .console-login-form,
+  .console-login-card.is-success > img,
+  .console-login-card.is-success > .console-login-title,
+  .console-login-card.is-success > .console-login-form,
+  .console-login-success,
+  .console-login-success__icon,
+  .console-login-success__title,
+  .console-login-success__sub,
+  .console-login-success__tags {
+    animation: none;
+  }
+
+  .console-login-hero.is-out,
+  .console-login-hero.is-out .console-login-hero__mark,
+  .console-login-hero.is-out .console-login-hero__kicker,
+  .console-login-hero.is-out .console-login-hero__headline > span,
+  .console-login-card.is-out > img,
+  .console-login-card.is-out > .console-login-title,
+  .console-login-card.is-out > .console-login-form,
+  .console-login-card.is-success > img,
+  .console-login-card.is-success > .console-login-title,
+  .console-login-card.is-success > .console-login-form {
+    display: none;
+  }
 }
 
 .console-main-content {
@@ -3747,6 +3950,142 @@ html[data-console-theme="dark"] .rate-row:hover .rate-detail {
     top: -12px;
     height: 24px;
   }
+}
+
+/*
+ * 手机壳内的「需关注」条：桌面是「文字 + 徽标 + 右侧动作」一行，手机上收窄为纵向三段——
+ * 标签独占一行；问题徽标整宽列表行（≥44px 触控、左文案右箭头，不再挤成小胶囊换行）；
+ * 底部动作区右对齐，「查看详情」与关闭各自给足触控位。
+ */
+.mobile-shell .stats-alert-strip {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px 12px 10px;
+}
+
+.mobile-shell .stats-alert-strip__text {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.mobile-shell .stats-alert-strip__label {
+  font-weight: 600;
+}
+
+.mobile-shell .stats-alert-strip__chip {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.mobile-shell .stats-alert-strip__chip:active {
+  background: color-mix(in srgb, currentColor 10%, var(--ant-color-bg-container));
+}
+
+.mobile-shell .stats-alert-strip__arrow {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.mobile-shell .stats-alert-strip__actions {
+  margin-left: 0;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.mobile-shell .stats-alert-strip__action {
+  min-height: 44px;
+  padding-inline: 10px;
+}
+
+.mobile-shell .stats-alert-strip__dismiss {
+  width: 44px;
+  height: 44px;
+  opacity: 0.85;
+}
+
+/*
+ * 手机壳内的 KPI 指标卡：桌面是「图标 + 标题 / 大数字 / 迷你图 / 脚注」竖排，手机上收窄为
+ * 两行布局——第一行图标 + 标题 + 环比胶囊（baseline 对齐），第二行大数字 + 单位 + 脚注，
+ * 迷你图与底条移到右侧；数字与趋势同行，避免在窄屏里纵向堆三层。
+ */
+.mobile-shell .stats-kpi-row {
+  gap: 10px;
+  /* 间距交给 .stats-page 的 flex gap；这里不再补 margin-bottom */
+  margin: 0;
+}
+
+.mobile-shell .stats-metric-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head  spark"
+    "value spark"
+    "hint  spark";
+  gap: 6px 12px;
+  min-height: 88px;
+  padding: 12px 14px;
+}
+
+.mobile-shell .stats-metric-card__head {
+  grid-area: head;
+  gap: 6px;
+}
+
+.mobile-shell .stats-metric-card__icon {
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+}
+
+.mobile-shell .stats-metric-card__k {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.mobile-shell .stats-metric-card__value-row {
+  grid-area: value;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 0;
+}
+
+.mobile-shell .stats-metric-card__value {
+  height: 30px;
+  font-size: 26px;
+  line-height: 30px;
+}
+
+.mobile-shell .stats-metric-card__trend {
+  padding: 1px 8px;
+  line-height: 18px;
+}
+
+.mobile-shell .stats-metric-card__spark {
+  grid-area: spark;
+  align-self: center;
+  width: 84px;
+  height: 44px;
+  margin-top: 0;
+}
+
+.mobile-shell .stats-metric-card__bar {
+  grid-area: spark;
+  align-self: center;
+  width: 84px;
+  margin-top: 0;
+}
+
+.mobile-shell .stats-metric-card__hint {
+  grid-area: hint;
+  font-size: 12px;
+  line-height: 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6592,18 +6931,25 @@ html[data-console-theme="dark"] .task-bar {
 
 .mobile-shell__popup {
   width: min(80vw, 300px) !important;
-  height: 100%;
+  height: 100dvh;
   background: var(--ant-color-bg-container, #fff);
   color: var(--ant-color-text);
 }
 
+/* 菜单自身是唯一滚动容器：高度锁定在弹层内（dvh，不吃 Safari 工具栏那截），
+   安全区用 padding 计入自身高度，避免 SafeArea 兄弟节点把内容顶出屏幕底部。
+   最后一项（退出登录）滚到底后可见，且不会被 home indicator 压住。 */
 .mobile-shell__menu {
   display: flex;
   flex-direction: column;
   gap: 8px;
   height: 100%;
   padding: 16px;
-  overflow: auto;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
 }
 
 .mobile-shell__menu-name {
@@ -6611,10 +6957,17 @@ html[data-console-theme="dark"] .task-bar {
   font-weight: 600;
 }
 
-.mobile-shell__menu-role {
-  margin-top: 4px;
-  color: var(--ant-color-text-secondary);
+/* 角色标签：与桌面顶栏用户芯片一致，antd Tag + 实心主色底、白字 */
+.mobile-shell__menu-role.ant-tag {
+  display: inline-flex;
+  margin: 4px 0 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ant-color-primary, #3b82f6);
+  color: var(--ant-color-text-light-solid, #fff);
   font-size: 13px;
+  line-height: 22px;
 }
 
 .mobile-shell__menu-section {
@@ -6719,7 +7072,9 @@ html[data-console-theme="dark"] .task-bar {
 }
 
 .mobile-shell__menu-links button {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
   min-height: 44px;
   padding: 12px 0;
@@ -6729,6 +7084,20 @@ html[data-console-theme="dark"] .task-bar {
   font-size: 15px;
   text-align: left;
   cursor: pointer;
+}
+
+/* 退出登录：触控端无 hover，直接常驻 danger 配色（文字与图标）。
+   fallback 与文件内其他 var(--ant-color-error) 用法一致，防 cssVar 未挂载时兜底 */
+.mobile-shell__menu-links button.mobile-shell__menu-links-logout {
+  color: var(--ant-color-error, #ff4d4f);
+}
+
+/* 顶栏用户菜单的「退出登录」：划过（含左侧图标）变 danger 配色。
+   Dropdown 的菜单 prefixCls 是 ant-dropdown-menu，item 类名为 ant-dropdown-menu-item */
+.console-user-trigger__logout.ant-dropdown-menu-item:hover,
+.console-user-trigger__logout.ant-dropdown-menu-item:hover .ant-dropdown-menu-title-content,
+.console-user-trigger__logout.ant-dropdown-menu-item:hover .anticon {
+  color: var(--ant-color-error);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -7696,7 +8065,7 @@ html[data-console-theme="dark"] .m-list-avatar--lg {
   gap: 12px;
   padding: 12px 14px;
   border-radius: 16px;
-  background: var(--ant-color-fill-quaternary, #f5f5f5);
+  background: var(--ant-color-bg-container, #fff);
   border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
 }
 
@@ -7767,7 +8136,7 @@ html[data-console-theme="dark"] .m-list-avatar--lg {
   margin: 0;
   padding: 12px 14px;
   border-radius: 14px;
-  background: var(--ant-color-fill-quaternary, #f5f5f5);
+  background: var(--ant-color-bg-container, #fff);
   border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
   color: var(--ant-color-text);
   font-size: 13px;
@@ -11934,8 +12303,9 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
 }
 
 /* ---------- 数据统计 · 仪表盘特色（mcp 迁入）---------- */
+/* 三块都是 .stats-page 的直接子项，间距由页面 flex gap 统一给，自身不再带 margin-bottom（否则叠加成双倍） */
 .stats-traffic {
-  margin: 0 0 16px;
+  margin: 0;
 }
 
 .stats-traffic__head {
@@ -12024,7 +12394,7 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin: 0 0 16px;
+  margin: 0;
   padding: 11px 14px;
   border: 1px solid var(--ant-color-border-secondary);
   border-radius: var(--console-radius-card, 12px);
@@ -12113,7 +12483,7 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  margin: 0 0 16px;
+  margin: 0;
 }
 
 @media (max-width: 1199px) {
@@ -12419,68 +12789,380 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
   color: var(--ant-color-error);
 }
 
-.stats-health-matrix {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+/*
+ * 执行机健康矩阵：对齐 mcp 网关仪表盘「服务健康矩阵」。
+ * 结构与 mcp 一致——摘要分布条 + 图例、卡片 / 列表两种展示、故障与降级挂 kit 双角呼吸描边。
+ * 色走 antd token，不抄 mcp 的 CSS 变量名。
+ */
+.stats-health__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
 }
 
-@media (min-width: 1400px) {
-  .stats-health-matrix {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.stats-health__head h2 {
+  line-height: 48px;
+}
+
+.stats-card__meta.is-warn {
+  color: var(--ant-color-warning);
+}
+
+.stats-health__empty {
+  padding: 24px 0;
+  color: var(--ant-color-text-tertiary);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 状态档只挂在子树根上，避免 .is-ok 之类的通用类名波及卡内其它节点 */
+.stats-health__body {
+  container-type: inline-size;
+}
+
+.stats-health__body .is-ok {
+  --tone: var(--ant-color-success);
+}
+
+.stats-health__body .is-warn {
+  --tone: var(--ant-color-warning);
+}
+
+.stats-health__body .is-danger {
+  --tone: var(--ant-color-error);
+}
+
+/* 可用率数字与进度条按窗口内成功率着色，与当前状态无关 */
+.stats-health__body .tone-ok {
+  color: var(--ant-color-success);
+}
+
+.stats-health__body .tone-warn {
+  color: var(--ant-color-warning);
+}
+
+.stats-health__body .tone-danger {
+  color: var(--ant-color-error);
+}
+
+.stats-health__body .stats-worker-card,
+.stats-health__body .stats-worker-row {
+  --alert-tone: var(--tone);
+}
+
+/* ---------- 摘要：分布条 + 图例 ---------- */
+.stats-health__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.stats-health__dist {
+  display: flex;
+  flex: 1 1 160px;
+  gap: 2px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.stats-health__dist button {
+  position: relative;
+  min-width: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--tone);
+  cursor: pointer;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease,
+    filter 0.16s ease;
+}
+
+/* 8px 色条太矮，上下扩一圈热区，不改视觉高度 */
+.stats-health__dist button::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.stats-health__dist button:first-child {
+  border-radius: 4px 2px 2px 4px;
+}
+
+.stats-health__dist button:last-child {
+  border-radius: 2px 4px 4px 2px;
+}
+
+.stats-health__dist button:only-child {
+  border-radius: 4px;
+}
+
+.stats-health__dist button:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: 2px;
+}
+
+.stats-health__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+  list-style: none;
+}
+
+.stats-health__legend li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.stats-health__legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    opacity 0.16s ease;
+}
+
+.stats-health__legend button:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: 1px;
+}
+
+.stats-health__legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.stats-health__legend b {
+  color: var(--ant-color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * 摘要 ↔ 条目联动：
+ * — 划过分布条 / 图例：同状态条目亮起，其余变淡
+ * — 划过某个条目：只回亮上方同一状态，不把其它卡一起淡掉，以免挡点击
+ */
+.stats-health__dist button.is-dim,
+.stats-health__legend li.is-dim {
+  opacity: 0.38;
+}
+
+.stats-health__legend li.is-lit button {
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--ant-color-text);
+}
+
+.stats-health__dist button.is-lit {
+  transform: scaleY(1.35);
+  filter: saturate(1.08);
+}
+
+.stats-health__body.is-filtering .stats-worker-card.is-dim,
+.stats-health__body.is-filtering .stats-worker-row.is-dim {
+  opacity: 0.38;
+}
+
+.stats-health__body.is-filtering .stats-worker-card.is-lit {
+  border-color: color-mix(in srgb, var(--tone) 45%, var(--ant-color-border-secondary));
+  background: color-mix(in srgb, var(--tone) 6%, var(--ant-color-bg-container));
+}
+
+.stats-health__body.is-filtering .stats-worker-row.is-lit {
+  background: color-mix(in srgb, var(--tone) 8%, var(--ant-color-bg-container));
+}
+
+/* ---------- 共用的状态点、名称与可用率进度条 ---------- */
+.stats-worker-card__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 18%, transparent);
+}
+
+.stats-worker-card__name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ant-color-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-worker-card__meter {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--ant-color-fill-tertiary);
+}
+
+.stats-worker-card__meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tone);
+}
+
+/* ---------- 卡片模式 ---------- */
+.stats-health__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-health__grid li {
+  animation: stats-worker-in 0.44s cubic-bezier(0.16, 1, 0.3, 1) both paused;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+.stats-health__grid.is-revealed li {
+  animation-play-state: running;
+}
+
+@keyframes stats-worker-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
   }
 }
 
 .stats-worker-card {
-  --alert-tone: var(--ant-color-warning);
   position: relative;
+  z-index: 0;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
   min-width: 0;
   padding: 12px;
-  overflow: hidden;
   border: 1px solid var(--ant-color-border-secondary);
   border-radius: 10px;
   background: var(--ant-color-bg-container);
-  opacity: 0;
-  transform: translateY(12px);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.18s ease;
 }
 
-.stats-health-matrix.is-revealed .stats-worker-card {
-  animation: stats-worker-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--i, 0) * 40ms);
+.stats-worker-card:hover {
+  border-color: color-mix(in srgb, var(--tone) 45%, var(--ant-color-border-secondary));
+  background: color-mix(in srgb, var(--tone) 5%, var(--ant-color-bg-container));
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--tone) 18%, transparent);
 }
 
-@keyframes stats-worker-in {
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.stats-worker-card:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: 2px;
 }
 
-.stats-worker-card.is-danger {
-  --alert-tone: var(--ant-color-error);
+.stats-worker-card__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
+.stats-worker-card__top .stats-worker-card__name {
+  flex: 1;
+}
+
+.stats-worker-card__status {
+  color: var(--tone);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.stats-worker-card__metric {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.stats-worker-card__metric b {
+  font-family: var(--console-font-num);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-worker-card__metric small {
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+}
+
+.stats-worker-card__foot {
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 故障 / 离线：挂 kit 双角呼吸描边 + 状态底色；在线卡不加以免抢戏 */
+.stats-worker-card.is-danger,
 .stats-worker-card.is-warn,
-.stats-worker-card.is-danger {
-  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--alert-tone) 40%, transparent);
+.stats-worker-row.is-danger,
+.stats-worker-row.is-warn {
+  border-color: var(--ant-color-border-secondary);
+  background: color-mix(in srgb, var(--alert-tone) 5%, var(--ant-color-bg-container));
 }
 
+/*
+ * kit「双角呼吸描边」Twin-Corner Breath（盖在 1px 边框上，不占布局；色 --alert-tone）：
+ * 卡片模式对齐 mcp 网关 health-card —— 对角底框（左上 ↔ 右下静态渐变）+
+ * 右上角（::after）与左下角（.alert-twin-breath-bl）同周期、半拍交替呼吸。
+ * 列表模式对齐 health-row —— 扁长行底角不明显，只留左上 / 右上两个角。
+ * 周期 3.1s；半拍 -1.55s。
+ */
+.stats-worker-card.is-danger::before,
 .stats-worker-card.is-warn::before,
-.stats-worker-card.is-danger::before {
+.stats-worker-card.is-danger::after,
+.stats-worker-card.is-warn::after,
+.stats-worker-row.is-danger::before,
+.stats-worker-row.is-warn::before,
+.stats-worker-row.is-danger::after,
+.stats-worker-row.is-warn::after {
   content: "";
   position: absolute;
   inset: -1px;
   border-radius: inherit;
   pointer-events: none;
-  padding: 2px;
-  background: linear-gradient(
-    135deg,
-    var(--alert-tone) 0%,
-    transparent 34%,
-    transparent 66%,
-    var(--alert-tone) 100%
-  );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -12490,67 +13172,293 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
     linear-gradient(#000 0 0);
 }
 
-.stats-worker-card__top {
+/* 卡片对角底框：左上 ↔ 右下静态渐变描边，不呼吸 */
+.stats-worker-card.is-danger::before,
+.stats-worker-card.is-warn::before {
+  z-index: 1;
+  padding: 2.5px;
+  background: linear-gradient(
+    135deg,
+    var(--alert-tone) 0%,
+    color-mix(in srgb, var(--alert-tone) 35%, transparent) 16%,
+    transparent 34%,
+    transparent 66%,
+    color-mix(in srgb, var(--alert-tone) 35%, transparent) 84%,
+    var(--alert-tone) 100%
+  );
+}
+
+/* 卡片右上角呼吸：与左下角 span 同周期、半拍错相 */
+.stats-worker-card.is-danger::after,
+.stats-worker-card.is-warn::after {
+  z-index: 2;
+  padding: 2.5px;
+  background: linear-gradient(
+    to top right,
+    transparent 52%,
+    color-mix(in srgb, var(--alert-tone) 22%, transparent) 70%,
+    color-mix(in srgb, var(--alert-tone) 72%, transparent) 86%,
+    var(--alert-tone) 100%
+  );
+  animation: alert-twin-breath 3.1s ease-in-out infinite;
+}
+
+/* 卡片左下角呼吸：.alert-twin-breath-bl，半拍 -1.55s */
+.stats-worker-card.is-danger > .alert-twin-breath-bl,
+.stats-worker-card.is-warn > .alert-twin-breath-bl {
+  z-index: 2;
+}
+
+/* 列表行：只留左上 / 右上角装饰（扁长行底角不明显，底框也去掉） */
+
+/* ::before 左上角、::after 右上角：同周期 3.1s、半拍 -1.55s 交替呼吸 */
+.stats-worker-row.is-danger::before,
+.stats-worker-row.is-warn::before {
+  z-index: 2;
+  padding: 2.5px;
+  background: linear-gradient(
+    to top left,
+    transparent 78%,
+    color-mix(in srgb, var(--alert-tone) 28%, transparent) 88%,
+    color-mix(in srgb, var(--alert-tone) 78%, transparent) 94%,
+    var(--alert-tone) 100%
+  );
+  animation: alert-twin-breath 3.1s ease-in-out infinite;
+  animation-delay: -1.55s;
+}
+
+.stats-worker-row.is-danger::after,
+.stats-worker-row.is-warn::after {
+  z-index: 2;
+  padding: 2.5px;
+  background: linear-gradient(
+    to top right,
+    transparent 78%,
+    color-mix(in srgb, var(--alert-tone) 28%, transparent) 88%,
+    color-mix(in srgb, var(--alert-tone) 78%, transparent) 94%,
+    var(--alert-tone) 100%
+  );
+  animation: alert-twin-breath 3.1s ease-in-out infinite;
+}
+
+/* 列表行不再用左下角装饰（对齐 mcp：health-row 无 alert-twin-breath-bl） */
+.stats-worker-row > .alert-twin-breath-bl {
+  display: none;
+}
+
+.stats-worker-card.is-danger,
+.stats-worker-card.is-warn {
+  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--alert-tone) 40%, transparent);
+}
+
+/* ---------- 列表模式：一行 40px，约是卡片的三分之一高 ---------- */
+.stats-health__list {
+  --cols: minmax(0, 1fr) 64px 132px 64px;
+}
+
+.stats-health__list ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-health__list li {
+  /* 给双角描边 inset:-1px 留出叠层空间，避免被相邻行盖住 */
+  position: relative;
+  z-index: 0;
+  animation: stats-worker-row-in 0.26s cubic-bezier(0.165, 0.84, 0.44, 1) both paused;
+  animation-delay: calc(var(--i, 0) * var(--step, 40ms));
+}
+
+.stats-health__list.is-revealed li {
+  animation-play-state: running;
+}
+
+.stats-health__list li:has(.stats-worker-row:is(.is-danger, .is-warn)) {
+  z-index: 1;
+}
+
+@keyframes stats-worker-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.stats-health__list-head,
+.stats-worker-row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 12px;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.stats-health__list-head {
+  height: 32px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.stats-health__list .is-end {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.stats-health__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.stats-health__sort.is-end {
+  width: 100%;
+}
+
+.stats-health__sort:hover,
+.stats-health__sort.is-active {
+  color: var(--ant-color-text);
+}
+
+.stats-health__sort:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.stats-health__sort-carets {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.stats-health__sort-carets i {
+  width: 0;
+  height: 0;
+  border-right: 3.5px solid transparent;
+  border-left: 3.5px solid transparent;
+  opacity: 0.35;
+}
+
+.stats-health__sort-carets .is-asc {
+  border-bottom: 4px solid currentColor;
+}
+
+.stats-health__sort-carets .is-desc {
+  border-top: 4px solid currentColor;
+}
+
+.stats-health__sort.is-asc .stats-health__sort-carets .is-asc,
+.stats-health__sort.is-desc .stats-health__sort-carets .is-desc {
+  color: var(--ant-color-primary);
+  opacity: 1;
+}
+
+.stats-worker-row {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.stats-health__list li:nth-child(even) .stats-worker-row:not(.is-danger, .is-warn) {
+  background: var(--ant-color-fill-quaternary);
+}
+
+.stats-worker-row:hover {
+  background: var(--ant-color-fill-tertiary);
+}
+
+.stats-worker-row.is-danger,
+.stats-worker-row.is-warn {
+  box-shadow: 0 4px 12px -8px color-mix(in srgb, var(--alert-tone) 40%, transparent);
+}
+
+.stats-worker-row.is-danger:hover,
+.stats-worker-row.is-warn:hover {
+  background: color-mix(in srgb, var(--alert-tone) 8%, var(--ant-color-bg-container));
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--alert-tone) 50%, transparent);
+}
+
+.stats-worker-row:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: -2px;
+}
+
+.stats-worker-row__name {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-}
-
-.stats-worker-card__name {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.stats-worker-row__status {
+  color: var(--tone);
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
-  font-size: 13px;
-  font-weight: 600;
 }
 
-.stats-worker-card__status {
+.stats-worker-row__avail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stats-worker-card__meter.is-inline {
   flex: none;
-  padding: 0 6px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 18px;
+  width: 56px;
 }
 
-.stats-worker-card__status.is-ok {
-  color: #16a34a;
-  background: color-mix(in srgb, #22c55e 14%, transparent);
-}
-
-.stats-worker-card__status.is-warn {
-  color: #d97706;
-  background: color-mix(in srgb, #ff8a3d 16%, transparent);
-}
-
-.stats-worker-card__status.is-danger {
-  color: #e11d48;
-  background: color-mix(in srgb, #ec4899 14%, transparent);
-}
-
-.stats-worker-card__metric {
-  margin-top: 10px;
-}
-
-.stats-worker-card__metric b {
-  display: block;
-  font-family: var(--console-font-num);
-  font-size: 18px;
-  font-weight: 650;
+.stats-worker-row__avail-val {
+  flex: none;
+  width: 52px;
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.stats-worker-card__metric small {
+.stats-worker-row__muted {
   color: var(--ant-color-text-tertiary);
-  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.stats-worker-card__foot {
-  margin-top: 6px;
-  color: var(--ant-color-text-secondary);
-  font-size: 12px;
+@container (max-width: 479px) {
+  .stats-health__list {
+    --cols: minmax(0, 1fr) 56px 120px;
+  }
+
+  .stats-health__list .is-optional {
+    display: none;
+  }
 }
 
 .stats-heatmap__head {
@@ -12711,10 +13619,41 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
 
 @media (prefers-reduced-motion: reduce) {
   .stats-metric-card.is-enter,
-  .stats-health-matrix.is-revealed .stats-worker-card,
+  .stats-health__grid.is-revealed li,
+  .stats-health__list.is-revealed li,
+  .stats-worker-card.is-danger::after,
+  .stats-worker-card.is-warn::after,
+  .stats-worker-card.is-danger > .alert-twin-breath-bl,
+  .stats-worker-card.is-warn > .alert-twin-breath-bl,
+  .stats-worker-row.is-danger::before,
+  .stats-worker-row.is-danger::after,
+  .stats-worker-row.is-warn::before,
+  .stats-worker-row.is-warn::after,
+  .stats-worker-row > .alert-twin-breath-bl,
   .stats-heatmap__grid.is-playing .stats-heatmap__cell {
     animation: none;
     opacity: 1;
+    transform: none;
+  }
+
+  /* 双角呼吸停循环后两角仍可见，不闪 */
+  .stats-worker-card.is-danger::after,
+  .stats-worker-card.is-warn::after,
+  .stats-worker-row.is-danger::before,
+  .stats-worker-row.is-danger::after,
+  .stats-worker-row.is-warn::before,
+  .stats-worker-row.is-warn::after {
+    opacity: 0.85;
+  }
+
+  .stats-worker-card,
+  .stats-worker-row,
+  .stats-health__dist button,
+  .stats-health__legend button {
+    transition: none;
+  }
+
+  .stats-worker-card:hover {
     transform: none;
   }
 }

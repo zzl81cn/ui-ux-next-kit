@@ -427,7 +427,6 @@ export function StatsPage() {
         <Alert
           type="error"
           showIcon
-          style={{ marginBottom: 16 }}
           title="控制面 API 未连接"
           description="请求 http://127.0.0.1:8080/api/stats 失败。请先在后端目录启动服务，再刷新页面。"
         />

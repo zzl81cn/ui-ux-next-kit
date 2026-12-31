@@ -43,7 +43,7 @@ export function StatsAlertStrip({ alert, onJump }: Props) {
   return (
     <div className={`stats-alert-strip stats-alert-strip--${tone}`} role="status" aria-atomic="true">
       <div className="stats-alert-strip__text">
-        需关注：
+        <span className="stats-alert-strip__label">需关注：</span>
         {alert.successSpike ? (
           <button type="button" className="stats-alert-strip__chip" onClick={() => onJump?.("stats-traffic")}>
             成功率突降

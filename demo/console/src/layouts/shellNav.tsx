@@ -21,6 +21,7 @@ import {
   PieChartOutlined,
   ProjectOutlined,
   SafetyOutlined,
+  ScheduleOutlined,
   SettingOutlined,
   ShoppingOutlined,
   SkinOutlined,
@@ -56,6 +57,7 @@ export const SHELL_ICONS: Record<string, ReactNode> = {
   upload: <UploadOutlined />,
   book: <BookOutlined />,
   branches: <BranchesOutlined />,
+  schedule: <ScheduleOutlined />,
   rest: <RestOutlined />,
 };
 

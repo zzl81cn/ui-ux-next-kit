@@ -20,6 +20,7 @@ export type MenuNode = {
 
 export const MENU_PAGES = [
   { path: "/stats", label: "数据统计" },
+  { path: "/board", label: "排班看板" },
   { path: "/jobs", label: "执行记录" },
   { path: "/data/categories", label: "图形轨道树" },
   { path: "/data/products", label: "产品管理" },
@@ -67,6 +68,7 @@ function node(
 function seed(): MenuNode[] {
   return [
     node({ id: "stats", key: "stats", name: "数据统计", type: "menu", path: "/stats", icon: "dashboard", sort: 10 }),
+    node({ id: "board", key: "board", name: "排班看板", type: "menu", path: "/board", icon: "schedule", sort: 15 }),
     node({
       id: "data",
       key: "data",

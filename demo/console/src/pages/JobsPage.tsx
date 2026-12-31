@@ -37,7 +37,6 @@ const RESULT_OPTIONS = [
 const STATUS: Record<ExecutionStatus, { text: string; color: string }> = {
   pending: { text: "待领取", color: "default" },
   running: { text: "运行中", color: "processing" },
-  stopping: { text: "停止中", color: "warning" },
   succeeded: { text: "成功", color: "success" },
   failed: { text: "失败", color: "error" },
   stopped: { text: "已停止", color: "default" },
@@ -68,9 +67,17 @@ function fmtRangeChip(range: DateRange) {
 type Sort = { field: ExecutionSortField; order: "ascend" | "descend" };
 const DEFAULT_SORT: Sort = { field: "created_at", order: "descend" };
 
-// 跳过、重试能不能点由这一行的状态定：演示里待领取、运行中能跳过，失败、已停止能重试
+// 操作列跟着这一行的执行结果走：只有该状态下真能做的动作才出现，不摆置灰的占位。
+// 待领取、运行中 → 详情 + 跳过；成功、已停止 → 只有详情；失败 → 详情 + 重试
 const canSkip = (row: Execution) => row.status === "pending" || row.status === "running";
-const canRetry = (row: Execution) => row.status === "failed" || row.status === "stopped";
+const canRetry = (row: Execution) => row.status === "failed";
+
+// 列宽按这一行真会渲染几个链接算：详情恒在，跳过、重试按状态显隐。
+// 16px × 2 宽松内边距 + 16px 链接间距，宽松密度下两个链接也不换行。
+const ACTION_LINK_WIDTH = 32;
+const actionsOf = (row: Execution) => 1 + (canSkip(row) ? 1 : 0) + (canRetry(row) ? 1 : 0);
+const actionsWidthOf = (row: Execution) =>
+  actionsOf(row) * ACTION_LINK_WIDTH + (actionsOf(row) - 1) * 16 + 32 + 16;
 
 const fmtTime = (value: string | null) => (value ? dayjs(value).format("YYYY-MM-DD HH:mm:ss") : "—");
 
@@ -93,9 +100,18 @@ const COLUMN_WIDTH = {
   finished_at: 192,
 } as const;
 
-const FIXED_WIDTH = { duration: 100, params: 240, actions: 168 } as const;
+const FIXED_WIDTH = { duration: 100, params: 240 } as const;
 
 type ColKey = keyof typeof COLUMN_WIDTH;
+
+const ONE_ACTION_WIDTH = actionsWidthOf({ status: "succeeded" } as Execution);
+const TWO_ACTIONS_WIDTH = actionsWidthOf({ status: "running" } as Execution);
+const MAX_ACTIONS_WIDTH = TWO_ACTIONS_WIDTH;
+
+// 整页的行状态不齐，同一列不能每行宽度不同，否则右固定的边缘会在行间跳动。
+// 所以取这一页最宽的那一行当列宽：两个链接 112，只有详情 80。
+const maxActionsWidth = (rows: Execution[]): number =>
+  rows.reduce<number>((max, row) => Math.max(max, actionsWidthOf(row)), ONE_ACTION_WIDTH);
 
 function showTotal(total: number, range: [number, number]) {
   return `显示第 ${range[0]} 到第 ${range[1]} 条记录，共 ${total} 条记录`;
@@ -166,6 +182,8 @@ function ApiExecutions() {
   const { ref, scrollY } = useTableScrollY();
   const density = useTableDensity();
   const [hidden, setHidden] = useState<Record<string, boolean>>({ queue_name: true });
+  /** 这一页真出现的动作决定操作列宽：整页只有详情时收窄，有跳过 / 重试时放宽 */
+  const [actionsWidth, setActionsWidth] = useState<number>(MAX_ACTIONS_WIDTH);
   const widthOf = (key: ColKey) => widths[key] ?? COLUMN_WIDTH[key];
   const resize = (key: ColKey) => (next: number) => setWidths((prev) => ({ ...prev, [key]: next }));
   const headerOf = (key: ColKey) => () =>
@@ -182,7 +200,7 @@ function ApiExecutions() {
     (Object.keys(COLUMN_WIDTH) as ColKey[]).reduce((sum, key) => (hidden[key] ? sum : sum + widthOf(key)), 0) +
     FIXED_WIDTH.duration +
     FIXED_WIDTH.params +
-    FIXED_WIDTH.actions;
+    actionsWidth;
 
   const columns = useMemo<ProColumns<Execution>[]>(
     () => [
@@ -257,7 +275,7 @@ function ApiExecutions() {
       {
         title: "操作",
         valueType: "option",
-        width: FIXED_WIDTH.actions,
+        width: actionsWidth,
         fixed: "right",
         render: (_, row) => (
           <Space size={16} className="console-row-actions">
@@ -266,25 +284,17 @@ function ApiExecutions() {
               <Popconfirm title={`跳过派单 #${row.id}？`} okText="跳过" okButtonProps={{ danger: true }} onConfirm={() => message.success("已跳过")}>
                 <Typography.Link style={{ color: "var(--ant-color-error)" }}>跳过</Typography.Link>
               </Popconfirm>
-            ) : (
-              <Typography.Link disabled className="console-action-disabled">
-                跳过
-              </Typography.Link>
-            )}
+            ) : null}
             {canRetry(row) ? (
               <Popconfirm title="重试这条队列项？" okText="重试" onConfirm={() => message.success("已放回排队")}>
                 <Typography.Link>重试</Typography.Link>
               </Popconfirm>
-            ) : (
-              <Typography.Link disabled className="console-action-disabled">
-                重试
-              </Typography.Link>
-            )}
+            ) : null}
           </Space>
         ),
       },
     ],
-    [widths, sort],
+    [widths, sort, actionsWidth],
   );
 
   const setField = <K extends keyof Draft>(key: K, value: Draft[K]) => setDraft((prev) => ({ ...prev, [key]: value }));
@@ -506,7 +516,7 @@ function ApiExecutions() {
         request={async (query) => {
           const current = query.current ?? 1;
           const pageSize = query.pageSize ?? 20;
-          const { items, total } = listExecutions({
+          const params = {
             title: applied.title,
             appKeys: quickFilter.app,
             statuses: quickFilter.result,
@@ -521,7 +531,11 @@ function ApiExecutions() {
             sort,
             offset: (current - 1) * pageSize,
             limit: pageSize,
-          });
+          };
+          const { items, total } = listExecutions(params);
+          // 列宽跟着这一页真出现的动作走：只有详情就收窄，有跳过 / 重试就按两个链接给
+          const nextWidth = maxActionsWidth(items);
+          setActionsWidth((prev) => (prev === nextWidth ? prev : nextWidth));
           return { data: items, success: true, total };
         }}
         size={density.size}

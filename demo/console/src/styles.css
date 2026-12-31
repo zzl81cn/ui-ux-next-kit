@@ -6275,7 +6275,7 @@ html[data-console-theme="dark"] .task-bar {
   background-color: var(--task-done);
 }
 
-/* 执行记录：下钻提示、请求参数、不能点的操作 */
+/* 执行记录：下钻提示、请求参数 */
 .console-drill {
   flex-shrink: 0;
 }
@@ -6286,12 +6286,8 @@ html[data-console-theme="dark"] .task-bar {
   vertical-align: middle;
 }
 
-.console-row-actions .console-action-disabled.ant-typography-disabled,
-.console-row-actions .console-action-disabled.ant-typography-disabled:hover {
-  color: var(--ant-color-text-disabled);
-  opacity: 1;
-  cursor: not-allowed;
-}
+/* 执行记录的操作列按行状态显隐：只留该状态下真能做的动作，不摆置灰占位。
+   宽度仍按三个链接的下限留（168），列宽不随行内按钮个数跳。 */
 
 /* ---------- 执行时间轴 ---------- */
 .stats-timeline__head {
@@ -6767,6 +6763,17 @@ html[data-console-theme="dark"] .task-bar {
     var(--ant-color-bg-container, #fff) !important;
 }
 
+/* 悬停高亮「立刻变、立刻走」：antd 6 给 tbody > tr > th/td 自带
+   transition: background-color / border-color motionDurationMid（约 0.2s）。
+   只在 tr:hover 上写 transition: none 盖不住「离开」那一瞬——指针移开后格子
+   走的是常态过渡，旧行高亮残留约 200ms，快速划过多行时拖影最明显；固定列的
+   cell-fix-* 格子同样在过渡，悬停层更怪。表体单元格的背景/边框过渡整体关掉，
+   悬停进入与离开都瞬变。只关背景/边框过渡，不动其它动画属性。 */
+.console-pro-table .ant-table-tbody > tr > th,
+.console-pro-table .ant-table-tbody > tr > td {
+  transition: none !important;
+}
+
 /* ---------- 手机壳（<768px，antd-mobile）---------- */
 .mobile-shell {
   display: flex;
@@ -7108,66 +7115,109 @@ html[data-console-theme="dark"] .task-bar {
   }
 }
 
-/* ---------- 执行记录（手机）：Tabs / 胶囊 / 筛选 / 卡片 / 底部弹层 ---------- */
-.m-job-list {
-  margin: -12px -12px 0;
-}
-
+/* ---------- 执行记录（手机）：灰底列表屏，对齐系统日志 ---------- */
 .m-job-list-tabs {
-  position: sticky;
-  top: -12px;
-  z-index: 10;
+  flex-shrink: 0;
+  margin-inline: -12px;
   background: var(--ant-color-bg-container, #fff);
 }
 
-.m-job-list-status {
-  background: var(--ant-color-bg-container, #fff);
-  border-bottom: 1px solid var(--ant-color-border-secondary, rgba(5, 5, 5, 0.06));
+.m-job-list-tabs .adm-tabs-header {
+  --title-font-size: 15px;
 }
 
-.m-filter-bar {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 10px 12px;
-  background: var(--ant-color-bg-container, #fff);
-  border-bottom: 1px solid var(--ant-color-border-secondary, rgba(5, 5, 5, 0.06));
-}
-
-.m-filter-search {
-  flex: 1;
-  min-width: 0;
-}
-
-.m-filter-more {
-  position: relative;
-  display: inline-flex;
+/* 卡头右侧状态徽标：文字 + 运行中脉冲点 */
+.m-job-status {
   flex: none;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--ant-color-fill-tertiary, rgba(0, 0, 0, 0.04));
-  color: var(--ant-color-text-secondary);
-  font-size: 18px;
-  cursor: pointer;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  --job-c: var(--ant-color-text-tertiary);
+  color: var(--job-c);
+  background: color-mix(in srgb, var(--job-c) 12%, var(--ant-color-bg-container));
 }
 
-.m-filter-more.is-on {
-  background: var(--ant-color-primary-bg, #e6f4ff);
-  color: var(--ant-color-primary);
+.m-job-card .m-list-card-head .m-job-status {
+  align-self: flex-start;
 }
 
-.m-filter-more-dot {
-  position: absolute;
-  top: 8px;
-  right: 8px;
+.m-job-status--success {
+  --job-c: var(--ant-color-success);
+}
+
+.m-job-status--error {
+  --job-c: var(--ant-color-error);
+}
+
+.m-job-status--processing {
+  --job-c: var(--ant-color-primary);
+}
+
+.m-job-status--gold {
+  --job-c: var(--ant-color-warning);
+}
+
+.m-job-status-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--ant-color-error);
+  background: currentColor;
+  animation: m-job-pill-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes m-job-pill-pulse {
+  0%,
+  100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-job-status-dot {
+    animation: none;
+  }
+}
+
+/* 执行记录头像底色：按应用名首字，与用户 / 日志的头像同一套语汇 */
+.m-job-avatar {
+  background: color-mix(in srgb, var(--ant-color-primary) 16%, transparent);
+  color: var(--ant-color-primary);
+}
+
+html[data-console-theme="dark"] .m-job-avatar {
+  background: rgba(22, 119, 255, 0.28);
+  color: #69b1ff;
+}
+
+/* 详情 Sheet 顶部操作：跳过 / 重试 */
+.m-job-detail-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.m-job-detail-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 8px;
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.m-job-detail-btn.is-danger {
+  border-color: color-mix(in srgb, var(--ant-color-error) 45%, var(--ant-color-border-secondary));
+  color: var(--ant-color-error);
+}
+
+.m-job-detail-btn.is-primary {
+  border-color: var(--ant-color-primary);
+  color: var(--ant-color-primary);
 }
 
 .m-filter-sheet {
@@ -7220,133 +7270,6 @@ html[data-console-theme="dark"] .task-bar {
   color: var(--ant-color-primary);
   font-size: 13px;
   cursor: pointer;
-}
-
-.m-job-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px;
-}
-
-.m-job-cards-head {
-  padding: 0 4px;
-  color: var(--ant-color-text-secondary);
-  font-size: 13px;
-}
-
-.m-job-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 68px;
-  padding: 10px 14px 10px 12px;
-  border: 1px solid var(--ant-color-border-secondary, rgba(5, 5, 5, 0.06));
-  border-radius: 20px;
-  background: var(--ant-color-bg-container, #fff);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 14px rgba(15, 23, 42, 0.04);
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-  transition: transform 0.1s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.m-job-card:active {
-  transform: scale(0.985);
-}
-
-html[data-console-theme="dark"] .m-job-card {
-  box-shadow: none;
-}
-
-.m-job-main {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.m-job-title {
-  overflow: hidden;
-  color: var(--ant-color-text);
-  font-size: 15px;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.m-job-meta {
-  display: flex;
-  flex-wrap: wrap;
-  color: var(--ant-color-text-secondary);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-.m-region-meta-sep::before {
-  content: "·";
-  margin: 0 4px;
-  color: var(--ant-color-text-quaternary);
-}
-
-.m-job-retry {
-  color: var(--ant-color-text-tertiary);
-  font-size: 12px;
-}
-
-.m-job-pill {
-  display: inline-flex;
-  flex: none;
-  gap: 5px;
-  align-items: center;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  --pill-c: var(--ant-color-text-tertiary);
-  color: var(--pill-c);
-  background: color-mix(in srgb, var(--pill-c) 12%, var(--ant-color-bg-container));
-}
-
-.m-job-pill--success {
-  --pill-c: var(--ant-color-success);
-}
-
-.m-job-pill--error {
-  --pill-c: var(--ant-color-error);
-}
-
-.m-job-pill--processing {
-  --pill-c: var(--ant-color-primary);
-}
-
-.m-job-pill--gold {
-  --pill-c: var(--ant-color-warning);
-}
-
-.m-job-pill-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  animation: m-job-pill-pulse 1.4s ease-in-out infinite;
-}
-
-@keyframes m-job-pill-pulse {
-  0%,
-  100% { opacity: 1; }
-  50% { opacity: 0.25; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .m-job-pill-dot {
-    animation: none;
-  }
 }
 
 .m-sheet {
@@ -10564,14 +10487,17 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   line-height: 20px;
 }
 
-/* ===== 卡片外壳（card-wrap > card > body + footer.rail） ===== */
-.pm-board-page--jira .pm-task-card {
+/* ===== Jira 任务卡片（公共组件 PmJiraTaskCard 的皮肤） =====
+   卡片类规则已脱离 .pm-board-page--jira 页面作用域，任何看板页均可复用；
+   悬停 / 列内交互规则仍保留页面作用域（见下方 .pm-board-page--jira 段）。
+   外壳（card-wrap > card > body + footer.rail） */
+.pm-task-card {
   position: relative;
   margin: 0 0 8px;
   cursor: pointer;
 }
 
-.pm-board-page--jira .pm-task-card::after {
+.pm-task-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -10593,7 +10519,16 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 
 .pm-board-page--jira .pm-board-column:not(.is-drag-over) .pm-task-card:hover .pm-jira-card,
 .pm-board-page--jira .pm-board-column:not(.is-drag-over) .pm-task-card:focus-within .pm-jira-card {
-  background: var(--ant-color-primary-bg);
+  /* 整卡不铺 colorPrimaryBg：灰壳保持默认，浅蓝只落主区（见下方 __body）。
+     否则底栏 rail 也透出浅蓝——浅色下灰条几乎消失、深色下亮灰跳成深蓝，
+     两套主题与默认卡片的差异都很大。
+     保持外壳双层不透明写法，悬停抬起时 rail 也不透底。 */
+  background:
+    linear-gradient(
+      var(--ant-color-fill-secondary),
+      var(--ant-color-fill-secondary)
+    ),
+    var(--ant-color-bg-container);
   transform: translate3d(0, -2px, 0);
 }
 
@@ -10604,9 +10539,9 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 
 .pm-board-page--jira .pm-board-column:not(.is-drag-over) .pm-task-card:hover .pm-jira-card__body,
 .pm-board-page--jira .pm-board-column:not(.is-drag-over) .pm-task-card:focus-within .pm-jira-card__body {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
+  /* 悬停浅蓝只落主区（body 盖在灰壳上，z-index 1）；底栏 rail 留在壳的默认灰上，
+     两套主题下与默认卡片完全一致。壳的描边 / 投影由外壳自带，body 不再另描边。 */
+  background: var(--ant-color-primary-bg);
 }
 
 .pm-board-page--jira .pm-board-column:not(.is-drag-over) .pm-task-card:hover .pm-jira-card__title,
@@ -10614,18 +10549,30 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   color: var(--ant-color-primary);
 }
 
-/* 外壳：灰底向下延出；白主区叠在上面 */
-.pm-board-page--jira .pm-jira-card {
+/* 外壳：灰底向下延出；白主区叠在上面。
+   外壳必须不透明：底栏 rail 是壳露出来的唯一区域，壳若半透明（fill-secondary
+   常只有 6% / 12%），拖拽抬起后壳后是列里其它卡片，rail 会透字、灰条像消失。
+   固定列同款双层写法：先铺不透明容器底，再叠 fill-secondary。
+   列底也是浅灰（#f8f8f8），壳灰与列底几乎同色、静止时 rail 会糊进列里：
+   壳自带一圈描边 + 轻投影，整卡读作浮在列上的一层，rail 不再和列身混色。
+   ::after 的内描边默认 opacity 0（悬停才亮起），不干扰壳自身描边。 */
+.pm-jira-card {
   position: relative;
   padding: 0;
-  border: none;
+  border: 1px solid var(--ant-color-border-secondary);
   border-radius: 10px;
-  background: var(--ant-color-fill-secondary);
+  background:
+    linear-gradient(
+      var(--ant-color-fill-secondary),
+      var(--ant-color-fill-secondary)
+    ),
+    var(--ant-color-bg-container);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ant-color-text) 10%, transparent);
   overflow: hidden;
   transition: transform 140ms ease-out;
 }
 
-.pm-board-page--jira .pm-jira-card::after {
+.pm-jira-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -10636,29 +10583,30 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   pointer-events: none;
 }
 
-.pm-board-page--jira .pm-task-card:active .pm-jira-card::after {
+.pm-task-card:active .pm-jira-card::after {
   border-color: var(--ant-color-primary);
 }
 
-.pm-board-page--jira .pm-jira-card__body {
+.pm-jira-card__body {
   position: relative;
   z-index: 1;
   padding: 12px;
   border-radius: inherit;
-  border: 1px solid var(--ant-color-border-secondary);
   background: var(--ant-color-bg-container);
-  box-shadow: 0 1px 1px color-mix(in srgb, var(--ant-color-text) 8%, transparent);
 }
 
-.pm-board-page--jira .pm-task-card.is-dragging .pm-jira-card {
+.pm-task-card.is-dragging .pm-jira-card {
   box-shadow: 0 8px 16px rgba(9, 30, 66, 0.18);
 }
 
-.pm-board-page--jira .pm-task-card.is-dragging .pm-jira-card__body {
-  border-color: color-mix(in srgb, var(--ant-color-text) 20%, var(--ant-color-border));
+/* 拖拽中的卡保持不透明：库给拖拽源卡内联 opacity 0.7（让位默认值），
+   灰底 rail（fill-secondary 本就浅）叠上后几乎看不见，像整卡淡掉。
+   内联样式盖不过 !important，这里提权压回；倾斜 / 缩放反馈不受影响。 */
+.pm-task-card.is-dragging {
+  opacity: 1 !important;
 }
 
-.pm-board-page--jira .pm-jira-card__rail {
+.pm-jira-card__rail {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -10667,12 +10615,12 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   background: transparent;
 }
 
-.pm-board-page--jira .pm-jira-card__rail-spacer {
+.pm-jira-card__rail-spacer {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-.pm-board-page--jira .pm-jira-card__title {
+.pm-jira-card__title {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
@@ -10681,14 +10629,14 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
 }
 
 /* 胶囊标签（圆角 999px + 第一枚平台标签实心底） */
-.pm-board-page--jira .pm-jira-card__tags {
+.pm-jira-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 4px;
   margin-top: 8px;
 }
 
-.pm-board-page--jira .pm-jira-label {
+.pm-jira-label {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
@@ -10705,68 +10653,68 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   text-overflow: ellipsis;
 }
 
-.pm-board-page--jira .pm-jira-label--tone0 {
+.pm-jira-label--tone0 {
   color: var(--ant-color-text-secondary);
   border-color: var(--ant-color-border);
   background: var(--ant-color-fill-quaternary);
 }
 
-.pm-board-page--jira .pm-jira-label--tone1 {
+.pm-jira-label--tone1 {
   color: var(--ant-color-success);
   border-color: color-mix(in srgb, var(--ant-color-success) 45%, var(--ant-color-border));
   background: var(--ant-color-success-bg);
 }
 
-.pm-board-page--jira .pm-jira-label--tone2 {
+.pm-jira-label--tone2 {
   color: #5e4db2;
   border-color: #b8acf6;
   background: #f3f0ff;
 }
 
-.pm-board-page--jira .pm-jira-label--tone3 {
+.pm-jira-label--tone3 {
   color: var(--ant-color-error);
   border-color: color-mix(in srgb, var(--ant-color-error) 45%, var(--ant-color-border));
   background: var(--ant-color-error-bg);
 }
 
-.pm-board-page--jira .pm-jira-label--tone4 {
+.pm-jira-label--tone4 {
   color: var(--ant-color-primary);
   border-color: color-mix(in srgb, var(--ant-color-primary) 45%, var(--ant-color-border));
   background: var(--ant-color-primary-bg);
 }
 
 /* 第一枚是平台。实心底 + 反白。 */
-.pm-board-page--jira .pm-jira-card__tags > .pm-jira-label:first-child {
+.pm-jira-card__tags > .pm-jira-label:first-child {
   color: #fff;
 }
 
-.pm-board-page--jira .pm-jira-card__tags > .pm-jira-label--tone0:first-child {
+.pm-jira-card__tags > .pm-jira-label--tone0:first-child {
   background: color-mix(in srgb, #000 59%, var(--ant-color-bg-container));
   border-color: color-mix(in srgb, #000 59%, var(--ant-color-bg-container));
 }
 
-.pm-board-page--jira .pm-jira-card__tags > .pm-jira-label--tone1:first-child {
+.pm-jira-card__tags > .pm-jira-label--tone1:first-child {
   background: color-mix(in srgb, var(--ant-color-success) 80%, #000);
   border-color: color-mix(in srgb, var(--ant-color-success) 80%, #000);
 }
 
-.pm-board-page--jira .pm-jira-card__tags > .pm-jira-label--tone2:first-child {
+.pm-jira-card__tags > .pm-jira-label--tone2:first-child {
   background: #5e4db2;
   border-color: #5e4db2;
 }
 
-.pm-board-page--jira .pm-jira-card__tags > .pm-jira-label--tone3:first-child {
+.pm-jira-card__tags > .pm-jira-label--tone3:first-child {
   background: color-mix(in srgb, var(--ant-color-error) 80%, #000);
   border-color: color-mix(in srgb, var(--ant-color-error) 80%, #000);
 }
 
-.pm-board-page--jira .pm-jira-card__tags > .pm-jira-label--tone4:first-child {
+.pm-jira-card__tags > .pm-jira-label--tone4:first-child {
   background: color-mix(in srgb, var(--ant-color-primary) 80%, #000);
   border-color: color-mix(in srgb, var(--ant-color-primary) 80%, #000);
 }
 
 /* 横向 parent 行（label + pill 横排） */
-.pm-board-page--jira .pm-jira-card__parent {
+.pm-jira-card__parent {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -10775,7 +10723,7 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   min-width: 0;
 }
 
-.pm-board-page--jira .pm-jira-card__parent-label {
+.pm-jira-card__parent-label {
   flex: none;
   font-size: 11px;
   font-weight: 600;
@@ -10783,7 +10731,7 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   line-height: 1.2;
 }
 
-.pm-board-page--jira .pm-jira-card__parent-pill {
+.pm-jira-card__parent-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -10797,7 +10745,7 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   color: var(--ant-color-text);
 }
 
-.pm-board-page--jira .pm-jira-card__parent-epic {
+.pm-jira-card__parent-epic {
   flex: 0 0 auto;
   width: 14px;
   height: 14px;
@@ -10805,7 +10753,7 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   background: #6e5dc6;
 }
 
-.pm-board-page--jira .pm-jira-card__parent-text {
+.pm-jira-card__parent-text {
   flex: 1 1 auto;
   min-width: 0;
   font-size: 12px;
@@ -10816,13 +10764,13 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   text-box: trim-both cap alphabetic;
 }
 
-.pm-board-page--jira .pm-jira-card__parent-caret {
+.pm-jira-card__parent-caret {
   flex: 0 0 auto;
   font-size: 10px;
   color: var(--ant-color-text-tertiary);
 }
 
-.pm-board-page--jira .pm-jira-card__meta {
+.pm-jira-card__meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -10830,26 +10778,26 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   margin-top: 10px;
 }
 
-.pm-board-page--jira .pm-jira-card__meta-left {
+.pm-jira-card__meta-left {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-width: 0;
 }
 
-.pm-board-page--jira .pm-jira-type-icon {
+.pm-jira-type-icon {
   flex: 0 0 auto;
   width: 16px;
   height: 16px;
   position: relative;
 }
 
-.pm-board-page--jira .pm-jira-type-icon--task {
+.pm-jira-type-icon--task {
   background: #4bce97;
   clip-path: polygon(12% 0, 72% 0, 100% 28%, 100% 100%, 0 100%, 0 0);
 }
 
-.pm-board-page--jira .pm-jira-type-icon--task::after {
+.pm-jira-type-icon--task::after {
   content: "";
   position: absolute;
   left: 4px;
@@ -10861,12 +10809,12 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   transform: rotate(-45deg);
 }
 
-.pm-board-page--jira .pm-jira-type-icon--story {
+.pm-jira-type-icon--story {
   background: #4bce97;
   border-radius: 3px;
 }
 
-.pm-board-page--jira .pm-jira-type-icon--story::after {
+.pm-jira-type-icon--story::after {
   content: "";
   position: absolute;
   inset: 4px;
@@ -10874,17 +10822,17 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
-.pm-board-page--jira .pm-jira-type-icon--record {
+.pm-jira-type-icon--record {
   background: var(--ant-color-primary);
   border-radius: 3px;
 }
 
-.pm-board-page--jira .pm-jira-type-icon--bug {
+.pm-jira-type-icon--bug {
   background: #e34935;
   border-radius: 50%;
 }
 
-.pm-board-page--jira .pm-jira-type-icon--bug::after {
+.pm-jira-type-icon--bug::after {
   content: "!";
   position: absolute;
   inset: 0;
@@ -10897,14 +10845,14 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   line-height: 1;
 }
 
-.pm-board-page--jira .pm-jira-card__key {
+.pm-jira-card__key {
   font-size: 12px;
   font-weight: 600;
   color: var(--ant-color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
-.pm-board-page--jira .pm-jira-priority-icon {
+.pm-jira-priority-icon {
   flex: 0 0 auto;
   width: 12px;
   height: 12px;
@@ -10912,9 +10860,9 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   position: relative;
 }
 
-.pm-board-page--jira .pm-jira-priority-icon--p0::before,
-.pm-board-page--jira .pm-jira-priority-icon--p0::after,
-.pm-board-page--jira .pm-jira-priority-icon--p1::before {
+.pm-jira-priority-icon--p0::before,
+.pm-jira-priority-icon--p0::after,
+.pm-jira-priority-icon--p1::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -10926,20 +10874,20 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   transform: translateX(-50%);
 }
 
-.pm-board-page--jira .pm-jira-priority-icon--p0::before {
+.pm-jira-priority-icon--p0::before {
   top: 0;
 }
 
-.pm-board-page--jira .pm-jira-priority-icon--p0::after {
+.pm-jira-priority-icon--p0::after {
   top: 5px;
 }
 
-.pm-board-page--jira .pm-jira-priority-icon--p1::before {
+.pm-jira-priority-icon--p1::before {
   top: 3px;
 }
 
-.pm-board-page--jira .pm-jira-priority-icon--p2::before,
-.pm-board-page--jira .pm-jira-priority-icon--p2::after {
+.pm-jira-priority-icon--p2::before,
+.pm-jira-priority-icon--p2::after {
   content: "";
   position: absolute;
   left: 1px;
@@ -10949,15 +10897,15 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   background: #fa8c16;
 }
 
-.pm-board-page--jira .pm-jira-priority-icon--p2::before {
+.pm-jira-priority-icon--p2::before {
   top: 3px;
 }
 
-.pm-board-page--jira .pm-jira-priority-icon--p2::after {
+.pm-jira-priority-icon--p2::after {
   top: 7px;
 }
 
-.pm-board-page--jira .pm-jira-priority-icon--p3::before {
+.pm-jira-priority-icon--p3::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -10970,7 +10918,7 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   transform: translateX(-50%);
 }
 
-.pm-board-page--jira .pm-jira-card__avatar {
+.pm-jira-card__avatar {
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -10984,7 +10932,7 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   flex: 0 0 auto;
 }
 
-.pm-board-page--jira .pm-jira-card__needs {
+.pm-jira-card__needs {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -10993,7 +10941,7 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   color: var(--ant-color-text-secondary);
 }
 
-.pm-board-page--jira .pm-jira-card__needs-icon {
+.pm-jira-card__needs-icon {
   width: 14px;
   height: 14px;
   flex: 0 0 auto;
@@ -11002,7 +10950,7 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   justify-content: space-between;
 }
 
-.pm-board-page--jira .pm-jira-card__needs-icon > span {
+.pm-jira-card__needs-icon > span {
   width: 0;
   height: 0;
   border-top: 4px solid transparent;
@@ -11010,7 +10958,7 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   border-left: 4px solid var(--ant-color-primary);
 }
 
-.pm-board-page--jira .pm-jira-card__needs-text {
+.pm-jira-card__needs-text {
   flex: 0 1 auto;
   min-width: 0;
   font-size: 12px;
@@ -11021,13 +10969,13 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   text-overflow: ellipsis;
 }
 
-.pm-board-page--jira .pm-jira-card__needs-info {
+.pm-jira-card__needs-info {
   color: var(--ant-color-primary);
   font-size: 14px;
   flex: 0 0 auto;
 }
 
-.pm-board-page--jira .pm-jira-card__actions {
+.pm-jira-card__actions {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
@@ -11036,14 +10984,14 @@ html[data-console-theme="dark"] .pm-gantt__grid i {
   gap: 0;
 }
 
-.pm-board-page--jira .pm-jira-card__actions .ant-btn {
+.pm-jira-card__actions .ant-btn {
   width: 26px;
   height: 26px;
   padding: 0;
   color: var(--ant-color-text-secondary);
 }
 
-.pm-board-page--jira .pm-jira-card__actions .ant-btn-dangerous {
+.pm-jira-card__actions .ant-btn-dangerous {
   color: var(--ant-color-error);
 }
 
@@ -11063,46 +11011,51 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-board-column.is-drop-ta
 }
 
 html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-column__head,
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__title {
+html[data-console-theme="dark"] .pm-jira-card__title {
   color: var(--ant-color-text);
 }
 
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card,
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__rail {
-  background: var(--ant-color-fill-secondary);
+/* 深色：fill-secondary 是半透明白，壳必须同样先铺不透明容器底，
+   否则拖拽 / 悬停抬起后 rail 透底。rail 自身保持透明，露出壳的双层底，
+   不能再叠一层填充（同区双叠会更浓）。 */
+html[data-console-theme="dark"] .pm-jira-card {
+  background:
+    linear-gradient(
+      var(--ant-color-fill-secondary),
+      var(--ant-color-fill-secondary)
+    ),
+    var(--ant-color-bg-container);
 }
 
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__body {
+html[data-console-theme="dark"] .pm-jira-card__body {
   background: var(--ant-color-bg-container);
-  border-color: var(--ant-color-border-secondary);
-  box-shadow: none;
 }
 
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-label,
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__parent-pill {
+html[data-console-theme="dark"] .pm-jira-label,
+html[data-console-theme="dark"] .pm-jira-card__parent-pill {
   background: transparent;
   color: var(--ant-color-text-secondary);
 }
 
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-label--tone2 {
+html[data-console-theme="dark"] .pm-jira-label--tone2 {
   color: #c4b5fd;
   border-color: #6d5bd0;
   background: color-mix(in srgb, #6e5dc6 24%, transparent);
 }
 
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__key,
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__parent-label,
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__needs-text,
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card__actions .ant-btn,
+html[data-console-theme="dark"] .pm-jira-card__key,
+html[data-console-theme="dark"] .pm-jira-card__parent-label,
+html[data-console-theme="dark"] .pm-jira-card__needs-text,
+html[data-console-theme="dark"] .pm-jira-card__actions .ant-btn,
 html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-column__foot .ant-btn {
   color: var(--ant-color-text-secondary);
 }
 
-html[data-console-theme="dark"] .pm-board-page--jira .pm-task-card::after {
+html[data-console-theme="dark"] .pm-task-card::after {
   box-shadow: 0 8px 24px rgba(1, 4, 9, 0.72);
 }
 
-html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
+html[data-console-theme="dark"] .pm-jira-card::after {
   border-color: var(--ant-color-text-tertiary);
 }
 
@@ -11258,11 +11211,10 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
 }
 
 .pm-task-card__tilt {
-  /* 透明容器：视觉在 pm-jira-card 上；tilt 只承接库的 transform */
+  /* 透明容器：视觉在 pm-jira-card 上；tilt 只承接库的 transform。
+     注意 tilt 和 .pm-jira-card 是同一个 div 的两个类，特异性相同、本规则在后，
+     所以这里不能再写 border / box-shadow / background，否则把卡壳的描边、投影盖没。 */
   padding: 0;
-  border: none;
-  background: transparent;
-  box-shadow: none;
   transform: rotate(0deg);
   transform-origin: 50% 50%;
   transition: transform 0.14s ease-out;
@@ -11323,6 +11275,34 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
   animation: pm-jira-post-move-flash 700ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 
+/* 新建卡片（复制 / 创建弹窗确认）：主区铺一层半透明主色 tint，opacity 1→0 渐隐，
+   卡片内容全程可见；滑入飞入在 article 上由 WAAPI 播（见 usePmBoardCreatedCard），
+   两者不抢同一条 transform。指针进入 / 播完即摘类名（hook 里做），悬停立即回到正常 hover 规则。
+   不复用落点 flash 的 keyframes：那个动的是不透明 background-color，
+   700ms 里整卡被单色盖住、内容全不可见。 */
+@keyframes pm-jira-created-card-tint {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.pm-task-card.is-created-card .pm-jira-card__body {
+  position: relative;
+}
+
+.pm-task-card.is-created-card .pm-jira-card__body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--ant-color-primary) 18%, transparent);
+  pointer-events: none;
+  animation: pm-jira-created-card-tint 700ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pm-task-card__tilt,
   .pm-task-card.is-tilted-left .pm-task-card__tilt,
@@ -11332,8 +11312,13 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
   }
 
   .pm-board-insert-slot span,
-  .pm-task-card.is-post-move-flash .pm-jira-card__body::after {
+  .pm-task-card.is-post-move-flash .pm-jira-card__body::after,
+  .pm-task-card.is-created-card .pm-jira-card__body::after {
     animation: none;
+  }
+
+  .pm-task-card.is-created-card .pm-jira-card__body::after {
+    opacity: 0;
   }
 
   .pm-board-column,
@@ -12484,6 +12469,12 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin: 0;
+}
+
+/* 内容就绪、还没到图表进场延迟（grown）：整行先藏着，到点播一次进场。
+   减少动效时组件不加这个类，直接显示终值。 */
+.stats-kpi-row.is-waiting {
+  visibility: hidden;
 }
 
 @media (max-width: 1199px) {
@@ -13656,4 +13647,322 @@ html[data-console-theme="dark"] .pm-board-page--jira .pm-jira-card::after {
   .stats-worker-card:hover {
     transform: none;
   }
+}
+
+/* ============================================================
+   排班看板（#/board）：应用行 × 时间列网格。
+   色块按状态或执行机上色；行有健康度标签；补录块左上角标。
+   色值跟 demo 图表色板：成功绿 / 失败粉 / 运行橙 / 取消灰。
+   ============================================================ */
+
+.board-page {
+  gap: 12px;
+}
+
+.board-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--console-card-border);
+  border-radius: var(--console-radius-card);
+  background: var(--ant-color-bg-container);
+  box-shadow: var(--console-elevation-1);
+}
+
+.board-page__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.board-page__title-icon {
+  color: var(--ant-color-primary);
+  font-size: 18px;
+}
+
+.board-page__title-text {
+  margin: 0 !important;
+  font-size: 16px !important;
+}
+
+.board-page__range {
+  color: var(--ant-color-text-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.board-page__summary {
+  font-size: 13px;
+}
+
+.board-grid {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--console-card-border);
+  border-radius: var(--console-radius-card);
+  background: var(--ant-color-bg-container);
+  box-shadow: var(--console-elevation-1);
+  overflow: hidden;
+}
+
+.board-grid__header,
+.board-grid__row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--ant-color-split);
+}
+
+.board-grid__row:last-child {
+  border-bottom: none;
+}
+
+.board-grid__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--ant-color-bg-container);
+}
+
+.board-grid__lane-head {
+  flex: 0 0 200px;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-right: 1px solid var(--ant-color-split);
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.board-grid__canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+}
+
+.board-grid__header .board-grid__canvas {
+  height: 32px;
+}
+
+/* 时间轴刻度 */
+.board-grid__hours,
+.board-grid__days,
+.board-grid__months {
+  position: absolute;
+  inset: 0;
+}
+
+.board-grid__hour,
+.board-grid__day,
+.board-grid__month {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 行 */
+.board-grid__row {
+  transition: opacity 160ms ease;
+}
+
+.board-grid__row.is-dimmed {
+  opacity: 0.35;
+}
+
+.board-grid__lane {
+  flex: 0 0 200px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-right: 1px solid var(--ant-color-split);
+  min-width: 0;
+}
+
+.board-grid__lane-mark {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.board-grid__lane-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--ant-color-text);
+  cursor: default;
+}
+
+.board-grid__lane-health {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  font-size: 11px;
+  line-height: 18px;
+  padding-inline: 6px;
+}
+
+.board-grid__lane-health--ok {
+  color: #22c55e;
+  background: color-mix(in srgb, #22c55e 14%, transparent);
+}
+
+.board-grid__lane-health--risk {
+  color: #ff8a3d;
+  background: color-mix(in srgb, #ff8a3d 14%, transparent);
+}
+
+.board-grid__lane-health--bad {
+  color: #ec4899;
+  background: color-mix(in srgb, #ec4899 14%, transparent);
+}
+
+.board-grid__lane-count {
+  flex: 0 0 auto;
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 网格线 */
+.board-grid__gridlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.board-grid__gridline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ant-color-split);
+}
+
+/* 色块 */
+.board-grid__block {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  border: none;
+  border-radius: 4px;
+  padding: 0;
+  cursor: pointer;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.board-grid__block:hover {
+  filter: brightness(1.08);
+  transform: scaleY(1.12);
+  z-index: 1;
+}
+
+.board-grid__block:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: 1px;
+}
+
+/* 失败：斜纹红框；运行中：右缘亮条 */
+.board-grid__block.is-failed {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.35) 0,
+    rgba(255, 255, 255, 0.35) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.65);
+}
+
+.board-grid__block.is-running::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* 补录：左上白角 */
+.board-grid__block.is-record::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-top: 7px solid rgba(255, 255, 255, 0.9);
+  border-right: 7px solid transparent;
+}
+
+/* 计划：虚线描边的浅色参照块，点一下编辑计划 */
+.board-grid__block.is-plan {
+  top: 12px;
+  bottom: 12px;
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.4) 0,
+    rgba(255, 255, 255, 0.4) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.75);
+}
+
+.board-grid__block.is-plan:hover {
+  opacity: 0.85;
+}
+
+.board-grid__empty-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ant-color-text-quaternary);
+  font-size: 11px;
+  pointer-events: none;
+}
+
+/* 窄屏：行标签收窄，色块区仍可横滑 */
+@media (max-width: 767.98px) {
+  .board-grid__lane-head,
+  .board-grid__lane {
+    flex-basis: 120px;
+  }
+
+  .board-grid__lane-health,
+  .board-grid__lane-count {
+    display: none;
+  }
+}
+
+/* 色块详情抽屉：顶部 Jira 卡片与下方明细的间距 */
+.board-entry-detail__card {
+  margin-bottom: 16px;
+}
+
+.board-entry-detail__card .pm-task-card {
+  cursor: default;
+  margin: 0;
 }

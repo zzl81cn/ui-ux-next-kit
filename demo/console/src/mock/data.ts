@@ -6,7 +6,6 @@ import { DEMO_APPS, DEMO_ROBOTS, generateExecutions } from "./generate";
 export type ExecutionStatus =
   | "pending"
   | "running"
-  | "stopping"
   | "succeeded"
   | "failed"
   | "stopped";
@@ -194,7 +193,7 @@ export type ExecutionSortField =
   | "started_at"
   | "finished_at";
 
-const STATUS_ORDER: Record<ExecutionStatus, number> = { pending: 0, running: 1, stopping: 2, succeeded: 3, failed: 4, stopped: 5 };
+const STATUS_ORDER: Record<ExecutionStatus, number> = { pending: 0, running: 1, succeeded: 2, failed: 3, stopped: 4 };
 
 function inRange(iso: string | null, range?: DayRange) {
   if (!range?.from && !range?.to) return true;

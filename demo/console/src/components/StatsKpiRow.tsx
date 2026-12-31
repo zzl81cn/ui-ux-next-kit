@@ -56,9 +56,12 @@ type Props = {
 export function StatsKpiRow({ cards, ready = true, onJump }: Props) {
   const reduce = prefersReducedMotion();
   const playEnter = ready && !reduce;
+  // 内容已就绪但还没到图表进场延迟（grown）：整行先隐藏，到点开跑时播一次进场。
+  // 不能留着静止可见期等 is-enter 再挂——已可见的卡被拉回起始帧重播，就是「出现→消失→再出现」的闪烁。
+  const waiting = !ready && !reduce;
 
   return (
-    <div className="stats-kpi-row" aria-label="关键指标">
+    <div className={waiting ? "stats-kpi-row is-waiting" : "stats-kpi-row"} aria-label="关键指标">
       {cards.map((card, index) => {
         const Icon = ICONS[card.key] ?? FundOutlined;
         const spark = card.spark && card.spark.length > 1 ? sparkPaths(card.spark) : null;

@@ -3,7 +3,6 @@ import {
   ClockCircleFilled,
   CloseCircleFilled,
   DownOutlined,
-  ExclamationCircleFilled,
   LoadingOutlined,
   PauseCircleFilled,
 } from "@ant-design/icons";
@@ -14,7 +13,6 @@ import type { Execution, ExecutionStatus } from "../mock/data";
 const STATUS: Record<ExecutionStatus, { text: string; color: string }> = {
   pending: { text: "待领取", color: "default" },
   running: { text: "运行中", color: "processing" },
-  stopping: { text: "停止中", color: "warning" },
   succeeded: { text: "成功", color: "success" },
   failed: { text: "失败", color: "error" },
   stopped: { text: "已停止", color: "default" },
@@ -36,7 +34,6 @@ const RESULT_META: Record<
   succeeded: { result: "success", tone: "success", icon: <CheckCircleFilled />, suffix: "执行成功" },
   failed: { result: "error", tone: "error", icon: <CloseCircleFilled />, suffix: "执行失败" },
   stopped: { result: "warning", tone: "warning", icon: <PauseCircleFilled />, suffix: "已停止" },
-  stopping: { result: "warning", tone: "warning", icon: <ExclamationCircleFilled />, suffix: "停止中" },
   running: { result: "info", tone: "info", icon: <LoadingOutlined />, suffix: "执行中" },
   pending: { result: "info", tone: "muted", icon: <ClockCircleFilled />, suffix: "等待领取" },
 };
@@ -45,7 +42,6 @@ const RESULT_META: Record<
 const PROGRESS: Record<ExecutionStatus, { done: number; label: string; tone: Tone }> = {
   pending: { done: 0, label: "等待执行机领取", tone: "muted" },
   running: { done: 6, label: "批量抓取 2/3", tone: "info" },
-  stopping: { done: 7, label: "正在收尾", tone: "warning" },
   stopped: { done: 7, label: "已停止于第 2 批", tone: "warning" },
   failed: { done: 11, label: "回写失败", tone: "error" },
   succeeded: { done: 12, label: "全部完成", tone: "success" },
@@ -75,7 +71,7 @@ type LogLine = { time: string; level: LogLevel; text: string };
 
 type TabKey = "log" | "steps" | "info";
 
-/** 按状态生成示例步骤：成功 / 失败 / 已停止 / 停止中 / 执行中 / 等待领取 各有对应的时间线 */
+/** 按状态生成示例步骤：成功 / 失败 / 已停止 / 执行中 / 等待领取 各有对应的时间线 */
 function buildExecutionTimeline(detail: Execution): ExecTimeline {
   const base = new Date(detail.started_at ?? detail.created_at ?? Date.now() - 120_000).getTime();
   const at = (offsetSec: number) => {
@@ -135,15 +131,6 @@ function buildExecutionTimeline(detail: Execution): ExecTimeline {
           { time: at(74), title: "中断当前批次并保留已处理结果", desc: "已处理的 12 条单据结果保留，未处理的 6 条不再继续。", color: "gray" },
           { time: at(80), title: "释放执行机（已停止）", desc: "本轮派单已停止，执行机恢复空闲。", color: "gray" },
         ],
-      };
-    case "stopping":
-      return {
-        steps: [
-          ...head,
-          batch1, batch2,
-          { time: at(70), title: "收到停止指令", desc: "已发出停止请求，等待当前单据处理完成后退出。", color: WARN_COLOR },
-        ],
-        pendingText: "正在收尾，等待执行机退出…",
       };
     case "running":
       return {
@@ -287,8 +274,6 @@ function statusAlert(detail: Execution): { type: "success" | "info" | "warning" 
       return { type: "error", message: "执行失败", description: "目标接口返回 504 超时，已保留本地归档包，等待人工重跑。" };
     case "stopped":
       return { type: "warning", message: "已被手动停止", description: "操作员发起停止，已处理的单据结果保留，未处理的不再继续。" };
-    case "stopping":
-      return { type: "warning", message: "正在停止", description: "已发出停止指令，等待当前单据处理完成后退出。" };
     case "running":
       return { type: "info", message: "执行中", description: "正在批量抓取业务单据，完成后会自动进入回写与释放步骤。" };
     default:
@@ -341,7 +326,7 @@ function ExecutionLogPane({ lines, status, stagger }: { lines: LogLine[]; status
       (!alertOnly || l.level !== "INFO") &&
       (!kw || `${l.time} ${l.level} ${l.text}`.toLowerCase().includes(kw)),
   );
-  const live = status === "running" || status === "stopping";
+  const live = status === "running";
   const fmtLine = (l: LogLine) => `${l.time} [${l.level}] ${l.text}`;
 
   const copyAll = () => {

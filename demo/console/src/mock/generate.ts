@@ -44,7 +44,6 @@ export const DEMO_ROBOTS = [
 export type GeneratedExecutionStatus =
   | "pending"
   | "running"
-  | "stopping"
   | "succeeded"
   | "failed"
   | "stopped";
@@ -77,7 +76,6 @@ const STATUS_BAG: GeneratedExecutionStatus[] = [
   "succeeded",
   "running",
   "pending",
-  "stopping",
   "succeeded",
 ];
 

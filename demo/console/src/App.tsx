@@ -21,6 +21,7 @@ import { JobsPage } from "./pages/JobsPage";
 import { LoginPage } from "./pages/LoginPage";
 import { MenusPage } from "./pages/MenusPage";
 import { MissingPage } from "./pages/MissingPage";
+import { ScheduleBoardPage } from "./pages/ScheduleBoardPage";
 import { PermissionsPage } from "./pages/PermissionsPage";
 import { PmBoardDndKitPage } from "./pages/pm/PmBoardDndKitPage";
 import { PmBoardJiraPage } from "./pages/pm/PmBoardJiraPage";
@@ -47,6 +48,7 @@ export function App() {
             <Route element={<ConsoleLayout />}>
               <Route path="/" element={<Navigate to="/stats" replace />} />
               <Route path="/stats" element={<StatsPage />} />
+              <Route path="/board" element={<ScheduleBoardPage />} />
               <Route path="/data" element={<Navigate to="/jobs?record=api" replace />} />
               <Route path="/jobs" element={<JobsPage />} />
               <Route path="/data/categories" element={<CategoriesPage />} />

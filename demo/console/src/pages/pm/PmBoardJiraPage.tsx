@@ -1,10 +1,5 @@
-import Icon, {
-  DeleteOutlined,
-  DownOutlined,
-  EditOutlined,
-  EllipsisOutlined,
+import {
   EyeInvisibleOutlined,
-  InfoCircleOutlined,
   MoreOutlined,
   PlusOutlined,
 } from "@ant-design/icons";
@@ -18,16 +13,18 @@ import {
   type DragUpdate,
   type DropResult,
 } from "@hello-pangea/dnd";
-import { App, Button, Dropdown, Input, Select, Space, Tooltip, message } from "antd";
+import { App, Button, Dropdown, Input, Select, Space, message } from "antd";
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { DangerConfirm } from "../../components/DangerConfirm";
 import { PmBoardEngineSwitch } from "../../components/PmBoardEngineSwitch";
 import { PmContextBar } from "../../components/PmContextBar";
+import { PmJiraCardActions, PmJiraTaskCard, DeleteCardButton } from "../../components/PmJiraTaskCard";
 import { PmTaskModal, type PmTaskModalMode } from "../../components/PmTaskModal";
 import { PmTaskMoreDrawer } from "../../components/PmTaskMoreDrawer";
 import { prefersReducedMotion } from "../../lib/motion";
 import { orderTasksByIds } from "../../lib/pmBoardOrder";
+import { usePmBoardCreatedCard } from "./usePmBoardCreatedCard";
 import { usePmBoardJiraEnter } from "./usePmBoardJiraEnter";
 import {
   applyBoardDrag,
@@ -37,18 +34,14 @@ import {
   getPmRevision,
   getProject,
   getTasksByProject,
-  labelToneIndex,
   resolveBoardColumnOrder,
   resolvePmParentTitle,
   PM_OWNERS,
-  PM_TASK_PRIORITY_LABEL,
   PM_TASK_STATUS_LABEL,
   removeTask,
   sortPersonOptions,
   subscribePm,
-  type PmIssueType,
   type PmTask,
-  type PmTaskPriority,
   type PmTaskStatus,
 } from "../../mock/pm";
 
@@ -90,64 +83,31 @@ function tiltSideForColumns(sourceStatus: PmTaskStatus, destStatus: PmTaskStatus
   return "right";
 }
 
-function IssueTypeIcon({ type }: { type: PmIssueType }) {
-  return <span className={`pm-jira-type-icon pm-jira-type-icon--${type}`} aria-hidden />;
-}
-
-/** GitHub Octicon copy：两块叠放的圆角方框。走 antd Icon，尺寸跟旁边的图标同一档。 */
-function CopyOcticonSvg() {
-  return (
-    <svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false">
-      <path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z" />
-      <path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z" />
-    </svg>
-  );
-}
-
-function CopyOcticon() {
-  return <Icon component={CopyOcticonSvg} />;
-}
-
-function PriorityIcon({ priority }: { priority?: PmTaskPriority }) {
-  if (!priority) return null;
-  const title = PM_TASK_PRIORITY_LABEL[priority];
-  return (
-    <Tooltip title={title}>
-      <span
-        className={`pm-jira-priority-icon pm-jira-priority-icon--${priority.toLowerCase()}`}
-        aria-label={title}
-      />
-    </Tooltip>
-  );
-}
-
+/**
+ * 看板列里的任务卡：公共 Jira 卡片 + 本页的拖拽态 / 倾斜 / 进场高亮 / 删除确认。
+ * 卡片外观在 PmJiraTaskCard（公共组件），这里只注入行为。
+ */
 function BoardTaskCard(props: {
   task: PmTask;
   dragProvided: DraggableProvided;
   snapshot: DraggableStateSnapshot;
   tiltSide: CardTiltSide;
+  /** 新建（复制 / 创建）落地的卡片 id：播一次性进场 + 高亮 */
+  createdTaskId: string | null;
   onEdit: (task: PmTask) => void;
   onCopy: (task: PmTask) => void;
   onMore: (taskId: string) => void;
 }) {
-  const { task, dragProvided, snapshot, tiltSide, onEdit, onCopy, onMore } = props;
+  const { task, dragProvided, snapshot, tiltSide, createdTaskId, onEdit, onCopy, onMore } = props;
   const tilted = cardTilted(snapshot.isDragging, snapshot.isDropAnimating);
-  const labels = task.labels?.length
-    ? task.labels
-    : task.staffScope
-      ? [task.staffScope === "company" ? "company" : "team"]
-      : [];
-  const parentTitle = resolvePmParentTitle(task);
-  const issueType = task.issueType ?? "task";
-  const issueKey = formatPmIssueKey(task);
 
   return (
-    <article
-      ref={dragProvided.innerRef}
-      {...dragProvided.draggableProps}
-      {...dragProvided.dragHandleProps}
+    <PmJiraTaskCard
+      task={task}
+      issueKey={formatPmIssueKey(task)}
+      parentTitle={resolvePmParentTitle(task)}
       className={[
-        "pm-task-card",
+        task.id === createdTaskId && "is-created-card",
         snapshot.isDragging && "is-dragging",
         snapshot.isDropAnimating && "is-drop-animating",
         snapshot.isDragging && snapshot.draggingOver && "is-over-target",
@@ -155,124 +115,34 @@ function BoardTaskCard(props: {
       ]
         .filter(Boolean)
         .join(" ")}
-      style={dragProvided.draggableProps.style}
-    >
-      {/* 内层 tilt 的 transitionend 勿冒泡到库外层，以免误触落位收尾 */}
-      <div
-        className={[
-          "pm-task-card__tilt",
-          "pm-jira-card",
-          task.needsInput ? "has-needs" : "has-rail",
-        ].join(" ")}
-        onTransitionEnd={(e) => e.stopPropagation()}
-      >
-        <div className="pm-jira-card__body">
-          <div className="pm-jira-card__title">{task.title}</div>
-
-          {labels.length > 0 ? (
-            <div className="pm-jira-card__tags">
-              {labels.map((label) => (
-                <span
-                  key={label}
-                  className={`pm-jira-label pm-jira-label--tone${labelToneIndex(label)}`}
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          ) : null}
-
-          {parentTitle ? (
-            <div className="pm-jira-card__parent">
-              <span className="pm-jira-card__parent-label">Parent</span>
-              <span className="pm-jira-card__parent-pill" title={parentTitle}>
-                <span className="pm-jira-card__parent-epic" aria-hidden />
-                <span className="pm-jira-card__parent-text">{parentTitle}</span>
-                <DownOutlined className="pm-jira-card__parent-caret" />
-              </span>
-            </div>
-          ) : null}
-
-          <div className="pm-jira-card__meta">
-            <span className="pm-jira-card__meta-left">
-              <IssueTypeIcon type={issueType} />
-              <span className="pm-jira-card__key">{issueKey}</span>
-              <PriorityIcon priority={task.priority} />
-            </span>
-            <span className="pm-jira-card__avatar" title={task.assignee}>
-              {task.assignee.slice(0, 1)}
-            </span>
-          </div>
-        </div>
-
-        {/* 灰底下延：状态条 + 操作；白主卡叠在上面 */}
-        <footer className="pm-jira-card__rail">
-          {task.needsInput ? (
-            <span className="pm-jira-card__needs">
-              <span className="pm-jira-card__needs-icon" aria-hidden>
-                <span />
-                <span />
-                <span />
-              </span>
-              <span className="pm-jira-card__needs-text">Needs input</span>
-              <InfoCircleOutlined className="pm-jira-card__needs-info" />
-            </span>
-          ) : (
-            <span className="pm-jira-card__rail-spacer" />
-          )}
-          <div className="pm-jira-card__actions">
-            <Tooltip title="编辑">
-              <Button
-                type="link"
-                size="small"
-                icon={<EditOutlined />}
-                aria-label="编辑"
-                onMouseDown={(e) => e.stopPropagation()}
-                onClick={() => onEdit(task)}
-              />
-            </Tooltip>
-            <Tooltip title="复制">
-              <Button
-                type="link"
-                size="small"
-                icon={<CopyOcticon />}
-                aria-label={`复制 ${task.title}`}
-                onMouseDown={(e) => e.stopPropagation()}
-                onClick={() => onCopy(task)}
-              />
-            </Tooltip>
-            <DangerConfirm
-              title={`删除任务「${task.title}」？`}
-              onConfirm={() => {
-                removeTask(task.id);
-                message.success("已删除");
-              }}
-            >
-              <Tooltip title="删除">
-                <Button
-                  type="link"
-                  size="small"
-                  danger
-                  icon={<DeleteOutlined />}
-                  aria-label="删除"
-                  onMouseDown={(e) => e.stopPropagation()}
-                />
-              </Tooltip>
-            </DangerConfirm>
-            <Tooltip title="更多">
-              <Button
-                type="link"
-                size="small"
-                icon={<EllipsisOutlined />}
-                aria-label="更多"
-                onMouseDown={(e) => e.stopPropagation()}
-                onClick={() => onMore(task.id)}
-              />
-            </Tooltip>
-          </div>
-        </footer>
-      </div>
-    </article>
+      outerProps={{
+        ref: dragProvided.innerRef,
+        "data-task-id": task.id,
+        ...dragProvided.draggableProps,
+        ...dragProvided.dragHandleProps,
+        style: dragProvided.draggableProps.style,
+      }}
+      // 内层 tilt 的 transitionend 勿冒泡到库外层，以免误触落位收尾
+      tiltProps={{ onTransitionEnd: (e) => e.stopPropagation() }}
+      actions={
+        <>
+          <PmJiraCardActions
+            onEdit={() => onEdit(task)}
+            onCopy={() => onCopy(task)}
+            onMore={() => onMore(task.id)}
+          />
+          <DangerConfirm
+            title={`删除任务「${task.title}」？`}
+            onConfirm={() => {
+              removeTask(task.id);
+              message.success("已删除");
+            }}
+          >
+            <DeleteCardButton title={task.title} />
+          </DangerConfirm>
+        </>
+      }
+    />
   );
 }
 
@@ -297,11 +167,15 @@ export function PmBoardJiraPage() {
   }>({ open: false, mode: "create", status: "todo", task: null });
   const [moreTaskId, setMoreTaskId] = useState<string | null>(null);
   const [tiltSide, setTiltSide] = useState<CardTiltSide>("right");
+  /** 新建（复制 / 创建）落地的卡片 id：进场滑入 + 高亮渐隐，播完即清 */
+  const [createdTaskId, setCreatedTaskId] = useState<string | null>(null);
   const [dragOverStatus, setDragOverStatus] = useState<PmTaskStatus | null>(null);
   const dragSourceStatus = useRef<PmTaskStatus | null>(null);
   const [hiddenCols, setHiddenCols] = useState<PmTaskStatus[]>(loadHiddenCols);
   const pmBoardJiraRootRef = useRef<HTMLDivElement | null>(null);
   usePmBoardJiraEnter(pmBoardJiraRootRef);
+  const clearCreatedCard = useCallback(() => setCreatedTaskId(null), []);
+  usePmBoardCreatedCard(pmBoardJiraRootRef, createdTaskId, clearCreatedCard);
 
   const { message: messageApi } = App.useApp();
 
@@ -527,6 +401,7 @@ export function PmBoardJiraPage() {
                               dragProvided={dragProvided}
                               snapshot={snapshot}
                               tiltSide={tiltSide}
+                              createdTaskId={createdTaskId}
                               onEdit={(row) =>
                                 setModal({ open: true, mode: "edit", status: row.status, task: row })
                               }
@@ -583,8 +458,10 @@ export function PmBoardJiraPage() {
         status={modal.status}
         task={modal.task}
         onClose={() => setModal((m) => ({ ...m, open: false }))}
-        onDone={() => {
+        onDone={(task) => {
           syncBoardColumnsFromStore();
+          // 新建（复制 / 创建）：记下新卡 id，进场滑入 + 高亮渐隐；编辑不播
+          if (modal.mode !== "edit") setCreatedTaskId(task.id);
         }}
       />
       <PmTaskMoreDrawer
